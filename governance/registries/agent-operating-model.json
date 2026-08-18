@@ -1,0 +1,24 @@
+{
+  "name": "agent-operating-model",
+  "version": 1,
+  "ratified": "2026-08-18",
+  "nodes": [
+    { "id": "owner-intent",        "kind": "input",    "label": "Owner intent" },
+    { "id": "sdd-core",            "kind": "agent",    "label": "sdd-core / Meta-Agent", "agent": "hx-meta-agent" },
+    { "id": "owen",                "kind": "agent",    "label": "Owen · Ubuntu, NVIDIA, storage", "agent": "owen-ubuntu-platform" },
+    { "id": "craig",               "kind": "agent",    "label": "Craig · Ollama runtime", "agent": "craig-ollama" },
+    { "id": "quincy",              "kind": "agent",    "label": "Quincy · model portfolio", "agent": "quincy-model-portfolio" },
+    { "id": "evidence-handoff",    "kind": "artifact", "label": "Retained evidence handoff" },
+    { "id": "tessa",               "kind": "agent",    "label": "Tessa · independent validation", "agent": "tessa-independent-validation" },
+    { "id": "governance-decision", "kind": "output",   "label": "Owner / governance decision" }
+  ],
+  "edges": [
+    { "from": "owner-intent",      "to": "sdd-core" },
+    { "from": "sdd-core",          "to": "owen" },
+    { "from": "owen",              "to": "craig" },
+    { "from": "craig",             "to": "quincy" },
+    { "from": "quincy",            "to": "evidence-handoff" },
+    { "from": "evidence-handoff",  "to": "tessa" },
+    { "from": "tessa",             "to": "governance-decision" }
+  ]
+}
