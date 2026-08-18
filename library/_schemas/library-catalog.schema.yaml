@@ -2,10 +2,13 @@ $schema: http://json-schema.org/draft-07/schema#
 $id: library-catalog.schema.yaml
 title: Library Catalog Schema
 description: >-
-  Governs catalog/index.yaml: the eight-library registry, the global
-  source-ID registry, and cross-library dependency declarations (Stage 3
-  contract section 11). Global source-ID uniqueness is enforced by the
-  acceptance-check validator over this schema.
+  Governs catalog/index.yaml: the governed-library registry, the global
+  source-ID registry, and cross-library dependency declarations (contract
+  2.1.1 section 11). Artifact-class schema: constrains shape, not any
+  stage's snapshot values. Global source-ID uniqueness, catalog membership
+  of referenced libraries, and the mandatory baseline-library set are
+  enforced by deterministic repository policy validation over this schema,
+  not by the schema itself.
 type: object
 additionalProperties: false
 required:
@@ -20,11 +23,11 @@ properties:
     const: library-catalog@1
   baseline:
     type: string
-    const: 0d5cbcfa736d9a44158e28c4e7dd62967b987973
+    pattern: '^[0-9a-f]{40}$'
   libraries:
     type: array
-    minItems: 8
-    maxItems: 8
+    minItems: 1
+    uniqueItems: true
     items:
       type: object
       additionalProperties: false
@@ -46,8 +49,8 @@ properties:
             - shared
   source_registry:
     type: array
-    minItems: 33
-    maxItems: 33
+    minItems: 1
+    uniqueItems: true
     items:
       type: object
       additionalProperties: false
@@ -60,15 +63,7 @@ properties:
           pattern: '^[a-z0-9][a-z0-9._-]*$'
         owning_library:
           type: string
-          enum:
-            - ubuntu-server
-            - nvidia-cuda
-            - ollama
-            - qwen
-            - claude-code
-            - kimi
-            - deepseek
-            - bash-ssh
+          pattern: '^[a-z0-9][a-z0-9-]*$'
   cross_library_dependencies:
     type: array
     items:
@@ -85,26 +80,10 @@ properties:
           pattern: '^[a-z0-9][a-z0-9._-]*$'
         owning_library:
           type: string
-          enum:
-            - ubuntu-server
-            - nvidia-cuda
-            - ollama
-            - qwen
-            - claude-code
-            - kimi
-            - deepseek
-            - bash-ssh
+          pattern: '^[a-z0-9][a-z0-9-]*$'
         citing_library:
           type: string
-          enum:
-            - ubuntu-server
-            - nvidia-cuda
-            - ollama
-            - qwen
-            - claude-code
-            - kimi
-            - deepseek
-            - bash-ssh
+          pattern: '^[a-z0-9][a-z0-9-]*$'
         purpose:
           type: string
           minLength: 10

@@ -2,9 +2,9 @@ $schema: http://json-schema.org/draft-07/schema#
 $id: library-manifest.schema.yaml
 title: Library Manifest Schema
 description: >-
-  Governs library.yaml in all eight governed libraries (Stage 3 contract
-  section 9). Top-level property order below is the fixed instance field
-  order.
+  Governs library.yaml in every governed library. Artifact-class schema:
+  constrains shape, not any stage's snapshot values. Top-level property
+  order below is the fixed instance field order.
 type: object
 additionalProperties: false
 required:
@@ -43,10 +43,10 @@ properties:
         minLength: 10
       ownership:
         type: string
-        const: hx-bootstrap-implementer
+        pattern: '^[a-z0-9][a-z0-9-]*$'
       lifecycle_stage:
         type: string
-        const: stage-3-bootstrap
+        pattern: '^stage-[1-9][0-9]*-[a-z0-9][a-z0-9-]*$'
   dependencies:
     type: array
     items:

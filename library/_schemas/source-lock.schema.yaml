@@ -2,8 +2,9 @@ $schema: http://json-schema.org/draft-07/schema#
 $id: source-lock.schema.yaml
 title: Source Lock Schema
 description: >-
-  Governs source-lock.yaml in all eight governed libraries (Stage 3 contract
-  section 8 field model). Entry property order below is the fixed instance
+  Governs source-lock.yaml in every governed library (contract 2.1.1
+  section 8 field model). Artifact-class schema: constrains shape, not any
+  stage's snapshot values. Entry property order below is the fixed instance
   field order. Business rules from section 8 (local_path/sha256/byte_count/
   content_type non-null iff local_artifact; retention_reason mandatory for
   non-local_artifact entries; license_or_terms non-null when
@@ -22,18 +23,10 @@ properties:
     const: source-lock@1
   library:
     type: string
-    enum:
-      - ubuntu-server
-      - nvidia-cuda
-      - ollama
-      - qwen
-      - claude-code
-      - kimi
-      - deepseek
-      - bash-ssh
+    pattern: '^[a-z0-9][a-z0-9-]*$'
   baseline:
     type: string
-    const: 0d5cbcfa736d9a44158e28c4e7dd62967b987973
+    pattern: '^[0-9a-f]{40}$'
   sources:
     type: array
     minItems: 1
@@ -63,15 +56,7 @@ properties:
           pattern: '^[a-z0-9][a-z0-9._-]*$'
         owning_library:
           type: string
-          enum:
-            - ubuntu-server
-            - nvidia-cuda
-            - ollama
-            - qwen
-            - claude-code
-            - kimi
-            - deepseek
-            - bash-ssh
+          pattern: '^[a-z0-9][a-z0-9-]*$'
         canonical_url:
           type: string
           format: uri
