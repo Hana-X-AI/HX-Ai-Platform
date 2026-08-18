@@ -1,0 +1,351 @@
+{
+  "total": 43,
+  "failures": 0,
+  "verdict": "ALL PASS",
+  "results": [
+    {
+      "test": "A",
+      "case": "library/_shared/bash-ssh/library.yaml",
+      "expected": "valid",
+      "got": "valid",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "test": "A",
+      "case": "library/technologies/claude-code/library.yaml",
+      "expected": "valid",
+      "got": "valid",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "test": "A",
+      "case": "library/technologies/deepseek/library.yaml",
+      "expected": "valid",
+      "got": "valid",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "test": "A",
+      "case": "library/technologies/kimi/library.yaml",
+      "expected": "valid",
+      "got": "valid",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "test": "A",
+      "case": "library/technologies/nvidia-cuda/library.yaml",
+      "expected": "valid",
+      "got": "valid",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "test": "A",
+      "case": "library/technologies/ollama/library.yaml",
+      "expected": "valid",
+      "got": "valid",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "test": "A",
+      "case": "library/technologies/qwen/library.yaml",
+      "expected": "valid",
+      "got": "valid",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "test": "A",
+      "case": "library/technologies/ubuntu-server/library.yaml",
+      "expected": "valid",
+      "got": "valid",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "test": "A",
+      "case": "library/_shared/bash-ssh/source-lock.yaml",
+      "expected": "valid",
+      "got": "valid",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "test": "A",
+      "case": "library/technologies/claude-code/source-lock.yaml",
+      "expected": "valid",
+      "got": "valid",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "test": "A",
+      "case": "library/technologies/deepseek/source-lock.yaml",
+      "expected": "valid",
+      "got": "valid",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "test": "A",
+      "case": "library/technologies/kimi/source-lock.yaml",
+      "expected": "valid",
+      "got": "valid",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "test": "A",
+      "case": "library/technologies/nvidia-cuda/source-lock.yaml",
+      "expected": "valid",
+      "got": "valid",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "test": "A",
+      "case": "library/technologies/ollama/source-lock.yaml",
+      "expected": "valid",
+      "got": "valid",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "test": "A",
+      "case": "library/technologies/qwen/source-lock.yaml",
+      "expected": "valid",
+      "got": "valid",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "test": "A",
+      "case": "library/technologies/ubuntu-server/source-lock.yaml",
+      "expected": "valid",
+      "got": "valid",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "test": "A",
+      "case": "library/catalog/index.yaml",
+      "expected": "valid",
+      "got": "valid",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "test": "A",
+      "case": "stage3 library-read-receipt.yaml",
+      "expected": "valid",
+      "got": "valid",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "test": "B",
+      "case": "stage4 receipt (mode full-gate, 3 libs)",
+      "expected": "valid",
+      "got": "valid",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "test": "C",
+      "case": "stage5 receipt (different agent)",
+      "expected": "valid",
+      "got": "valid",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "test": "D",
+      "case": "tessa receipt (8 libs)",
+      "expected": "valid",
+      "got": "valid",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "test": "E",
+      "case": "catalog 9 libs / 34 sources",
+      "expected": "valid",
+      "got": "valid",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "test": "F",
+      "case": "empty reviewed_libraries",
+      "expected": "rejected",
+      "got": "rejected",
+      "pass": true,
+      "detail": "['[] is too short']"
+    },
+    {
+      "test": "F",
+      "case": "duplicate library identifiers",
+      "expected": "rejected",
+      "got": "rejected",
+      "pass": true,
+      "detail": "[\"['bash-ssh', 'bash-ssh'] has non-unique elements\"]"
+    },
+    {
+      "test": "F",
+      "case": "malformed task_id",
+      "expected": "rejected",
+      "got": "rejected",
+      "pass": true,
+      "detail": "[\"'not-a-task-id' does not match '^\\\\\\\\d{8}T\\\\\\\\d{6}Z-[a-z0-9][a-z0-9-]*$'\"]"
+    },
+    {
+      "test": "F",
+      "case": "malformed contract_revision",
+      "expected": "rejected",
+      "got": "rejected",
+      "pass": true,
+      "detail": "[\"'v1.2' does not match '^\\\\\\\\d+\\\\\\\\.\\\\\\\\d+\\\\\\\\.\\\\\\\\d+$'\"]"
+    },
+    {
+      "test": "F",
+      "case": "malformed git sha",
+      "expected": "rejected",
+      "got": "rejected",
+      "pass": true,
+      "detail": "[\"'ABC123' does not match '^[0-9a-f]{40}$'\"]"
+    },
+    {
+      "test": "F",
+      "case": "invalid mode",
+      "expected": "rejected",
+      "got": "rejected",
+      "pass": true,
+      "detail": "[\"'turbo' is not one of ['full-gate', 'bootstrap-sequencing-exception']\"]"
+    },
+    {
+      "test": "F",
+      "case": "exception mode without sequencing_exception",
+      "expected": "rejected",
+      "got": "rejected",
+      "pass": true,
+      "detail": "[\"'sequencing_exception' is a required property\"]"
+    },
+    {
+      "test": "F",
+      "case": "full-gate falsely claiming exception",
+      "expected": "rejected",
+      "got": "rejected",
+      "pass": true,
+      "detail": "[\"'none' was expected\"]"
+    },
+    {
+      "test": "F",
+      "case": "malformed library identifier",
+      "expected": "rejected",
+      "got": "rejected",
+      "pass": true,
+      "detail": "[\"'Bash_SSH' does not match '^[a-z0-9][a-z0-9-]*$'\"]"
+    },
+    {
+      "test": "F",
+      "case": "empty catalog libraries",
+      "expected": "rejected",
+      "got": "rejected",
+      "pass": true,
+      "detail": "['[] is too short']"
+    },
+    {
+      "test": "F",
+      "case": "empty catalog source_registry",
+      "expected": "rejected",
+      "got": "rejected",
+      "pass": true,
+      "detail": "['[] is too short']"
+    },
+    {
+      "test": "F",
+      "case": "malformed catalog baseline",
+      "expected": "rejected",
+      "got": "rejected",
+      "pass": true,
+      "detail": "[\"'nope' does not match '^[0-9a-f]{40}$'\"]"
+    },
+    {
+      "test": "F",
+      "case": "malformed lifecycle_stage",
+      "expected": "rejected",
+      "got": "rejected",
+      "pass": true,
+      "detail": "[\"'whenever' does not match '^stage-[1-9][0-9]*-[a-z0-9][a-z0-9-]*$'\"]"
+    },
+    {
+      "test": "F",
+      "case": "malformed ownership identifier",
+      "expected": "rejected",
+      "got": "rejected",
+      "pass": true,
+      "detail": "[\"'Some Agent' does not match '^[a-z0-9][a-z0-9-]*$'\"]"
+    },
+    {
+      "test": "F",
+      "case": "malformed source-lock baseline",
+      "expected": "rejected",
+      "got": "rejected",
+      "pass": true,
+      "detail": "[\"'xyz' does not match '^[0-9a-f]{40}$'\"]"
+    },
+    {
+      "test": "G",
+      "case": "receipt-known-libraries.yaml",
+      "expected": "accepted",
+      "got": "accepted",
+      "pass": true,
+      "detail": "ACCEPT: all 3 reviewed libraries present in catalog"
+    },
+    {
+      "test": "G",
+      "case": "receipt-unknown-library.yaml",
+      "expected": "rejected",
+      "got": "rejected",
+      "pass": true,
+      "detail": "REJECT: reviewed_libraries names library not in catalog: ['redis']"
+    },
+    {
+      "test": "H",
+      "case": "library-read-receipt rejects unknown property",
+      "expected": "rejected",
+      "got": "rejected",
+      "pass": true,
+      "detail": "[\"Additional properties are not allowed ('injected_extra_field' was unexpected)\"]"
+    },
+    {
+      "test": "H",
+      "case": "library-catalog rejects unknown property",
+      "expected": "rejected",
+      "got": "rejected",
+      "pass": true,
+      "detail": "[\"Additional properties are not allowed ('injected_extra_field' was unexpected)\"]"
+    },
+    {
+      "test": "H",
+      "case": "library-manifest rejects unknown property",
+      "expected": "rejected",
+      "got": "rejected",
+      "pass": true,
+      "detail": "[\"Additional properties are not allowed ('injected_extra_field' was unexpected)\"]"
+    },
+    {
+      "test": "H",
+      "case": "source-lock rejects unknown property",
+      "expected": "rejected",
+      "got": "rejected",
+      "pass": true,
+      "detail": "[\"Additional properties are not allowed ('injected_extra_field' was unexpected)\"]"
+    }
+  ]
+}

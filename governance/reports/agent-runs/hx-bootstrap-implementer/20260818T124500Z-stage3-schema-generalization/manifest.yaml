@@ -1,0 +1,50 @@
+schema: amendment-manifest@1
+attempt_id: 20260818T124500Z-stage3-schema-generalization
+amendment: Stage 3 Schema Generalization Corrective Amendment
+contract_revision: 1.0.1
+classification: stage-3-corrective-maintenance
+operational_baseline: 40cb303e73a685e8213b23c491330aaa471290d7
+library_read_gate_mode: full-gate
+sequencing_exception: REPORT-PLANE SEQUENCING EXCEPTION
+sequencing_exception_note: Canonical report plane governance/reports/agent-runs/ does not exist (Stage
+  4 scope, blocked). This bundle is provisional external. The Library Read Gate ran normally with mode
+  full-gate; the absent report plane does not weaken or reclassify it.
+canonical_report_plane: false
+canonical_destination_pending: governance/reports/agent-runs/hx-bootstrap-implementer/20260818T124500Z-stage3-schema-generalization/
+import_stage: 4
+retention: retain provisional copy until owner accepts the governed import
+report_sha256: 05e9c323bc75c695dcbee2ea9d84af1ce8f6ef096076bb29229b2a5e59eeacb0
+receipt_sha256: 7f7e254701fcc313e6b4d46fd34d0f308682ff5c676cb44a0b0e1cf600af9a21
+schema_supersession_sha256: 67263742786c32dc5b91cddf5d4c2e4393cd981ef01fec71501e3bf4f7ff80c1
+verification_hashes_sha256: 905012aaba5b881aba83874f22341f619305c496dbd61579ebdf7d1f55b4e307
+verification_artifacts:
+- path: verification/fixtures/negative/receipt-unknown-library.yaml
+  sha256: 5db7bb4a3b7937d5e93d8f1ee30063418c9da02d741036c74314f05f68dcf249
+- path: verification/fixtures/positive/receipt-known-libraries.yaml
+  sha256: 1bd9acc1946d0c87759303636576ce23c661e78aac48aa0094853c50fc02eb8f
+- path: verification/results/test-results.json
+  sha256: 0d96f43921418d2d555b8fbbab3b5061961b386a7d8f42f18034d02360af7072
+- path: verification/run_tests.py
+  sha256: 221fbd1203209423f7457348a7a8750942302ec1e92f9a1f4cf732dd24d3f94a
+- path: verification/semantic_catalog_check.py
+  sha256: 1a7211182566236d9ce13aec9b8ffe49d501770d16b05c29c85d8fba666c2060
+test_matrix:
+  total_cases: 43
+  failures: 0
+  verdict: ALL PASS
+repository_mutation_set:
+- path: library/_schemas/library-read-receipt.schema.yaml
+  previous_sha256: 7ff969d3750c30c4398db2c9582682cde0a44278c2517cb26dd7167ddd7b624f
+  current_sha256: 70ffdeab6d1ae93780cd24287bda8ae5c5ed73d63a00b4594c6f519161f3dec4
+- path: library/_schemas/library-manifest.schema.yaml
+  previous_sha256: fe0edfd9217eec3ca43cd8ea1ca4103798c0751d06442a4a4c63f8dac77d2027
+  current_sha256: 550a68a87d21f782931a265fb81f0f491c8c2757af90b060fb0bf4e150dde79b
+- path: library/_schemas/source-lock.schema.yaml
+  previous_sha256: 6eddc9a147ec8765d021ec99f719284ee7a09a6506d55421a6ffa981f1d5cd42
+  current_sha256: a941a7cde660176c79912d34b1381409649f864954906fb500b0cf4237d624df
+- path: library/_schemas/library-catalog.schema.yaml
+  previous_sha256: c7f6447fd7d2beb64d2c8b555496afce0a5e0156b99b649c917527ea7e585ca7
+  current_sha256: 344da5d19c3db5bb8caa9c0ab6133d714f3415d95697bc10b8c1d0f86684c531
+stage3_external_bundle: byte-unchanged
+independent_validation: PENDING - not claimed
+manifest_sha256: 15a5b8119c671ae836c201e4eea7cf1e37d8e0f7787c6823c3d075b5f1534df2

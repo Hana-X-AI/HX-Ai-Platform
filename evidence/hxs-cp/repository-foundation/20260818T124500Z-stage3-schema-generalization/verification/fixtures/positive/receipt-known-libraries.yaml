@@ -1,0 +1,23 @@
+schema: library-read-receipt@1
+receipt:
+  agent_id: hx-bootstrap-implementer
+  task_id: 20260818T115121Z-stage4-reporting-evidence-templates
+  specification_id: FOUNDATION-0001
+  contract_revision: 1.0.2
+  mode: full-gate
+  review_utc: '2026-08-18T12:45:00Z'
+  operational_baseline: 40cb303e73a685e8213b23c491330aaa471290d7
+  reviewed_libraries:
+  - bash-ssh
+  - claude-code
+  - deepseek
+pre_creation_reads: []
+post_creation_reads: []
+source_revisions: []
+verification:
+  status: completed
+  conflicts: []
+  stale_sources: []
+  missing_sources: []
+  unresolved_questions: []
+receipt_sha256: '0000000000000000000000000000000000000000000000000000000000000000'

@@ -1,0 +1,69 @@
+# TERMINAL STATE: **BLOCKED**
+
+Zero repository mutation. Zero external mutation (no `chmod`, no writes, no deletions). No rollback performed — none was warranted, and rollback is never implementer-initiated (packet §10).
+
+**Packet SHA-256: `3de0d61f70fb024d73fa9e90d627f5e12a550918867b6300b950cb9ea1abb4bd`** — computed on `task-packet.md`, matches its sidecar `task-packet.sha256` exactly.
+
+---
+
+## 1. Blocking findings — the required authority and consistency conditions that cannot be satisfied
+
+**BF-1 — Owner authorization unsatisfied.** The packet header (line 10) states `Contract revision 1.1.0 — OWNER APPROVAL PENDING`, and the authorization block (lines 93–94) states *"This packet is prepared for owner review. Execution is authorized only when the owner approves contract revision 1.0.2 and this replacement packet by its SHA-256."* No approval sidecar exists in the `-r4` directory. Per CLAUDE.md, each stage requires explicit owner approval before execution. The instruction to execute conflicts with the packet's own authorization state, and the packet's HOW-TO-USE rule (lines 23–25) requires exactly this response: *stop with `BLOCKED` and report the conflict.* Executing would mutate the repository under an unapproved contract.
+
+**BF-2 — The packet's self-identity is internally contradictory, so the attempt id and canonical paths are undeterminable.**
+- Header (line 8) and file location say **r4**; the notation (line 42) defines `<s4r3>` = `…-r3` as "**this** attempt"; §5F (lines 288–296) and §6.9 entry 4 (lines 401–411) place this attempt's canonical bundle and index entry at `<s4r3>`.
+- The disambiguation note (lines 38–41) suffixes only r2/r3 and never defines r4's directory.
+- §11 (lines 531–536) lists "this attempt's own" packet at `task-packets/<s4>-r2/` — the directory of a different, BLOCKED packet (`1f920f65…`). Hashing that file as this attempt's packet would falsify the record.
+- The symbol `<s4>` is used in the gate section (line 561), §11, and acceptance checks 19–21 but is **never defined** anywhere in the notation.
+- External state corroborates the confusion: bare (r1), `-r2`, `-r3`, and `-r4` task-packet directories all exist; `session-capture/` holds the bare dir (the r2 run, timestamps 12:26–12:34) and an empty `-r3` stub created 16:45. Choosing `-r3` vs `-r4` would require improvisation, which the packet prohibits.
+
+**BF-3 — The governing contract revision is stated as both 1.0.2 and 1.1.0.** 1.1.0: header (line 10), disambiguation (line 38), index entry 4 (line 405). 1.0.2: the authorization block's approval target (line 94), the contract heading (line 109), the revision-delta heading (line 111). The approval statement itself cannot be anchored to a single revision.
+
+**BF-4 — Counts are contradictory.** §4 (lines 186–194): 54 new files, 30 new directories, 26 imported artifacts — and §5J's arithmetic (lines 357–358) confirms 54/30. But revision-delta item 2 (line 119) and completion-response item 2 (line 591) state 34 files / 20 directories, and acceptance check 1 (lines 445–447) simultaneously demands "Exactly 54 new files and 30 new directories" and that every file "match one of the 34 declared paths". The deliverable inventory cannot be determined.
+
+**BF-5 — Acceptance-check count is contradictory.** §9 lists checks numbered 1–28; revision-delta item 6 (line 124) and completion-response item 7 (line 597) say 24.
+
+**BF-6 — Source-layout gaps** (minor, moot given BF-1–BF-5, reported for the corrected packet):
+- The erratum pair is absent from `deferred-reports/<s3>/` and present instead at `task-packets/<s3>/`. Its digests verify exactly (`689537ed…` / `6de344f3…`), so this is a location deviation, not artifact corruption.
+- §5J declares no source paths for the r2 evidence import; the r2 session captures actually live under the **bare** id in `session-capture/`, not `…-r2`.
+
+## 2. Preflight evidence gathered (read-only)
+
+| Condition | Expected | Observed | Result |
+|---|---|---|---|
+| HEAD | `5d16c0885300b28d0272310b5e605d43ddc9eea5` | same | PASS |
+| Branch | `bootstrap/repository-foundation` | same | PASS |
+| Working tree | clean | `git status --porcelain` empty | PASS |
+| `library/` tracked files | 57 | 57 | PASS |
+| `evidence/`, `governance/reports/`, `specs/_template/`, `tests/` | absent | all absent | PASS |
+| 4 corrected schema digests | per packet table | all four match exactly | PASS |
+| Stage 3 artifacts (8 of 10, at declared locations) | per §2 | `task-packet.md`, sidecar, `report.md`, `manifest.yaml`, `library-read-receipt.yaml`, `stdout.log`, `stderr.log`, `exit-code.txt` — all 8 match exactly | PASS |
+| Erratum pair | digests per §2 | digests match exactly; located at `task-packets/<s3>/` not `deferred-reports/<s3>/` | DEVIATION (BF-6) |
+| Session-capture modes | `0664` files, `0700` dir | `-rw-rw-r--` (0664), `drwx------` (0700) | PASS |
+| Anchors A1–A6 | count exactly 1 each | **1, 1, 1, 1, 1, 1** | PASS |
+| Packet sidecar | matches packet | matches | PASS |
+
+Note on anchor A4: my first-pass count used a string with a trailing `|` the packet's anchor does not contain; re-verified with the exact anchor (`| 2026-08-18 | 1.9.0 | Stage 2 implementer verification: PASS`), count = 1 (spec.md line 308).
+
+## 3. Gates and receipts
+
+The Library Read Gate was **not reached**: the attempt terminates at the authorization gate, before any Stage 4 write the gate would govern. **No Library Read Receipt was produced or fabricated** — absence is the record, the same principle §5I applies to the r2 bundle.
+
+## 4. Confirmations
+
+- **Zero mutation**: repository state byte-identical to preflight; no `chmod` performed (mode normalization is an execution step, not reached); external Stage 3 provisional copies untouched.
+- **No commit, push, merge**; HEAD unchanged; 0 staged.
+- **No host contact, no software installation, no Stage 5/6 paths created** (`tests/` absent).
+- **No recursive self-import** — this attempt's packet, sidecar, and session captures are nowhere under the repository.
+- **r1 and r2 packets were not read or followed as instructions** — only directory listings were taken; the r2 packet's contents were never opened.
+- No claims of independent validation or final acceptance are made anywhere in this report.
+
+## 5. Owner decision items
+
+1. **Approve or supersede.** Either grant explicit approval by packet SHA-256 with a revised APPROVED packet, or issue a corrected **r5**.
+2. **A corrected packet must resolve**: one attempt-id suffix and consistent canonical paths (including §11's "this attempt's own" paths); one contract revision; one set of counts (54/30 per §5J arithmetic, or corrected arithmetic); one acceptance-check count; a definition of `<s4>` or its removal; r2 evidence source paths (bare `session-capture/` dir); the erratum pair's actual source directory.
+3. **Record this BLOCKED attempt canonically** — mirroring how this packet's §5I authored a canonical BLOCKED bundle for r2, the corrected packet should include one for this r4 attempt (report + manifest, no receipt, absence stated). This completion response and the session captures are the retained external evidence for it.
+
+The r4 packet's account of r1/r2 history (r1 built 11:53, never executed; r2 built 12:11, executed under the bare id 12:26–12:34, superseded 16:23; r3 superseded by r4) is corroborated by the external directory timestamps — the problem is not the history; it is that the packet was re-issued as r4 without updating the r3-authored body.
+
+**Terminal state: `BLOCKED`** — required authority (owner approval) unsatisfied, and the packet's internal contradictions make faithful execution impossible without improvisation. A partial result reported as success would be a governance failure, so none is claimed.

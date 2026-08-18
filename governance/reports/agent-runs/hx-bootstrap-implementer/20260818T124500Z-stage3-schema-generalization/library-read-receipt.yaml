@@ -1,0 +1,91 @@
+schema: library-read-receipt@1
+receipt:
+  agent_id: hx-bootstrap-implementer
+  task_id: 20260818T124500Z-stage3-schema-generalization
+  specification_id: FOUNDATION-0001
+  contract_revision: 1.0.1
+  mode: full-gate
+  review_utc: '2026-08-18T16:11:23Z'
+  operational_baseline: 40cb303e73a685e8213b23c491330aaa471290d7
+  reviewed_libraries:
+  - bash-ssh
+  - claude-code
+pre_creation_reads:
+- path: AGENTS.md
+  sha256: de897c1b0b461f50dcda3c00a71206625a4b3175b61fa29fe3d98c16fc44c559
+  role: governance-instruction
+- path: CLAUDE.md
+  sha256: 2df4e475483ce0afbab58b29444c0443ab6ebbef8d240f456b7e0244a78de191
+  role: governance-instruction
+- path: knowledge/instructions.md
+  sha256: 83ebe67c6d63444c1c52c787a1e9d34b7bceb2051c59135f33d78021f138d30b
+  role: governance-instruction
+- path: governance/policy/agent-execution-and-reporting.md
+  sha256: d4e72e4a65b717f4c531d6321e8fed6d139df76d34a427e6c57d98eddb75059b
+  role: governance-policy
+- path: governance/policy/repository-identity.md
+  sha256: dc1c44d7c5c46c4958460f19201b17ad20c67ae4c5a48847aff1ea23cf7b314b
+  role: governance-policy
+- path: governance/directives/hx-sd-002-bash-ssh-orchestration-baseline.md
+  sha256: d9f7621ec6c3a6f3d72e4b5b8f92d539f971cf1f4b46a459b302ee3b151147d7
+  role: standing-directive
+- path: governance/directives/hx-sd-003-universal-library-read-gate.md
+  sha256: 5dc805543df699311e63eff4daaca002281b96206aef98e6f28671282bb37848
+  role: standing-directive
+- path: governance/directives/hx-sd-004-retained-evidence-and-report-out.md
+  sha256: 1de884edb5ccf58f062ca823369ac5dc9ca7105d3248c7b4f1177877e8196f9a
+  role: standing-directive
+- path: governance/directives/hx-sd-005-independent-validation.md
+  sha256: 6ddcdba44da82c5196bb1fce119696cd793c3221e1c0d376e40da72353d0da23
+  role: standing-directive
+- path: specs/repository-foundation/spec.md
+  sha256: 642dda796138ae8d2fe748ebefd7e929767ccbf162065ac835aa9cf653b9201b
+  role: active-specification
+- path: library/README.md
+  sha256: b451878d4935786f8ec6d7bc7104b429c26bbb3120bed7c4701a474d31ec0c6e
+  role: library-readme
+- path: library/catalog/index.yaml
+  sha256: 88d533c1833b0d8320dd1b062a2f2a4610ddc14142706c952332bebb22e76639
+  role: library-catalog
+- path: library/_shared/bash-ssh/library.yaml
+  sha256: be11c763e3cf3539f586a3e1436df4727469bd2cb168939b95c073b79b35a665
+  role: library-manifest
+- path: library/_shared/bash-ssh/source-lock.yaml
+  sha256: 74081a29a78c39c2aaef728b449baae3e9e51643330cb4171edf5610741d4536
+  role: source-lock
+- path: library/_shared/bash-ssh/references/operational-notes.md
+  sha256: c32398419fc82585c2effbd5ebe5a9dd5f5736b9a452b4f07d610a5ff687d77f
+  role: library-reference
+- path: library/technologies/claude-code/library.yaml
+  sha256: d23f301823133dad1fb417eb81ec19a55105ba2ada90cea3b814821a292003c7
+  role: library-manifest
+- path: library/technologies/claude-code/source-lock.yaml
+  sha256: fcb0afb2633d6ad926634eb059db2aeebbaf278bea2a30473b0862ee2114e3cf
+  role: source-lock
+- path: library/technologies/claude-code/references/operational-notes.md
+  sha256: 98f6db58fe29ac39c00f73bb38ce554e3e6add8c9bac24803c9ab887828a27d9
+  role: library-reference
+post_creation_reads:
+- path: library/_schemas/library-read-receipt.schema.yaml
+  sha256: 70ffdeab6d1ae93780cd24287bda8ae5c5ed73d63a00b4594c6f519161f3dec4
+  role: generalized-schema
+- path: library/_schemas/library-manifest.schema.yaml
+  sha256: 550a68a87d21f782931a265fb81f0f491c8c2757af90b060fb0bf4e150dde79b
+  role: generalized-schema
+- path: library/_schemas/source-lock.schema.yaml
+  sha256: a941a7cde660176c79912d34b1381409649f864954906fb500b0cf4237d624df
+  role: generalized-schema
+- path: library/_schemas/library-catalog.schema.yaml
+  sha256: 344da5d19c3db5bb8caa9c0ab6133d714f3415d95697bc10b8c1d0f86684c531
+  role: generalized-schema
+source_revisions: []
+verification:
+  status: completed
+  conflicts: []
+  stale_sources: []
+  missing_sources: []
+  unresolved_questions:
+  - Semantic catalog-membership validation is transient here; Stage 5 must install
+    the permanent validator.
+  - 'F1: Stage 3 receipt records /tmp staging paths; recorded, deliberately uncorrected.'
+receipt_sha256: 7f7e254701fcc313e6b4d46fd34d0f308682ff5c676cb44a0b0e1cf600af9a21

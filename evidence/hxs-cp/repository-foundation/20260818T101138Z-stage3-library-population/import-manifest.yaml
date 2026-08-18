@@ -1,0 +1,106 @@
+schema: import-manifest@1
+contract_revision: 1.2.0
+importing_attempt: 20260818T171623Z-stage4-reporting-evidence-templates
+imported_attempt: 20260818T101138Z-stage3-library-population
+scope: "Stage 3 library population \u2014 report bundle (group D) and evidence (group E)"
+import_timestamp_utc: '2026-08-18T17:38:22Z'
+artifacts:
+- source: /home/hxsa/.local/state/hx-ai-platform/task-packets/20260818T101138Z-stage3-library-population/erratum-2.1.2.md
+  destination: evidence/hxs-cp/repository-foundation/20260818T101138Z-stage3-library-population/erratum-2.1.2.md
+  kind: erratum
+  byte_sha256: 689537ed50f3ebfc9b5e7f945647ed3b6eb13bb190733b67b68da55090e105ad
+  byte_count: 5256
+- source: /home/hxsa/.local/state/hx-ai-platform/task-packets/20260818T101138Z-stage3-library-population/erratum-2.1.2.sha256
+  destination: evidence/hxs-cp/repository-foundation/20260818T101138Z-stage3-library-population/erratum-2.1.2.sha256
+  kind: sidecar
+  byte_sha256: 6de344f3182a0288e3bedbb01e0a31fe136e9f6c33df9807d940a2d2b48f7e41
+  byte_count: 83
+- source: /home/hxsa/.local/state/hx-ai-platform/session-capture/20260818T101138Z-stage3-library-population/exit-code.txt
+  destination: evidence/hxs-cp/repository-foundation/20260818T101138Z-stage3-library-population/session/exit-code.txt
+  kind: capture
+  byte_sha256: 418a5c17f33c70e99b0cc0a07fce69191489cfedc94164bfa903785777c5bd4b
+  byte_count: 7
+  mode:
+    pre: 0o664
+    post: 0o600
+    pre_digest: 418a5c17f33c70e99b0cc0a07fce69191489cfedc94164bfa903785777c5bd4b
+    post_digest: 418a5c17f33c70e99b0cc0a07fce69191489cfedc94164bfa903785777c5bd4b
+    change: 0664 -> 0600; chmod alters no bytes; digest unchanged
+- source: /home/hxsa/.local/state/hx-ai-platform/session-capture/20260818T101138Z-stage3-library-population/stderr.log
+  destination: evidence/hxs-cp/repository-foundation/20260818T101138Z-stage3-library-population/session/stderr.log
+  kind: capture
+  byte_sha256: 158b5519a79e6e40c47ae929f87a6c1de9e290b82aa6c147731a5ac17c51a7bb
+  byte_count: 189
+  mode:
+    pre: 0o664
+    post: 0o600
+    pre_digest: 158b5519a79e6e40c47ae929f87a6c1de9e290b82aa6c147731a5ac17c51a7bb
+    post_digest: 158b5519a79e6e40c47ae929f87a6c1de9e290b82aa6c147731a5ac17c51a7bb
+    change: 0664 -> 0600; chmod alters no bytes; digest unchanged
+- source: /home/hxsa/.local/state/hx-ai-platform/session-capture/20260818T101138Z-stage3-library-population/stdout.log
+  destination: evidence/hxs-cp/repository-foundation/20260818T101138Z-stage3-library-population/session/stdout.log
+  kind: capture
+  byte_sha256: 6549235e19e0f28ca17831d5f3e5146f4f6cb02ab0d317324d2129818e5d096c
+  byte_count: 5373
+  mode:
+    pre: 0o664
+    post: 0o600
+    pre_digest: 6549235e19e0f28ca17831d5f3e5146f4f6cb02ab0d317324d2129818e5d096c
+    post_digest: 6549235e19e0f28ca17831d5f3e5146f4f6cb02ab0d317324d2129818e5d096c
+    change: 0664 -> 0600; chmod alters no bytes; digest unchanged
+- source: /home/hxsa/.local/state/hx-ai-platform/task-packets/20260818T101138Z-stage3-library-population/task-packet.md
+  destination: evidence/hxs-cp/repository-foundation/20260818T101138Z-stage3-library-population/task-packet.md
+  kind: packet
+  byte_sha256: 65e4fb0d36a5e83a036194b3cad8f13e588ec2230ddf383a6cdd499ec08d5f10
+  byte_count: 23394
+- source: /home/hxsa/.local/state/hx-ai-platform/task-packets/20260818T101138Z-stage3-library-population/task-packet.sha256
+  destination: evidence/hxs-cp/repository-foundation/20260818T101138Z-stage3-library-population/task-packet.sha256
+  kind: sidecar
+  byte_sha256: 38c38feadbf5e24c5c692500a3aa5774b1c6459fd9efce3aaaba680345b86a64
+  byte_count: 81
+- source: /home/hxsa/.local/state/hx-ai-platform/deferred-reports/20260818T101138Z-stage3-library-population/library-read-receipt.yaml
+  destination: governance/reports/agent-runs/hx-bootstrap-implementer/20260818T101138Z-stage3-library-population/library-read-receipt.yaml
+  kind: receipt
+  byte_sha256: 7eddc6ec8df8cfa0901623a5b178f9f640808d119fde1e29e1cf653df3094e7c
+  byte_count: 16448
+  canonical_sha256: 30e2bf9aacddb94ee0df29f13513ec5c21d4a6c8f72ca351d44111f5606c288d
+- source: /home/hxsa/.local/state/hx-ai-platform/deferred-reports/20260818T101138Z-stage3-library-population/manifest.yaml
+  destination: governance/reports/agent-runs/hx-bootstrap-implementer/20260818T101138Z-stage3-library-population/manifest.yaml
+  kind: manifest
+  byte_sha256: 0557b373d58584ccb4c665701a7ab03b1b3f98731e5412e7b7b4cfa0445a026f
+  byte_count: 1199
+  canonical_sha256: 9a4a7b0bdb43b69c325ad7f7806a68720aad56b1e88a518d746418cf1e62bbc3
+- source: /home/hxsa/.local/state/hx-ai-platform/deferred-reports/20260818T101138Z-stage3-library-population/report.md
+  destination: governance/reports/agent-runs/hx-bootstrap-implementer/20260818T101138Z-stage3-library-population/report.md
+  kind: report
+  byte_sha256: de07367a8b0ae87670da4f0312fed40773b7ca2bd41d137fc2948a48aa784b58
+  byte_count: 31272
+post_import_canonical_state:
+  canonical_retained_copy: governance/reports/agent-runs/hx-bootstrap-implementer/20260818T101138Z-stage3-library-population/
+  embedded_manifest_state: historical
+  external_provisional_copy: retained
+  supersession: none
+notes:
+- Packet and erratum imported as a linked pair, each with its integrity sidecar (contract 1.2.0 section
+  4 item 5; erratum 2.1.2 section 6).
+- Stage 3 session captures normalized 0664 -> 0600 (directory -> 0700); chmod alters no bytes; all three
+  digests unchanged by the mode change (section 4 item 7).
+- 'Imported Stage 3 manifest.yaml preserved verbatim; embedded historical state (canonical_report_plane:
+  false) is true as a point-in-time record and is not edited or contradicted in place.'
+- "Imported stderr.log preserved verbatim; the two claude-code:unrecognized_model lines (deepseek-v4-flash,\
+  \ deepseek-v4-pro[1m]) remain intact. The same warning class appears in the r2 and r3 stderr logs. No\
+  \ root cause is asserted \u2014 that requires a separately authorized controlled test."
+- Imported Stage 3 receipt retains its /tmp/hx3-acq/ staging paths in post_creation_reads byte-unchanged
+  (historical defect F1, recorded and deliberately uncorrected per check C29).
+provenance_only_not_imported:
+- path: /home/hxsa/.local/state/hx-ai-platform/task-packets/20260818T115121Z-stage4-reporting-evidence-templates/task-packet.md
+  sha256: 028d73e56e197a73acddf4f00d9575467a3d18b7a56f5ea021b9faac871a7b47
+  note: "Stage 4 packet r1 \u2014 never executed; provenance only; not imported; not an index entry"
+- path: /home/hxsa/.local/state/hx-ai-platform/task-packets/20260818T115121Z-stage4-reporting-evidence-templates-r3/task-packet.md
+  sha256: 3689cc08be3e026130ae695412890efebddd8ba601afbb3d784d74e33b7fb7c9
+  note: "Stage 4 packet r3 \u2014 never executed; provenance only; not imported; not an index entry"
+session_dir_mode:
+  path: evidence/hxs-cp/repository-foundation/20260818T101138Z-stage3-library-population/session
+  pre: 0o775
+  post: 0o700
+  change: 0775 -> 0700

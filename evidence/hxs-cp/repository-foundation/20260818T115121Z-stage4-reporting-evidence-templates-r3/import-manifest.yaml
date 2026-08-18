@@ -1,0 +1,62 @@
+schema: import-manifest@1
+contract_revision: 1.2.0
+importing_attempt: 20260818T171623Z-stage4-reporting-evidence-templates
+imported_attempt: 20260818T115121Z-stage4-reporting-evidence-templates-r3
+scope: "Stage 4 attempt r3 (BLOCKED) \u2014 executed packet and session evidence (group K)"
+import_timestamp_utc: '2026-08-18T17:38:22Z'
+artifacts:
+- source: /home/hxsa/.local/state/hx-ai-platform/task-packets/20260818T115121Z-stage4-reporting-evidence-templates-r3/SUPERSEDED.md
+  destination: evidence/hxs-cp/repository-foundation/20260818T115121Z-stage4-reporting-evidence-templates-r3/SUPERSEDED.md
+  kind: supersession-record
+  byte_sha256: e837f048827e2814e02465671f68dac7c1c616d9c29853ac05943aaf36abcdea
+  byte_count: 1268
+- source: /home/hxsa/.local/state/hx-ai-platform/session-capture/20260818T115121Z-stage4-reporting-evidence-templates-r3/exit-code.txt
+  destination: evidence/hxs-cp/repository-foundation/20260818T115121Z-stage4-reporting-evidence-templates-r3/session/exit-code.txt
+  kind: capture
+  byte_sha256: 418a5c17f33c70e99b0cc0a07fce69191489cfedc94164bfa903785777c5bd4b
+  byte_count: 7
+  mode:
+    asserted: 0o600
+    change: "none \u2014 asserted, not changed"
+    digest: 418a5c17f33c70e99b0cc0a07fce69191489cfedc94164bfa903785777c5bd4b
+- source: /home/hxsa/.local/state/hx-ai-platform/session-capture/20260818T115121Z-stage4-reporting-evidence-templates-r3/stderr.log
+  destination: evidence/hxs-cp/repository-foundation/20260818T115121Z-stage4-reporting-evidence-templates-r3/session/stderr.log
+  kind: capture
+  byte_sha256: 158b5519a79e6e40c47ae929f87a6c1de9e290b82aa6c147731a5ac17c51a7bb
+  byte_count: 189
+  mode:
+    asserted: 0o600
+    change: "none \u2014 asserted, not changed"
+    digest: 158b5519a79e6e40c47ae929f87a6c1de9e290b82aa6c147731a5ac17c51a7bb
+- source: /home/hxsa/.local/state/hx-ai-platform/session-capture/20260818T115121Z-stage4-reporting-evidence-templates-r3/stdout.log
+  destination: evidence/hxs-cp/repository-foundation/20260818T115121Z-stage4-reporting-evidence-templates-r3/session/stdout.log
+  kind: capture
+  byte_sha256: 8ce7d3727504f543c0aead6ea9ed86fc444ab794a58d689d3b24c3a9226bf555
+  byte_count: 7847
+  mode:
+    asserted: 0o600
+    change: "none \u2014 asserted, not changed"
+    digest: 8ce7d3727504f543c0aead6ea9ed86fc444ab794a58d689d3b24c3a9226bf555
+- source: /home/hxsa/.local/state/hx-ai-platform/task-packets/20260818T115121Z-stage4-reporting-evidence-templates-r4/task-packet.md
+  destination: evidence/hxs-cp/repository-foundation/20260818T115121Z-stage4-reporting-evidence-templates-r3/task-packet.md
+  kind: packet-executed
+  byte_sha256: 3de0d61f70fb024d73fa9e90d627f5e12a550918867b6300b950cb9ea1abb4bd
+  byte_count: 34822
+- source: /home/hxsa/.local/state/hx-ai-platform/task-packets/20260818T115121Z-stage4-reporting-evidence-templates-r4/task-packet.sha256
+  destination: evidence/hxs-cp/repository-foundation/20260818T115121Z-stage4-reporting-evidence-templates-r3/task-packet.sha256
+  kind: sidecar
+  byte_sha256: 96e7c824fa6b6ea75958425047649d50bdd024bbf7e46e35d0a6bb354b8f92c1
+  byte_count: 81
+post_import_canonical_state:
+  canonical_retained_copy: governance/reports/agent-runs/hx-bootstrap-implementer/20260818T115121Z-stage4-reporting-evidence-templates-r3/
+  embedded_manifest_state: historical
+  external_provisional_copy: retained
+  supersession: none
+notes:
+- Attempt r3 executed packet r4 (3de0d61f70fb024d73fa9e90d627f5e12a550918867b6300b950cb9ea1abb4bd); task-packet.md
+  and task-packet.sha256 import from the r4 packet directory per the canonical path manifest.
+- Session captures asserted mode 0600 at import (source mode 0600 preserved); no mode change performed;
+  digests unchanged.
+- 'The r3 attempt produced no Library Read Receipt: it BLOCKED at preflight on internal packet defects
+  before any gate step that could produce a receipt. No receipt exists in its report bundle; the absence
+  is recorded in report.md and manifest.yaml (section 4 item 9).'

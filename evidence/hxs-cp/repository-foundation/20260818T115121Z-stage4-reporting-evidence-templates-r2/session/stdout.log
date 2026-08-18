@@ -1,0 +1,64 @@
+# STAGE 4 COMPLETION RESPONSE — TERMINAL STATE: `BLOCKED`
+
+The attempt halted at the **Library Read Gate (HX-SD-003), step 4**, before any Stage 4 write. The packet's receipt requirements are jointly unsatisfiable with the Stage-3-pinned receipt schema. Per the packet — *"If the receipt cannot be completed, stop with `BLOCKED`"* — I stopped, performed no rollback, and created no partial state.
+
+**Task packet SHA-256:** `1f920f65fda9459450f18486d4ad57d4d5fb63a1b3ba1c8274d472a5608a31ce` (matches `task-packet.sha256`).
+
+---
+
+## 1. Preflight evidence — ALL PASS
+
+`HEAD` = `40cb303e73a685e8213b23c491330aaa471290d7` ✓; working tree clean ✓; branch `bootstrap/repository-foundation` ✓; `library/` = 57 tracked files ✓; `evidence/`, `governance/reports/`, `specs/_template/`, `tests/` all absent ✓. All ten digests verified:
+
+| Artifact | SHA-256 | Match |
+|---|---|---|
+| task-packet.md (S3) | `65e4fb0d…08d5f10` | ✓ |
+| task-packet.sha256 (S3) | `38c38fea…b86a64` | ✓ |
+| erratum-2.1.2.md | `689537ed…90e105ad` | ✓ |
+| erratum-2.1.2.sha256 | `6de344f3…48f7e41` | ✓ |
+| report.md | `de07367a…aa784b58` | ✓ |
+| manifest.yaml (byte-level) | `0557b373…445a026f` | ✓ |
+| library-read-receipt.yaml (byte-level) | `7eddc6ec…3094e7c` | ✓ |
+| stdout.log | `6549235e…8e5d096c` | ✓ |
+| stderr.log | `158b5519…5c51a7bb` | ✓ |
+| exit-code.txt | `418a5c17…5c5bd4b` | ✓ |
+
+Canonical digests (erratum 2.1.2): receipt `30e2bf9a…5606c288d`, manifest `9a4a7b0b…e62bbc3` — **both reproduced mechanically** by the canonical-JSON procedure (parse YAML, remove self-hash key, sorted-key compact JSON, UTF-8, SHA-256), confirming the procedure was correctly understood and ready for use.
+
+## 2. Created-file inventory
+**0 files, 0 directories.** Halted at the gate, before any Stage 4 write.
+
+## 3–6. Import reconciliation / mode normalization / canonical-state fields / anchor results
+Not performed (blocked at gate). `specs/repository-foundation/spec.md` unmodified; session-capture files un-chmodded (still `0664`, directory `0700`, digests unchanged).
+
+## 7. Acceptance checks
+Not executed. **Check 20 is unsatisfiable as written** (see item 14); gate step 4 fails first, so the attempt halts before checks run.
+
+## 8. Library Read Receipt — **NOT produced** (the blocking defect)
+**The conflict, precisely.** Packet gate step 4 and check 20 require the Stage 4 receipt to: (a) validate against `library/_schemas/library-read-receipt.schema.yaml`; (b) name attempt `<s4>`; (c) be distinct from the Stage 3 receipt (no copying). The schema pins **seven Stage 3 constants**: `task_id` = `<s3>`, `contract_revision` = `2.1.1`, `mode` = `bootstrap-sequencing-exception`, `sequencing_exception` = `BOOTSTRAP SEQUENCING EXCEPTION`, `operational_baseline` = `0d5cbcfa…`, `agent_id`, and `reviewed_libraries` min/max = exactly 8. A genuine Stage 4 receipt (task `<s4>`, contract `1.0.2`, full gate, baseline `40cb303e…`) produces **6 Draft7Validator violations** (mechanically demonstrated). A schema-valid receipt would necessarily claim the Stage 3 identity — a prohibited copy. `library/` is frozen (section 3), so the schema cannot be corrected within this attempt; the packet is immutable. *"Do not improvise around it"* — I did not.
+
+**Libraries selected and rationale** (gate steps 1–3 completed in full): read `library/README.md`, `library/catalog/index.yaml`, and for the selected libraries their `library.yaml`, `source-lock.yaml`, and `references/operational-notes.md` — **bash-ssh** (HX-SD-002: this task executes native Bash only — chmod, sha256sum, cp, git); **claude-code** (this attempt runs inside the Claude Code harness; model-configuration surface); **deepseek** (this attempt's provider per the packet header). Judged not applicable: **ubuntu-server, nvidia-cuda, ollama, qwen** (no host/GPU/runtime/model-portfolio work in this stage), **kimi** (not this attempt's provider). Note the secondary conflict: the packet's selection-with-rationale model ("including why any library was judged not applicable") implies subsets are legitimate, while the schema demands exactly 8 — reinforcing the schema mismatch.
+
+## 9–10. Report bundle / index entries
+Not created.
+
+## 11. This attempt's external evidence (referenced, not imported)
+- `…/task-packets/<s4>-r2/task-packet.md` — `1f920f65…8a31ce`
+- `…/task-packets/<s4>-r2/task-packet.sha256` — sidecar matches packet digest
+- `…/session-capture/<s4>/stdout.log`, `stderr.log`, `exit-code.txt` — paths exist (dir `0700`); digests **deferred to Stage 6 import** per section 11 (files are being written while this attempt runs)
+
+## 12. Exact Git status (at halt)
+HEAD `40cb303e73a685e8213b23c491330aaa471290d7`; branch `bootstrap/repository-foundation`; staged **0**; tracked modifications **0**; untracked **0**. Working tree clean.
+
+## 13. External Stage 3 provisional copies
+All present; all 10 re-verified against section 2 digests; **nothing deleted**; modes unchanged.
+
+## 14. Exceptions / blocked items / unresolved findings
+- **Primary blocker:** check 20 + gate step 4 are jointly unsatisfiable (schema Stage-3 consts vs. requirement to name `<s4>` and be distinct). **What is missing:** owner authorization for one of — (i) a receipt-schema revision (stage-agnostic or per-attempt values), or (ii) a revised packet/erratum adjusting the validation requirement. A corrected attempt needs only that decision; preflight, imports, and the hashing procedure are all verified ready.
+- **Report-out note:** HX-SD-004 demands a retained report for every outcome, but the packet gates all Stage 4 writes behind the receipt and defines the canonical bundle only for a completed attempt. This completion response, retained in the harness session capture, is the report-out; the owner decides disposition.
+- **Recovery enumeration:** none — zero paths created; nothing to remove.
+
+## 15. Boundary confirmations
+No commit, push, merge, or remote change; no HXS-1–HXS-4 contact; no installation or deployment; **no rollback performed**; no recursive self-import; no Stage 5/6 paths created; no independent-validation or acceptance claim (this is an implementer-level BLOCKED result only).
+
+**Terminal state: `BLOCKED`** — receipt requirement unsatisfiable as written; halted in place with zero mutation; owner decision requested.

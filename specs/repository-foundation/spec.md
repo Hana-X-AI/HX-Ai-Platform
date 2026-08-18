@@ -1,7 +1,7 @@
 ---
 id: FOUNDATION-0001
 title: Repository foundation (bootstrap)
-status: In Progress — Stage 2 of 6; accepted for progression
+status: In Progress — Stage 4 of 6; in execution under contract 1.2.0
 version: 1.0.0
 ratified: 2026-08-18
 ---
@@ -66,7 +66,7 @@ appear in either plane.
 │       └── constitution.md                        [S2]
 ├── evidence/                                      [S4]
 │   ├── README.md                                  [S4]
-│   ├── hxs-cp/                                    [S4 governed-empty; bootstrap evidence S6]
+│   ├── hxs-cp/                                    [S4; Stage 3, amendment, and blocked Stage 4 attempt evidence imported S4; bootstrap evidence S6]
 │   ├── hxs-1/                                     [S4 governed-empty]
 │   ├── hxs-2/                                     [S4 governed-empty]
 │   ├── hxs-3/                                     [S4 governed-empty]
@@ -99,7 +99,7 @@ appear in either plane.
 │           ├── craig-ollama/                      [S4]
 │           ├── quincy-model-portfolio/            [S4]
 │           ├── tessa-independent-validation/      [S4]
-│           └── hx-bootstrap-implementer/          [S4 dir; populated S6]
+│           └── hx-bootstrap-implementer/          [S4 dir; Stage 3, amendment, two blocked Stage 4 attempts, and current Stage 4 attempt recorded S4; bootstrap attempt S6]
 ├── knowledge/                                     [S2]
 │   └── instructions.md                            [S2]
 ├── library/                                       [S3]
@@ -214,8 +214,8 @@ validation (ADR-0002).
 |-------|-------|------------|
 | Stage 1 | Canonical structure, root controls, five-file reconciliation | Approved 2026-08-18; execution report pending review |
 | Stage 2 | Governance, permanent agent contracts, and host boundaries | Accepted for progression — independent validation pending |
-| Stage 3 | Governed local-library population | Requires separate owner approval |
-| Stage 4 | Reporting, evidence, receipts, and specification templates | Requires separate owner approval |
+| Stage 3 | Governed local-library population | Owner-accepted for progression; corrective amendment accepted at `5d16c0885300b28d0272310b5e605d43ddc9eea5`; Tessa validation pending |
+| Stage 4 | Reporting, evidence, receipts, and specification templates | In execution under contract 1.2.0 |
 | Stage 5 | Deterministic repository validator | Requires separate owner approval |
 | Stage 6 | Bootstrap report and independent-validation handoff | Requires separate owner approval |
 
@@ -306,3 +306,4 @@ validation (ADR-0002).
 | 2026-08-18 | 1.7.0 | Owner approved the final Stage 1 execution contract; Stage 1 executed. Owner review of the Stage 1 execution report is pending. |
 | 2026-08-18 | 1.8.0 | Stage 2 executed per the owner-approved execution contract; owner review pending. |
 | 2026-08-18 | 1.9.0 | Stage 2 implementer verification: PASS; Stage 2 accepted for progression by the owner; independent Kimi/Tessa validation pending; Stage 3 not authorized. |
+| 2026-08-18 | 1.10.0 | Stage 4 executed under contract 1.2.0: Stage 3 acceptance, erratum 2.1.2, and the schema-generalization corrective amendment recorded; Stage 4 attempts r2 and r3 recorded as BLOCKED with zero repository mutation; Tessa independent validation pending. |

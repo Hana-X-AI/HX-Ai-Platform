@@ -1,0 +1,57 @@
+schema: stage4-blocked-attempt-manifest@1
+recording_contract_revision: 1.2.0
+recording_attempt: 20260818T171623Z-stage4-reporting-evidence-templates
+recorded_attempt: 20260818T115121Z-stage4-reporting-evidence-templates-r3
+agent_id: hx-bootstrap-implementer
+recorded_terminal_state: BLOCKED
+recorded_executed_packet_sha256: 3de0d61f70fb024d73fa9e90d627f5e12a550918867b6300b950cb9ea1abb4bd
+recorded_historical_contract_revision: 1.1.0
+cause_summary: >-
+  Internal packet defects, recorded by the attempt as blocking findings BF-1
+  through BF-6: the packet declared itself unapproved and named the wrong
+  approval target; its attempt identity and contract revision were
+  self-contradictory; counts and check totals disagreed; a placeholder was
+  undefined. The attempt halted at preflight. The findings were accepted as
+  correct by the owner.
+zero_mutation: >-
+  True. Zero repository mutation by the recorded attempt; no file or directory
+  created or modified. Zero external mutation (no chmod, no writes, no
+  deletions). Verified against the attempt's own completion response and
+  session evidence.
+rollback_performed: false
+rollback_statement: >-
+  No rollback was performed by the recorded attempt, and none was performed
+  during the recording import. Rollback is never implementer-initiated.
+supersession_statement: >-
+  Contract revision 1.2.0 supersedes the packet executed by this attempt. The
+  superseded-packet records (SUPERSEDED.md) are imported separately and
+  retained unmodified.
+bundle_files:
+  - path: governance/reports/agent-runs/hx-bootstrap-implementer/20260818T115121Z-stage4-reporting-evidence-templates-r3/report.md
+    role: canonical-blocked-report
+    sha256: 4142a229c2c59ad84a5b64c5aa4e09dcf1eed74edd79e7ce77e198de764c04ef
+  - path: governance/reports/agent-runs/hx-bootstrap-implementer/20260818T115121Z-stage4-reporting-evidence-templates-r3/manifest.yaml
+    role: manifest
+imported_evidence:
+  - path: evidence/hxs-cp/repository-foundation/20260818T115121Z-stage4-reporting-evidence-templates-r3/task-packet.md
+    sha256: 3de0d61f70fb024d73fa9e90d627f5e12a550918867b6300b950cb9ea1abb4bd
+    source_note: imported from the -r4 packet directory per the canonical path manifest
+  - path: evidence/hxs-cp/repository-foundation/20260818T115121Z-stage4-reporting-evidence-templates-r3/task-packet.sha256
+    sha256: 96e7c824fa6b6ea75958425047649d50bdd024bbf7e46e35d0a6bb354b8f92c1
+    source_note: imported from the -r4 packet directory per the canonical path manifest
+  - path: evidence/hxs-cp/repository-foundation/20260818T115121Z-stage4-reporting-evidence-templates-r3/SUPERSEDED.md
+    sha256: e837f048827e2814e02465671f68dac7c1c616d9c29853ac05943aaf36abcdea
+    source_note: supersession record for the never-executed r3 packet
+  - path: evidence/hxs-cp/repository-foundation/20260818T115121Z-stage4-reporting-evidence-templates-r3/session/stdout.log
+    sha256: 8ce7d3727504f543c0aead6ea9ed86fc444ab794a58d689d3b24c3a9226bf555
+  - path: evidence/hxs-cp/repository-foundation/20260818T115121Z-stage4-reporting-evidence-templates-r3/session/stderr.log
+    sha256: 158b5519a79e6e40c47ae929f87a6c1de9e290b82aa6c147731a5ac17c51a7bb
+  - path: evidence/hxs-cp/repository-foundation/20260818T115121Z-stage4-reporting-evidence-templates-r3/session/exit-code.txt
+    sha256: 418a5c17f33c70e99b0cc0a07fce69191489cfedc94164bfa903785777c5bd4b
+receipt_status: >-
+  ABSENT BY CAUSE. This bundle deliberately contains no
+  library-read-receipt.yaml. The recorded attempt blocked at preflight on
+  internal packet defects, before the Library Read Gate could complete and
+  before any receipt could be produced. The absence is the evidence; creating
+  one would falsify the record.
+validation_status: Tessa independent validation pending

@@ -1,0 +1,29 @@
+schema: schema-supersession@1
+attempt_id: 20260818T124500Z-stage3-schema-generalization
+amendment: Stage 3 Schema Generalization Corrective Amendment, revision 1.0.1
+operational_baseline: 40cb303e73a685e8213b23c491330aaa471290d7
+supersession: additive
+note: >-
+  The prior digests remain true point-in-time records of Stage 3 execution.
+  They are superseded as current state, not corrected as fact. The Stage 3
+  library-read-receipt.yaml and report.md that record them are byte-unchanged.
+schemas:
+  - path: library/_schemas/library-read-receipt.schema.yaml
+    previous_sha256: 7ff969d3750c30c4398db2c9582682cde0a44278c2517cb26dd7167ddd7b624f
+    current_sha256: 70ffdeab6d1ae93780cd24287bda8ae5c5ed73d63a00b4594c6f519161f3dec4
+  - path: library/_schemas/library-manifest.schema.yaml
+    previous_sha256: fe0edfd9217eec3ca43cd8ea1ca4103798c0751d06442a4a4c63f8dac77d2027
+    current_sha256: 550a68a87d21f782931a265fb81f0f491c8c2757af90b060fb0bf4e150dde79b
+  - path: library/_schemas/source-lock.schema.yaml
+    previous_sha256: 6eddc9a147ec8765d021ec99f719284ee7a09a6506d55421a6ffa981f1d5cd42
+    current_sha256: a941a7cde660176c79912d34b1381409649f864954906fb500b0cf4237d624df
+  - path: library/_schemas/library-catalog.schema.yaml
+    previous_sha256: c7f6447fd7d2beb64d2c8b555496afce0a5e0156b99b649c917527ea7e585ca7
+    current_sha256: 344da5d19c3db5bb8caa9c0ab6133d714f3415d95697bc10b8c1d0f86684c531
+recorded_in_historical_artifacts:
+  - path: deferred-reports/20260818T101138Z-stage3-library-population/library-read-receipt.yaml
+    field: post_creation_reads
+    disposition: byte-unchanged; historical record retained
+  - path: deferred-reports/20260818T101138Z-stage3-library-population/report.md
+    field: section 12 digest inventory
+    disposition: byte-unchanged; historical record retained

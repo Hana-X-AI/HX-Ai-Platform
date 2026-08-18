@@ -1,0 +1,70 @@
+schema: import-manifest@1
+contract_revision: 1.2.0
+importing_attempt: 20260818T171623Z-stage4-reporting-evidence-templates
+imported_attempt: 20260818T124500Z-stage3-schema-generalization
+scope: "Stage 3 schema-generalization corrective amendment \u2014 report bundle (group F) and verification\
+  \ evidence (group G)"
+import_timestamp_utc: '2026-08-18T17:38:22Z'
+artifacts:
+- source: /home/hxsa/.local/state/hx-ai-platform/deferred-reports/20260818T124500Z-stage3-schema-generalization/verification/fixtures/negative/receipt-unknown-library.yaml
+  destination: evidence/hxs-cp/repository-foundation/20260818T124500Z-stage3-schema-generalization/verification/fixtures/negative/receipt-unknown-library.yaml
+  kind: fixture-negative
+  byte_sha256: 5db7bb4a3b7937d5e93d8f1ee30063418c9da02d741036c74314f05f68dcf249
+  byte_count: 639
+- source: /home/hxsa/.local/state/hx-ai-platform/deferred-reports/20260818T124500Z-stage3-schema-generalization/verification/fixtures/positive/receipt-known-libraries.yaml
+  destination: evidence/hxs-cp/repository-foundation/20260818T124500Z-stage3-schema-generalization/verification/fixtures/positive/receipt-known-libraries.yaml
+  kind: fixture-positive
+  byte_sha256: 1bd9acc1946d0c87759303636576ce23c661e78aac48aa0094853c50fc02eb8f
+  byte_count: 658
+- source: /home/hxsa/.local/state/hx-ai-platform/deferred-reports/20260818T124500Z-stage3-schema-generalization/verification/results/test-results.json
+  destination: evidence/hxs-cp/repository-foundation/20260818T124500Z-stage3-schema-generalization/verification/results/test-results.json
+  kind: results
+  byte_sha256: 0d96f43921418d2d555b8fbbab3b5061961b386a7d8f42f18034d02360af7072
+  byte_count: 8862
+- source: /home/hxsa/.local/state/hx-ai-platform/deferred-reports/20260818T124500Z-stage3-schema-generalization/verification/results/verification-hashes.txt
+  destination: evidence/hxs-cp/repository-foundation/20260818T124500Z-stage3-schema-generalization/verification/results/verification-hashes.txt
+  kind: results-hashes
+  byte_sha256: 905012aaba5b881aba83874f22341f619305c496dbd61579ebdf7d1f55b4e307
+  byte_count: 554
+- source: /home/hxsa/.local/state/hx-ai-platform/deferred-reports/20260818T124500Z-stage3-schema-generalization/verification/run_tests.py
+  destination: evidence/hxs-cp/repository-foundation/20260818T124500Z-stage3-schema-generalization/verification/run_tests.py
+  kind: harness
+  byte_sha256: 221fbd1203209423f7457348a7a8750942302ec1e92f9a1f4cf732dd24d3f94a
+  byte_count: 9061
+- source: /home/hxsa/.local/state/hx-ai-platform/deferred-reports/20260818T124500Z-stage3-schema-generalization/verification/semantic_catalog_check.py
+  destination: evidence/hxs-cp/repository-foundation/20260818T124500Z-stage3-schema-generalization/verification/semantic_catalog_check.py
+  kind: semantic-checker
+  byte_sha256: 1a7211182566236d9ce13aec9b8ffe49d501770d16b05c29c85d8fba666c2060
+  byte_count: 1162
+- source: /home/hxsa/.local/state/hx-ai-platform/deferred-reports/20260818T124500Z-stage3-schema-generalization/library-read-receipt.yaml
+  destination: governance/reports/agent-runs/hx-bootstrap-implementer/20260818T124500Z-stage3-schema-generalization/library-read-receipt.yaml
+  kind: receipt
+  byte_sha256: 35300d17752d625f02bd7fbe68770b4eab49d3f7951a539a4df6f993f4de69f5
+  byte_count: 4189
+  canonical_sha256: 7f7e254701fcc313e6b4d46fd34d0f308682ff5c676cb44a0b0e1cf600af9a21
+- source: /home/hxsa/.local/state/hx-ai-platform/deferred-reports/20260818T124500Z-stage3-schema-generalization/manifest.yaml
+  destination: governance/reports/agent-runs/hx-bootstrap-implementer/20260818T124500Z-stage3-schema-generalization/manifest.yaml
+  kind: manifest
+  byte_sha256: 1e8612342623f9fde4534a64f3bbf0f8d427a12bd77e638c3f7eefaa8a4571aa
+  byte_count: 3054
+  canonical_sha256: 15a5b8119c671ae836c201e4eea7cf1e37d8e0f7787c6823c3d075b5f1534df2
+- source: /home/hxsa/.local/state/hx-ai-platform/deferred-reports/20260818T124500Z-stage3-schema-generalization/report.md
+  destination: governance/reports/agent-runs/hx-bootstrap-implementer/20260818T124500Z-stage3-schema-generalization/report.md
+  kind: report
+  byte_sha256: 05e9c323bc75c695dcbee2ea9d84af1ce8f6ef096076bb29229b2a5e59eeacb0
+  byte_count: 9421
+- source: /home/hxsa/.local/state/hx-ai-platform/deferred-reports/20260818T124500Z-stage3-schema-generalization/schema-supersession.yaml
+  destination: governance/reports/agent-runs/hx-bootstrap-implementer/20260818T124500Z-stage3-schema-generalization/schema-supersession.yaml
+  kind: supersession
+  byte_sha256: 67263742786c32dc5b91cddf5d4c2e4393cd981ef01fec71501e3bf4f7ff80c1
+  byte_count: 1806
+post_import_canonical_state:
+  canonical_retained_copy: governance/reports/agent-runs/hx-bootstrap-implementer/20260818T124500Z-stage3-schema-generalization/
+  embedded_manifest_state: historical
+  external_provisional_copy: retained
+  supersession: none
+notes:
+- "Verification harness (run_tests.py) and semantic checker (semantic_catalog_check.py) import as the\
+  \ record of a transient run \u2014 evidence, not tooling. They are not invoked as repository tests.\
+  \ Stage 5 owns the permanent validator (section 4 item 8)."
+- schema-supersession.yaml imported as additive; recorded in index.yaml entry 2 as additive.

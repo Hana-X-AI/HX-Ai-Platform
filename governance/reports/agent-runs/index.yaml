@@ -1,0 +1,149 @@
+schema: agent-run-index@1
+contract_revision: 1.2.0
+attempts:
+  - attempt_id: 20260818T101138Z-stage3-library-population
+    agent_id: hx-bootstrap-implementer
+    task_id: 20260818T101138Z-stage3-library-population
+    specification_id: FOUNDATION-0001
+    provider: DeepSeek via hx-claude-deepseek
+    stage: '3'
+    historical_contract_revision: 2.1.1
+    executed_packet_sha256: 65e4fb0d36a5e83a036194b3cad8f13e588ec2230ddf383a6cdd499ec08d5f10
+    erratum_sha256: 689537ed50f3ebfc9b5e7f945647ed3b6eb13bb190733b67b68da55090e105ad
+    implementer_status: COMPLETE
+    receipt: present
+    receipt_canonical_sha256: 30e2bf9aacddb94ee0df29f13513ec5c21d4a6c8f72ca351d44111f5606c288d
+    report_path: governance/reports/agent-runs/hx-bootstrap-implementer/20260818T101138Z-stage3-library-population/
+    evidence_path: evidence/hxs-cp/repository-foundation/20260818T101138Z-stage3-library-population/
+    started_at: '2026-08-18T10:26:27Z'
+    completed_at: '2026-08-18T10:58:38Z'
+    time_source: imported Stage 3 report section 6
+    validation_status: Tessa independent validation pending
+    notes: >-
+      Implementer-level structural result only. The imported manifest retains
+      its historical embedded state (canonical_report_plane: false) verbatim;
+      post-import canonical state is recorded additively below. The imported
+      receipt retains its /tmp/hx3-acq/ staging paths byte-unchanged
+      (historical defect F1, recorded and uncorrected).
+  - attempt_id: 20260818T124500Z-stage3-schema-generalization
+    agent_id: hx-bootstrap-implementer
+    task_id: 20260818T124500Z-stage3-schema-generalization
+    specification_id: FOUNDATION-0001
+    provider: DeepSeek via hx-claude-deepseek
+    stage: '3 corrective'
+    historical_contract_revision: 1.0.1
+    executed_packet_sha256: none — executed from an approved contract without a packet
+    implementer_status: COMPLETE
+    receipt: present
+    receipt_canonical_sha256: 7f7e254701fcc313e6b4d46fd34d0f308682ff5c676cb44a0b0e1cf600af9a21
+    schema_supersession: additive — schema-supersession.yaml
+    report_path: governance/reports/agent-runs/hx-bootstrap-implementer/20260818T124500Z-stage3-schema-generalization/
+    evidence_path: evidence/hxs-cp/repository-foundation/20260818T124500Z-stage3-schema-generalization/
+    started_at: null
+    completed_at: null
+    time_source: >-
+      No explicit start/completion times in the attempt's retained artifacts.
+      Attempt-id creation timestamp 2026-08-18T12:45:00Z; receipt review_utc
+      2026-08-18T16:11:23Z.
+    validation_status: Tessa independent validation pending
+    notes: >-
+      Corrective maintenance, not Stage 4 advancement. Verification harness
+      and semantic checker imported as the record of a transient run —
+      evidence, not repository tooling.
+  - attempt_id: 20260818T115121Z-stage4-reporting-evidence-templates-r2
+    agent_id: hx-bootstrap-implementer
+    task_id: 20260818T115121Z-stage4-reporting-evidence-templates
+    specification_id: FOUNDATION-0001
+    provider: DeepSeek via hx-claude-deepseek
+    stage: '4'
+    historical_contract_revision: 1.0.2
+    executed_packet_sha256: 1f920f65fda9459450f18486d4ad57d4d5fb63a1b3ba1c8274d472a5608a31ce
+    implementer_status: BLOCKED
+    receipt: absent — cause recorded
+    report_path: governance/reports/agent-runs/hx-bootstrap-implementer/20260818T115121Z-stage4-reporting-evidence-templates-r2/
+    evidence_path: evidence/hxs-cp/repository-foundation/20260818T115121Z-stage4-reporting-evidence-templates-r2/
+    started_at: null
+    completed_at: null
+    time_source: >-
+      Run window recorded as 12:26–12:34 UTC in retained evidence
+      (session-capture timestamps cited by the superseded r4 packet).
+    validation_status: Tessa independent validation pending
+    notes: >-
+      BLOCKED at Library Read Gate step 4: the receipt schema pinned Stage 3
+      values as const, so no valid Stage 4 receipt could exist. Zero
+      repository mutation; no rollback. Defect corrected by
+      20260818T124500Z-stage3-schema-generalization. No receipt exists in the
+      bundle; the absence is the evidence.
+  - attempt_id: 20260818T115121Z-stage4-reporting-evidence-templates-r3
+    agent_id: hx-bootstrap-implementer
+    task_id: 20260818T115121Z-stage4-reporting-evidence-templates
+    specification_id: FOUNDATION-0001
+    provider: DeepSeek via hx-claude-deepseek
+    stage: '4'
+    historical_contract_revision: 1.1.0
+    executed_packet_sha256: 3de0d61f70fb024d73fa9e90d627f5e12a550918867b6300b950cb9ea1abb4bd
+    implementer_status: BLOCKED
+    receipt: absent — cause recorded
+    report_path: governance/reports/agent-runs/hx-bootstrap-implementer/20260818T115121Z-stage4-reporting-evidence-templates-r3/
+    evidence_path: evidence/hxs-cp/repository-foundation/20260818T115121Z-stage4-reporting-evidence-templates-r3/
+    started_at: null
+    completed_at: null
+    time_source: >-
+      No run timestamps in the attempt's retained artifacts; capture
+      directory created 2026-08-18T16:45Z.
+    validation_status: Tessa independent validation pending
+    notes: >-
+      BLOCKED at preflight on internal packet defects (recorded as BF-1
+      through BF-6 in the attempt's own completion response): the packet
+      declared itself unapproved and named the wrong approval target; its
+      attempt identity and contract revision were self-contradictory; counts
+      and check totals disagreed; a placeholder was undefined. Zero
+      repository mutation; zero external mutation; no rollback. Findings
+      accepted as correct; contract 1.2.0 supersedes that packet. No receipt
+      exists in the bundle; the absence is the evidence.
+  - attempt_id: 20260818T171623Z-stage4-reporting-evidence-templates
+    agent_id: hx-bootstrap-implementer
+    task_id: 20260818T171623Z-stage4-reporting-evidence-templates
+    specification_id: FOUNDATION-0001
+    provider: DeepSeek via hx-claude-deepseek
+    stage: '4'
+    historical_contract_revision: 1.2.0
+    executed_packet_sha256: 7abe68067a80e743a9666c075eaa91e175b435cb7984000c8a63e414728bad06
+    implementer_status: COMPLETE
+    receipt: present
+    receipt_canonical_sha256: 76c2854e84debdd986f087e4608e7699ebe07c6bca74f90eb553a2ba619842c9
+    report_path: governance/reports/agent-runs/hx-bootstrap-implementer/20260818T171623Z-stage4-reporting-evidence-templates/
+    evidence_path: external — this attempt's evidence is referenced, not imported (recursive self-import prohibited); pending Stage 6 bootstrap import
+    started_at: '2026-08-18T17:27:44Z'
+    completed_at: '2026-08-18T17:54:59Z'
+    time_source: earliest session-capture mtime (start); final C01-C30 verification closeout (completion)
+    validation_status: Tessa independent validation pending
+    notes: >-
+      Implementer-level structural result only; not independent validation and
+      not final acceptance. The attempt's own packet, sidecar, path manifest,
+      validator, envelope, and session captures remain external.
+prohibited_non_entries: >-
+  Stage 4 packets r1 (028d73e56e197a73acddf4f00d9575467a3d18b7a56f5ea021b9faac871a7b47,
+  never executed) and r3 (3689cc08be3e026130ae695412890efebddd8ba601afbb3d784d74e33b7fb7c9,
+  never executed) are provenance only: not imported, not index entries.
+post_import_canonical_state:
+  - imported_bundle: 20260818T101138Z-stage3-library-population
+    canonical_retained_copy: governance/reports/agent-runs/hx-bootstrap-implementer/20260818T101138Z-stage3-library-population/
+    embedded_manifest_state: historical
+    external_provisional_copy: retained
+    supersession: none
+  - imported_bundle: 20260818T124500Z-stage3-schema-generalization
+    canonical_retained_copy: governance/reports/agent-runs/hx-bootstrap-implementer/20260818T124500Z-stage3-schema-generalization/
+    embedded_manifest_state: historical
+    external_provisional_copy: retained
+    supersession: none
+  - imported_bundle: 20260818T115121Z-stage4-reporting-evidence-templates-r2
+    canonical_retained_copy: evidence/hxs-cp/repository-foundation/20260818T115121Z-stage4-reporting-evidence-templates-r2/
+    embedded_manifest_state: historical
+    external_provisional_copy: retained
+    supersession: none
+  - imported_bundle: 20260818T115121Z-stage4-reporting-evidence-templates-r3
+    canonical_retained_copy: evidence/hxs-cp/repository-foundation/20260818T115121Z-stage4-reporting-evidence-templates-r3/
+    embedded_manifest_state: historical
+    external_provisional_copy: retained
+    supersession: none

@@ -1,0 +1,25 @@
+schema: stage3-report-manifest@1
+attempt_id: 20260818T101138Z-stage3-library-population
+task_id: 20260818T101138Z-stage3-library-population
+specification_id: FOUNDATION-0001
+contract_revision: 2.1.1
+agent_id: hx-bootstrap-implementer
+operational_baseline: 0d5cbcfa736d9a44158e28c4e7dd62967b987973
+task_packet_sha256: 65e4fb0d36a5e83a036194b3cad8f13e588ec2230ddf383a6cdd499ec08d5f10
+sequencing_exception: BOOTSTRAP SEQUENCING EXCEPTION
+canonical_destination_pending: governance/reports/agent-runs/hx-bootstrap-implementer/20260818T101138Z-stage3-library-population/
+import_stage: 4
+retention: retain provisional copy until owner accepts the Stage 4 import
+canonical_report_plane: false
+post_execution_working_tree_state:
+  head: 0d5cbcfa736d9a44158e28c4e7dd62967b987973
+  branch: bootstrap/repository-foundation
+  staged_files: 0
+  tracked_files_modified: 0
+  new_commits_since_baseline: 0
+  untracked_paths:
+  - library/
+created_at: '2026-08-18T10:53:01Z'
+report_sha256: de07367a8b0ae87670da4f0312fed40773b7ca2bd41d137fc2948a48aa784b58
+receipt_sha256: 30e2bf9aacddb94ee0df29f13513ec5c21d4a6c8f72ca351d44111f5606c288d
+manifest_sha256: 9a4a7b0bdb43b69c325ad7f7806a68720aad56b1e88a518d746418cf1e62bbc3

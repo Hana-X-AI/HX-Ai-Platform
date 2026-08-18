@@ -1,0 +1,50 @@
+schema: stage4-blocked-attempt-manifest@1
+recording_contract_revision: 1.2.0
+recording_attempt: 20260818T171623Z-stage4-reporting-evidence-templates
+recorded_attempt: 20260818T115121Z-stage4-reporting-evidence-templates-r2
+agent_id: hx-bootstrap-implementer
+recorded_terminal_state: BLOCKED
+recorded_executed_packet_sha256: 1f920f65fda9459450f18486d4ad57d4d5fb63a1b3ba1c8274d472a5608a31ce
+recorded_historical_contract_revision: 1.0.2
+cause_summary: >-
+  The Library Read Receipt schema pinned Stage 3 values as JSON Schema const,
+  so no valid Stage 4 receipt could exist; the attempt halted at Library Read
+  Gate step 4 before any Stage 4 write.
+zero_mutation: >-
+  True. Zero repository mutation by the recorded attempt; no file or directory
+  created or modified. Verified against the attempt's own completion response
+  and session evidence.
+rollback_performed: false
+rollback_statement: >-
+  No rollback was performed by the recorded attempt, and none was performed
+  during the recording import. Rollback is never implementer-initiated.
+correction_reference: >-
+  The schema defect was corrected by attempt
+  20260818T124500Z-stage3-schema-generalization (schema-supersession.yaml
+  additive).
+bundle_files:
+  - path: governance/reports/agent-runs/hx-bootstrap-implementer/20260818T115121Z-stage4-reporting-evidence-templates-r2/report.md
+    role: canonical-blocked-report
+    sha256: 2033b74a187d4bf0f0bf24105294fc295bc54a8fea4fb9769b9209c981df70ce
+  - path: governance/reports/agent-runs/hx-bootstrap-implementer/20260818T115121Z-stage4-reporting-evidence-templates-r2/manifest.yaml
+    role: manifest
+imported_evidence:
+  - path: evidence/hxs-cp/repository-foundation/20260818T115121Z-stage4-reporting-evidence-templates-r2/task-packet.md
+    sha256: 1f920f65fda9459450f18486d4ad57d4d5fb63a1b3ba1c8274d472a5608a31ce
+  - path: evidence/hxs-cp/repository-foundation/20260818T115121Z-stage4-reporting-evidence-templates-r2/task-packet.sha256
+    sha256: 4aa403af9746b10fee24ff53898bd98d48817e0fc35346733b3e9e210ce8db3a
+  - path: evidence/hxs-cp/repository-foundation/20260818T115121Z-stage4-reporting-evidence-templates-r2/SUPERSEDED.md
+    sha256: 22d3b6cacbc43f6a5f89df6788fe7d7e15968272359ddde5791fa93a68c94b99
+  - path: evidence/hxs-cp/repository-foundation/20260818T115121Z-stage4-reporting-evidence-templates-r2/session/stdout.log
+    sha256: 540c9a98c3e614cdc1284be2990e4a27ac737083b2178bb3b0a4194276bfc5fd
+  - path: evidence/hxs-cp/repository-foundation/20260818T115121Z-stage4-reporting-evidence-templates-r2/session/stderr.log
+    sha256: 158b5519a79e6e40c47ae929f87a6c1de9e290b82aa6c147731a5ac17c51a7bb
+  - path: evidence/hxs-cp/repository-foundation/20260818T115121Z-stage4-reporting-evidence-templates-r2/session/exit-code.txt
+    sha256: 418a5c17f33c70e99b0cc0a07fce69191489cfedc94164bfa903785777c5bd4b
+receipt_status: >-
+  ABSENT BY CAUSE. This bundle deliberately contains no
+  library-read-receipt.yaml. The recorded attempt blocked because it could not
+  produce a valid receipt: the receipt schema in force pinned Stage 3 values as
+  const, so no valid Stage 4 receipt could exist. The absence is the evidence;
+  creating one would falsify the record.
+validation_status: Tessa independent validation pending
