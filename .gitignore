@@ -8,6 +8,10 @@ id_ed25519*
 
 # Logs
 *.log
+# Governed evidence: retained agent session captures are evidence, not noise.
+# Without this negation the *.log rule silently excludes them from the evidence
+# plane (finding F6, 2026-08-18).
+!evidence/**/session/*.log
 
 # OS and editor noise
 .DS_Store
