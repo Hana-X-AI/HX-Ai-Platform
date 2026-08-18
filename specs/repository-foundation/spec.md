@@ -1,7 +1,7 @@
 ---
 id: FOUNDATION-0001
 title: Repository foundation (bootstrap)
-status: In Progress — Stage 1 of 6
+status: In Progress — Stage 2 of 6; accepted for progression
 version: 1.0.0
 ratified: 2026-08-18
 ---
@@ -198,9 +198,13 @@ validation (ADR-0002).
 ## Current Status
 
 - Repository host hxs-cp is provisioned and hosts this repository.
-- HXS-1 through HXS-4 are declared, not provisioned. Deployment to HXS model
-  servers has not begun. No host configuration, discovery, or verification
-  of HXS-1..HXS-4 has occurred, and none is authorized by this specification.
+- HXS-1 through HXS-4 are declared members of the HX infrastructure scope.
+  Their current HX-Ai-Platform deployment and configuration states are
+  UNVERIFIED; no provisioning conclusion is made either way. Historical
+  observations, including HXS-4 Ollama information, remain historical until
+  live verification. Desired state has not yet been approved or applied
+  through this repository. Unknown facts remain null, pending, or explicitly
+  unverified. Deployment to HXS model servers has not begun.
 - The repository foundation executes its six-stage plan; each stage closes
   with an owner-reviewed execution report.
 
@@ -209,7 +213,7 @@ validation (ADR-0002).
 | Stage | Scope | Owner gate |
 |-------|-------|------------|
 | Stage 1 | Canonical structure, root controls, five-file reconciliation | Approved 2026-08-18; execution report pending review |
-| Stage 2 | Governance, permanent agent contracts, and host boundaries | Requires separate owner approval |
+| Stage 2 | Governance, permanent agent contracts, and host boundaries | Accepted for progression — independent validation pending |
 | Stage 3 | Governed local-library population | Requires separate owner approval |
 | Stage 4 | Reporting, evidence, receipts, and specification templates | Requires separate owner approval |
 | Stage 5 | Deterministic repository validator | Requires separate owner approval |
@@ -271,17 +275,17 @@ validation (ADR-0002).
 - governance/decisions/repository-foundation-decisions.md (present)
 - governance/registries/agent-operating-model.json (present)
 - specs/README.md (present)
-- AGENTS.md, CLAUDE.md, .claude/AGENTS.md, .claude/agents/*.md (Stage 2)
-- .github/copilot-instructions.md, .github/pull_request_template.md (Stage 2)
-- .specify/memory/constitution.md (Stage 2)
-- governance/AGENTS.md, governance/backlog.md, governance/directives/ (Stage 2)
-- governance/policy/agent-execution-and-reporting.md (Stage 2)
-- governance/policy/tessa-independent-validation-methodology.md (Stage 2)
-- governance/operations/ollama/hxs-4-audit-charter.md (Stage 2)
-- governance/provenance/source-register.yaml (Stage 2)
-- governance/registries/agent-catalog.yaml (Stage 2)
-- knowledge/instructions.md (Stage 2)
-- platform/*, servers/* (Stage 2)
+- AGENTS.md, CLAUDE.md, .claude/AGENTS.md, .claude/agents/*.md (present)
+- .github/copilot-instructions.md, .github/pull_request_template.md (present)
+- .specify/memory/constitution.md (present)
+- governance/AGENTS.md, governance/backlog.md, governance/directives/ (present)
+- governance/policy/agent-execution-and-reporting.md (present)
+- governance/policy/tessa-independent-validation-methodology.md (present)
+- governance/operations/ollama/hxs-4-audit-charter.md (present)
+- governance/provenance/source-register.yaml (present)
+- governance/registries/agent-catalog.yaml (present)
+- knowledge/instructions.md (present)
+- platform/*, servers/* (present)
 - library/* (Stage 3)
 - governance/reports/agent-runs/*, evidence/*, specs/_template/* (Stage 4)
 - tests/README.md, tests/repository/validate.sh (Stage 5)
@@ -300,3 +304,5 @@ validation (ADR-0002).
 | 2026-08-18 | 1.5.0 | Owner review: canonical top-level structure; five-file reconciliation; six-stage model; temporary identity rules. |
 | 2026-08-18 | 1.6.0 | Owner review: plane semantics; shared bash distinction; standing directives; LICENSE placeholder; TESSA methodology; second provenance artifact; Stage 6 report completeness. |
 | 2026-08-18 | 1.7.0 | Owner approved the final Stage 1 execution contract; Stage 1 executed. Owner review of the Stage 1 execution report is pending. |
+| 2026-08-18 | 1.8.0 | Stage 2 executed per the owner-approved execution contract; owner review pending. |
+| 2026-08-18 | 1.9.0 | Stage 2 implementer verification: PASS; Stage 2 accepted for progression by the owner; independent Kimi/Tessa validation pending; Stage 3 not authorized. |

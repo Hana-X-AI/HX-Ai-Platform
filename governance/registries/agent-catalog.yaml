@@ -1,0 +1,35 @@
+# Permanent agent catalog — exactly five permanent agents (ADR-0004).
+# hx-bootstrap-implementer is a temporary execution identity and is
+# deliberately absent from this catalog.
+
+agents:
+  - id: hx-meta-agent
+    contract: .claude/agents/hx-meta-agent.md
+    library_gate: required_before_every_task
+    library_receipt_required: true
+    report_out: required_after_every_task
+    self_approval: prohibited
+  - id: owen-ubuntu-platform
+    contract: .claude/agents/owen-ubuntu-platform.md
+    library_gate: required_before_every_task
+    library_receipt_required: true
+    report_out: required_after_every_task
+    self_approval: prohibited
+  - id: craig-ollama
+    contract: .claude/agents/craig-ollama.md
+    library_gate: required_before_every_task
+    library_receipt_required: true
+    report_out: required_after_every_task
+    self_approval: prohibited
+  - id: quincy-model-portfolio
+    contract: .claude/agents/quincy-model-portfolio.md
+    library_gate: required_before_every_task
+    library_receipt_required: true
+    report_out: required_after_every_task
+    self_approval: prohibited
+  - id: tessa-independent-validation
+    contract: .claude/agents/tessa-independent-validation.md
+    library_gate: required_before_every_task
+    library_receipt_required: true
+    report_out: required_after_every_task
+    self_approval: prohibited

@@ -1,0 +1,31 @@
+# Provenance register for owner-supplied source material.
+# Entries record metadata only. Artifacts marked
+# artifact_available_in_repository: false are not present in the repository;
+# their materialization is tracked in governance/backlog.md.
+
+entries:
+  - id: hx-craig-hxs4-audit-recon-20260815
+    kind: owner_supplied_reconnaissance
+    title: HX Ollama Reconnaissance and Craig HXS-4 Audit
+    filename: hx-ollama-reconnaissance-and-agent-craig-hxs4-audit_gpt-5.6-sol_20260815_0228(1).html
+    sha256: 9d12d948028cad4be64c96ff5f6377e5b7e2e84221bd65205859fa1c95790920
+    artifact_available_in_repository: false
+    verification_status: metadata_verified_pending_materialization
+    role: Craig capability definition and future HXS-4 audit charter
+    historical_note: The artifact's embedded Ollama version observations
+      (0.32.9 reported, v0.32.11 archive, v0.32.13 upstream at 2026-08-15) are
+      historical references, not current HXS-4 truth.
+  - id: hx-craig-hxs4-execution-prompt-20260815
+    kind: owner_supplied_execution_prompt
+    title: Craig HXS-4 Ollama Audit and Remediation Execution Prompt
+    filename: hx-craig-hxs4-ollama-audit-and-remediation-claude-code-prompt_gpt-5.6-sol_20260815_0228(1).html
+    sha256: 5eadd18470f92c42adb036f04b94834d41e0ea0370a3dbd66c0f4596116c3915
+    artifact_available_in_repository: false
+    verification_status: metadata_verified_pending_materialization
+    role: Craig HXS-4 audit and remediation execution prompt
+    unresolved_provenance_note: The filename encodes 2026-08-15 02:28; the
+      owner recalls an August 17 context. Recorded unresolved; the artifact
+      date is not silently changed.
+    historical_note: The prompt's embedded Ollama v0.32.11 source snapshot and
+      HXS-4 observations remain historical references pending materialization
+      and live verification; they must not become current HXS-4 truth.
