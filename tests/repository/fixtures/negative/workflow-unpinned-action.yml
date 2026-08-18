@@ -1,0 +1,24 @@
+# Negative fixture: an action pinned to a mutable tag instead of a full
+# commit SHA. The workflow check must fail on the pinning rule (K24, S12.5).
+name: fixture-unpinned
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: fixture-unpinned
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    name: fixture-validate
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: No-op
+        run: echo ok

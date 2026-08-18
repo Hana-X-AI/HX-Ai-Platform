@@ -1,0 +1,64 @@
+schema: stage5a-attempt-manifest@1
+attempt_id: 20260818T220522Z-stage5a-cicd-implementation
+task_id: 20260818T220522Z-stage5a-cicd-implementation
+specification_id: FOUNDATION-0001
+contract_revision: 1.1.0
+agent_id: hx-bootstrap-implementer
+provider: DeepSeek via hx-claude-deepseek
+operational_baseline: 79cf4e58eaea5a8c4c6292316a6180f4dc50871c
+task_packet_sha256: 05f418d1468ad889348aa1c9261e9dfa4fc6563c14ee400653b7a883d8873eae
+authorization_envelope:
+  path: /home/hxsa/.local/state/hx-ai-platform/task-packets/20260818T220522Z-stage5a-cicd-implementation/owner-authorization.yaml
+  byte_sha256: 07f6115d098a525fe32c5932d57c6bf417c5b89ad1ecb08260f58ed9e02973ca
+  sidecar_byte_sha256: 9dd3c4a8ce37082ebcf8582c162a7a480b6aa5d098da5ef621514f08a7aa79de
+  countersigned_utc: '2026-08-18T22:16:40Z'
+  verified: true
+  retention: external; pending Stage 6 bootstrap import
+bundle_files:
+- path: governance/reports/agent-runs/hx-bootstrap-implementer/20260818T220522Z-stage5a-cicd-implementation/report.md
+  role: attempt-report
+  byte_sha256: 4c1c554f687d6f50bdc3281e07f6304445e9a5d4d7d317f0beed3aa5969c7c0e
+- path: governance/reports/agent-runs/hx-bootstrap-implementer/20260818T220522Z-stage5a-cicd-implementation/manifest.yaml
+  role: manifest
+- path: governance/reports/agent-runs/hx-bootstrap-implementer/20260818T220522Z-stage5a-cicd-implementation/library-read-receipt.yaml
+  role: library-read-receipt
+  byte_sha256: cd011f3618bd5ae67d88ef8377e6f980ed3feee171dbdc3b5ed0f98119046733
+  canonical_sha256: 0206d93c056fbf45ebe957c2660b757d5d99a255e489ec7901e91867a1e2e66f
+external_evidence:
+- path: /home/hxsa/.local/state/hx-ai-platform/task-packets/20260818T220522Z-stage5a-cicd-implementation/task-packet.md
+  byte_sha256: 05f418d1468ad889348aa1c9261e9dfa4fc6563c14ee400653b7a883d8873eae
+  retention: external; pending Stage 6 bootstrap import
+- path: /home/hxsa/.local/state/hx-ai-platform/task-packets/20260818T220522Z-stage5a-cicd-implementation/task-packet.sha256
+  byte_sha256: 3a22c67d6afb54b60226ec8008418a10df55f4ba23c98a4fc35df60ae7b61410
+  retention: external; pending Stage 6 bootstrap import
+- path: /home/hxsa/.local/state/hx-ai-platform/task-packets/20260818T220522Z-stage5a-cicd-implementation/path-manifest.yaml
+  byte_sha256: 035da0d5685dd9768e0091eef8cd0f18880abaaf811d18d97cf596b5d18cadfc
+  retention: external; pending Stage 6 bootstrap import
+- path: /home/hxsa/.local/state/hx-ai-platform/task-packets/20260818T220522Z-stage5a-cicd-implementation/validate-packet.py
+  byte_sha256: 36b91be4ab30d854dfd697153009aa0f0bc596a840ea181e6636298ca277ba0f
+  retention: external; pending Stage 6 bootstrap import
+- path: /home/hxsa/.local/state/hx-ai-platform/task-packets/20260818T220522Z-stage5a-cicd-implementation/owner-authorization.yaml
+  byte_sha256: 07f6115d098a525fe32c5932d57c6bf417c5b89ad1ecb08260f58ed9e02973ca
+  retention: external; pending Stage 6 bootstrap import
+- path: /home/hxsa/.local/state/hx-ai-platform/task-packets/20260818T220522Z-stage5a-cicd-implementation/owner-authorization.sha256
+  byte_sha256: 9dd3c4a8ce37082ebcf8582c162a7a480b6aa5d098da5ef621514f08a7aa79de
+  retention: external; pending Stage 6 bootstrap import
+- path: /home/hxsa/.local/state/hx-ai-platform/session-capture/20260818T220522Z-stage5a-cicd-implementation/stdout.log
+  byte_sha256: deferred to Stage 6 import
+  deferral_reason: session captures are still being written while this attempt runs;
+    a digest recorded now would not reproduce at Stage 6 import time
+  retention: external; pending Stage 6 bootstrap import
+- path: /home/hxsa/.local/state/hx-ai-platform/session-capture/20260818T220522Z-stage5a-cicd-implementation/stderr.log
+  byte_sha256: deferred to Stage 6 import
+  deferral_reason: session captures are still being written while this attempt runs;
+    a digest recorded now would not reproduce at Stage 6 import time
+  retention: external; pending Stage 6 bootstrap import
+- path: /home/hxsa/.local/state/hx-ai-platform/session-capture/20260818T220522Z-stage5a-cicd-implementation/exit-code.txt
+  byte_sha256: deferred to Stage 6 import
+  deferral_reason: session captures are still being written while this attempt runs;
+    a digest recorded now would not reproduce at Stage 6 import time
+  retention: external; pending Stage 6 bootstrap import
+no_recursive_self_import: this attempt's packet, sidecars, path manifest, validator,
+  envelope, and session captures are absent from the repository; they remain external
+validation_status: Tessa independent validation pending
+manifest_sha256: a9b4defdbd1dbbf4c790760d60a698e30be1dea4663e2502f042c2f638f2cdfe

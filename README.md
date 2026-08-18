@@ -40,6 +40,10 @@ runtime) → Quincy (model portfolio) → retained evidence handoff → Tessa
 - Operating model: governance/policy/agent-operating-model.md
 - Decisions: governance/decisions/repository-foundation-decisions.md
 - Deterministic validation: tests/repository/validate.sh (Stage 5)
+- CI/CD standard, control registry, and the governed accepted-risk register:
+  governance/directives/hx-sd-ci-001-cicd-process-standard.md,
+  governance/registries/ci-control-registry.yaml,
+  governance/registries/risk-register.yaml (HX-SD-CI-001 v2.4 S13.1)
 
 ## Validation
 

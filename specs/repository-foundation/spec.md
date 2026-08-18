@@ -58,9 +58,13 @@ appear in either plane.
 │       ├── craig-ollama.md                        [S2]
 │       ├── quincy-model-portfolio.md              [S2]
 │       └── tessa-independent-validation.md        [S2]
+├── .coderabbit.yaml                                [S5]
 ├── .github/                                       [S2]
+│   ├── CODEOWNERS                                 [S5]
 │   ├── copilot-instructions.md                    [S2]
-│   └── pull_request_template.md                   [S2]
+│   ├── pull_request_template.md                   [S2]
+│   └── workflows/                                 [S5]
+│       └── ci.yml                                 [S5]
 ├── .specify/                                      [S2]
 │   └── memory/
 │       └── constitution.md                        [S2]
@@ -77,6 +81,8 @@ appear in either plane.
 │   ├── decisions/
 │   │   └── repository-foundation-decisions.md     [S1]
 │   ├── directives/                                [S2 — HX-SD-001 through HX-SD-005]
+│   │   ├── hx-sd-ci-001-cicd-process-standard.md  [S5 — adopted HX-SD-CI-001 v2.4]
+│   │   └── hx-sd-ci-001-owner-approval.yaml       [S5 — detached owner approval]
 │   ├── operations/
 │   │   └── ollama/
 │   │       └── hxs-4-audit-charter.md             [S2]
@@ -89,7 +95,9 @@ appear in either plane.
 │   │   └── source-register.yaml                   [S2 — two owner-supplied artifacts]
 │   ├── registries/
 │   │   ├── agent-catalog.yaml                     [S2]
-│   │   └── agent-operating-model.json             [S1]
+│   │   ├── agent-operating-model.json             [S1]
+│   │   ├── ci-control-registry.yaml               [S5]
+│   │   └── risk-register.yaml                     [S5]
 │   └── reports/
 │       └── agent-runs/                            [S4]
 │           ├── README.md                          [S4]
@@ -149,7 +157,37 @@ appear in either plane.
 ├── tests/                                         [S5]
 │   ├── README.md                                  [S5]
 │   └── repository/
-│       └── validate.sh                            [S5]
+│       ├── validate.sh                            [S5]
+│       ├── lib/                                   [S5]
+│       │   └── common.py                          [S5]
+│       ├── checks/                                [S5 — thirteen deterministic checks]
+│       │   ├── structure.py                       [S5]
+│       │   ├── schemas.py                         [S5]
+│       │   ├── agent_contracts.py                 [S5]
+│       │   ├── receipts.py                        [S5]
+│       │   ├── catalog_membership.py              [S5]
+│       │   ├── baseline_libraries.py              [S5]
+│       │   ├── report_index.py                    [S5]
+│       │   ├── evidence_paths.py                  [S5]
+│       │   ├── coderabbit_config.py               [S5]
+│       │   ├── markup.py                          [S5]
+│       │   ├── workflows.py                       [S5]
+│       │   ├── secrets.py                         [S5]
+│       │   └── control_registry.py                [S5]
+│       ├── fixtures/                              [S5 — positive and negative]
+│       │   ├── README.md                          [S5]
+│       │   ├── positive/                          [S5]
+│       │   │   ├── receipt-valid.yaml             [S5]
+│       │   │   └── coderabbit-compliant.yaml      [S5]
+│       │   └── negative/                          [S5]
+│       │       ├── receipt-empty-libraries.yaml   [S5]
+│       │       ├── receipt-unknown-library.yaml   [S5]
+│       │       ├── catalog-empty.yaml             [S5]
+│       │       ├── coderabbit-autofix-enabled.yaml [S5]
+│       │       ├── workflow-unpinned-action.yml   [S5]
+│       │       ├── workflow-missing-timeout.yml   [S5]
+│       │       └── aggregate-gate-skipped-subordinate.yml [S5]
+│       └── test_checks.py                         [S5]
 ├── .editorconfig                                  [S1]
 ├── .gitignore                                     [S1]
 ├── AGENTS.md                                      [S2]
@@ -160,6 +198,9 @@ appear in either plane.
 
 Top-level directory names that must never exist: docs, agents, templates,
 validation (ADR-0002).
+
+All Stage 5 additions in the tree above are classified as Foundation Stage 5
+CI/CD implementation paths. This amendment authorizes repository structure only. It does not claim CI execution, GitHub enforcement, CodeRabbit operation, deployment authority, or independent validation.
 
 ## Requirements
 
@@ -307,3 +348,4 @@ validation (ADR-0002).
 | 2026-08-18 | 1.8.0 | Stage 2 executed per the owner-approved execution contract; owner review pending. |
 | 2026-08-18 | 1.9.0 | Stage 2 implementer verification: PASS; Stage 2 accepted for progression by the owner; independent Kimi/Tessa validation pending; Stage 3 not authorized. |
 | 2026-08-18 | 1.10.0 | Stage 4 executed under contract 1.2.0: Stage 3 acceptance, erratum 2.1.2, and the schema-generalization corrective amendment recorded; Stage 4 attempts r2 and r3 recorded as BLOCKED with zero repository mutation; Tessa independent validation pending. |
+| 2026-08-18 | 1.11.0 | Stage 5A specification amendment: the authoritative tree admits the approved Stage 5 CI/CD implementation paths, classified as Foundation Stage 5 CI/CD implementation paths, with no new top-level directory (D-1; manifest subordinate to this specification). The adopted standard HX-SD-CI-001 v2.4 is recorded with SHA-256 `512238163a1a3b2fa2d403dc187c303d294b993615424fe30f7e7a0c8811d67e`. Owner decisions D-1 through D-5 are incorporated: sequenced sub-phase 5A.0 gating 5A.1 (D-1); Internal/Private profile with Public/OSS NOT APPLICABLE on purpose grounds and fail-closed 5B visibility verification (D-2); 5A independent of `gh` with 5B authorization-blocked (D-3); Tessa validation after Stage 6 only (D-4); four registered first-party check names with only `hx-aggregate-gate` proposed as required (D-5). |

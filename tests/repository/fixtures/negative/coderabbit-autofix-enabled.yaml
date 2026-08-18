@@ -1,0 +1,16 @@
+# Negative fixture: direct-branch Autofix enabled. The config-integrity
+# check must detect the prohibited capability and fail.
+language: en-US
+
+reviews:
+  profile: assertive
+  request_changes_workflow: false
+  auto_review:
+    enabled: true
+    drafts: false
+  finishing_touches:
+    autofix:
+      enabled: true
+  tools:
+    github-checks:
+      enabled: true

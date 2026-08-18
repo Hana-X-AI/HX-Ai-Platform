@@ -1,0 +1,18 @@
+document_id: HX-SD-CI-001
+version: "2.4"
+status: ADOPTED
+effective_date: "2026-08-18"
+owner:
+  name: Jarvis Richardson
+  title: Chief AI Officer
+  organization: Hana-X AI
+approval:
+  date: "2026-08-18"
+  statement: "I approve, CI/CD Process Standard v2.4"
+document:
+  filename: CICD-PROCESS-STANDARD-v2.4.md
+  sha256: 512238163a1a3b2fa2d403dc187c303d294b993615424fe30f7e7a0c8811d67e
+  intended_repository_path: governance/directives/hx-sd-ci-001-cicd-process-standard.md
+provenance:
+  source_context: Hana-X AI project conversation
+  record_purpose: Detached owner-approval evidence for governed Stage 5 materialization

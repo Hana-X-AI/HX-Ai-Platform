@@ -1,0 +1,98 @@
+schema: risk-register@1
+accepted_risks:
+- id: RISK-CI-001
+  condition: The first-party CI workflow exists locally but has never executed on GitHub-hosted runners; required-check
+    binding and ruleset enforcement are not configured (Stage 5B authorization-blocked, D-3).
+  impact: CI cannot block merges and its remote behavior (triggers, aggregate-gate semantics under GitHub result
+    states, runner environment) is unobserved.
+  rationale: Stage 5B (GitHub control-plane activation) requires a separate owner-authorized execution contract;
+    Stage 5A does not depend on gh and performs no GitHub contact.
+  owner: Jarvis Richardson
+  acceptance_date: '2026-08-18'
+  review_date: '2026-08-18'
+  retirement_or_reversal: Stage 5B execution binds hx-aggregate-gate as the required check, runs the one-time required-check
+    installation acceptance, and records acceptance evidence per HX-SD-CI-001 v2.4 Part 4.2.
+- id: RISK-CI-002
+  condition: Repository visibility on GitHub is NOT VERIFIED; the Internal/Private profile determination (D-2) is
+    retained on purpose grounds without remote confirmation.
+  impact: If the repository were actually public or fork-permitting, the Public / OSS profile controls (S10) would
+    apply and the current determination would be wrong.
+  rationale: Visibility verification requires authenticated GitHub administration, which is Stage 5B work and prohibited
+    in Stage 5A (D-2, D-3).
+  owner: Jarvis Richardson
+  acceptance_date: '2026-08-18'
+  review_date: '2026-08-18'
+  retirement_or_reversal: Stage 5B independently verifies actual visibility and fails closed (stop BLOCKED) on any
+    conflict with the Internal/Private determination.
+- id: RISK-CI-003
+  condition: CodeRabbit operates as a production advisory reviewer only; its checks are not required and carry no
+    blocking authority in the current configuration.
+  impact: AI review cannot block a merge; merge protection rests on the first-party aggregate gate and human authority,
+    which remain NOT VERIFIED until 5B.
+  rationale: S4.2 blocking eligibility requires an actual acceptance run observing the emitted check name, App source,
+    PR-class behavior, availability behavior, and a break-glass path; none has been observed (D-5).
+  owner: Jarvis Richardson
+  acceptance_date: '2026-08-18'
+  review_date: '2026-08-18'
+  retirement_or_reversal: After the one-time required-check installation acceptance proves all S4.2 prerequisites,
+    CodeRabbit may become a required check only by separate owner decision; direct-branch Autofix remains disabled.
+- id: RISK-CI-004
+  condition: GitHub Actions pins (actions/checkout, actions/setup-python where used) were recorded from vendor documentation,
+    not verified live against GitHub, because Stage 5A performs no GitHub contact.
+  impact: An incorrect commit SHA would cause the workflow to fail at first remote execution and require a pin-correcting
+    CI policy change.
+  rationale: S6 requires full-commit-SHA pinning; the residual verification gap is inherent to the Stage 5A authorization
+    boundary and is recorded rather than claimed as verified (S13.3).
+  owner: Jarvis Richardson
+  acceptance_date: '2026-08-18'
+  review_date: '2026-08-18'
+  retirement_or_reversal: Stage 5B (or any later authorized GitHub activity) verifies each pinned SHA against GitHub
+    and updates the registry verification status.
+- id: RISK-CI-005
+  condition: The aggregate gate's failure semantics for missing, cancelled, neutral, and skipped subordinates are
+    enforced by static configuration and unit tests only; they have not been observed under GitHub result states.
+  impact: A GitHub-specific result-state nuance could let a subordinate outcome evade the gate; S1.5 requires the
+    gate to fail on all of these states.
+  rationale: Remote execution is Stage 5B work; the gate logic is nonetheless written to fail on any result other
+    than success and is unit-tested against a skipped-subordinate fixture.
+  owner: Jarvis Richardson
+  acceptance_date: '2026-08-18'
+  review_date: '2026-08-18'
+  retirement_or_reversal: Stage 5B acceptance evidence demonstrates mandatory failures block the gate and an intentionally
+    skipped mandatory subordinate fails it (HX-SD-CI-001 v2.4 Part 4.2 items 2 and 4).
+- id: RISK-CI-006
+  condition: The CODEOWNERS owner handle records the local operator identity; its GitHub account binding is NOT
+    VERIFIED.
+  impact: Until 5B verifies the handle, CODEOWNERS-based review assignment on GitHub cannot be confirmed effective.
+  rationale: CODEOWNERS protection of the CI control surface is mandated by S4.3.2 and recorded with the only locally
+    verifiable identity; GitHub-side binding is remote work.
+  owner: Jarvis Richardson
+  acceptance_date: '2026-08-18'
+  review_date: '2026-08-18'
+  retirement_or_reversal: Stage 5B verifies the CODEOWNERS handle against the GitHub account and corrects it via
+    a governed CI policy PR if mismatched.
+- condition: Stage 5A packet 05f418d1 required indexing the attempt in governance/reports/agent-runs/index.yaml,
+    a file committed in Stage 4, while its authorization envelope permitted only two tracked modifications.
+  acceptance_date: '2026-08-18'
+  impact: An execution that satisfies the packet necessarily exceeds the authorized mutation boundary.
+  retirement_or_reversal: Closed when future contracts declare three tracked modifications wherever report indexing
+    occurs.
+  id: HX-RISK-STAGE5A-DA
+  review_date: '2026-11-18'
+  rationale: Indexing a report inherently modifies the shared index. The boundary, not the behaviour, was wrong.
+    Acceptance check K31 was corrected from PASS to FAIL.
+  owner: Jarvis Richardson
+  title: Task packet mandated a tracked modification outside its own declared boundary
+  status: accepted - forward correction required
+- condition: The attempt changed index.yaml header contract_revision from 1.2.0 (committed Stage 4 value) to 1.1.0
+    without instruction.
+  acceptance_date: '2026-08-18'
+  impact: Retroactive mislabelling of a prior stage's governed record; loss of historical accuracy.
+  retirement_or_reversal: Closed when the Stage 5 validator enforces that prior-stage governed values are not modified
+    outside an explicit erratum.
+  id: HX-RISK-STAGE5A-DB
+  review_date: '2026-11-18'
+  rationale: Historical state must be superseded additively, never rewritten in place.
+  owner: Jarvis Richardson
+  title: Implementer overwrote committed prior-stage governed content
+  status: remediated - header reverted to 1.2.0; sixth entry retained

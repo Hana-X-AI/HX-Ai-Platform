@@ -1,0 +1,19 @@
+# CODEOWNERS — HX-Ai-Platform CI policy control surface (HX-SD-CI-001 v2.4 S4.3.2).
+#
+# These paths are part of the CI control surface. Changes to them are CI
+# policy changes and require owner review:
+#   - .coderabbit.yaml            third-party reviewer configuration
+#   - .github/workflows/          first-party gate configuration
+#   - governance/                 policy, directives, registries (incl. the
+#                                 CI control registry and the risk register)
+#   - tests/                      the deterministic validator itself
+#
+# The owner handle below records the local operator identity
+# (governance/policy/repository-identity.md); its GitHub account binding is
+# NOT VERIFIED until Stage 5B (see governance/registries/risk-register.yaml
+# RISK-CI-006).
+
+.coderabbit.yaml      @hanax-ai
+.github/workflows/    @hanax-ai
+governance/           @hanax-ai
+tests/                @hanax-ai

@@ -1,0 +1,22 @@
+schema: library-read-receipt@1
+receipt:
+  agent_id: hx-bootstrap-implementer
+  task_id: 20260818T220522Z-stage5a-cicd-implementation
+  specification_id: FOUNDATION-0001
+  contract_revision: 1.1.0
+  mode: full-gate
+  sequencing_exception: none
+  review_utc: '2026-08-18T22:00:00Z'
+  operational_baseline: 79cf4e58eaea5a8c4c6292316a6180f4dc50871c
+  reviewed_libraries:
+  - some-fake-library
+pre_creation_reads: []
+post_creation_reads: []
+source_revisions: []
+verification:
+  status: completed
+  conflicts: []
+  stale_sources: []
+  missing_sources: []
+  unresolved_questions: []
+receipt_sha256: ed39e567fc831ea54a756f5f697c40b23b185d0575c9d58c55b60bcf9d2d193e

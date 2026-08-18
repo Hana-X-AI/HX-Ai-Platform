@@ -1,0 +1,16 @@
+# Positive fixture: a CodeRabbit configuration matching the adopted posture
+# (HX-SD-CI-001 v2.4 Part 3.1). Must pass config-integrity analysis.
+language: en-US
+
+reviews:
+  profile: assertive
+  request_changes_workflow: false
+  auto_review:
+    enabled: true
+    drafts: false
+  finishing_touches:
+    autofix:
+      enabled: false
+  tools:
+    github-checks:
+      enabled: true

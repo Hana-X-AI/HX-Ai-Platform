@@ -1,0 +1,101 @@
+# HX-Ai-Platform first-party CI (HX-SD-CI-001 v2.4).
+#
+# One workflow exposes four registered first-party checks (D-5):
+#   hx-repository-validation  job repository_validation  tests/repository/validate.sh
+#   hx-secret-scan            job secret_scan            tests/repository/checks/secrets.py
+#   hx-test-suite             job test_suite             tests/repository/test_checks.py
+#   hx-aggregate-gate         job aggregate_gate         the only check proposed as
+#                                                        required in branch protection
+#
+# The aggregate gate consumes the complete subordinate result set through
+# `needs`, runs `if: always()`, and fails on missing, failed, cancelled,
+# neutral, or unexpectedly skipped results. No applicability condition
+# authorizes skipping any subordinate in this repository, so any skip fails
+# the gate. There is no unconditional-success fallback.
+#
+# Workflow controls (S3, S5, S12): default permissions contents: read;
+# timeout-minutes on every job; concurrency with cancel-in-progress; every
+# action pinned to a full commit SHA; GitHub-hosted runners only — no HXS
+# host and no hxs-cp as a runner (S5.3).
+
+name: hx-ci
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: hx-ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  repository_validation:
+    name: hx-repository-validation
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - name: Run deterministic repository validation
+        run: bash tests/repository/validate.sh
+
+  secret_scan:
+    name: hx-secret-scan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - name: Run first-party secret scan
+        run: python3 tests/repository/checks/secrets.py
+
+  test_suite:
+    name: hx-test-suite
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - name: Run gate unit tests
+        run: python3 tests/repository/test_checks.py
+
+  aggregate_gate:
+    name: hx-aggregate-gate
+    needs: [repository_validation, secret_scan, test_suite]
+    if: always()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Evaluate the complete expected subordinate result set
+        env:
+          RESULTS: ${{ toJson(needs) }}
+        run: |
+          python3 - <<'PY'
+          import json, os, sys
+
+          expected = ["repository_validation", "secret_scan", "test_suite"]
+          results = json.loads(os.environ["RESULTS"])
+          errors = []
+          for job in expected:
+              r = results.get(job)
+              if r is None:
+                  # The job is missing from the result set entirely: the
+                  # expected set was not produced. Fail closed (S1.5).
+                  errors.append(f"{job}: missing")
+              elif r.get("result") != "success":
+                  # failed, cancelled, skipped, and any other non-success
+                  # terminal state (including neutral-equivalent states) all
+                  # fail the gate. No applicability condition authorizes a
+                  # skip for any subordinate in this repository (S1.5.4).
+                  errors.append(f"{job}: {r.get('result')}")
+          if errors:
+              print("hx-aggregate-gate: FAIL")
+              for e in errors:
+                  print("  - " + e)
+              sys.exit(1)
+          print("hx-aggregate-gate: PASS - complete expected subordinate set evaluated")
+          PY

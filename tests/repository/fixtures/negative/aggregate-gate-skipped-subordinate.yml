@@ -1,0 +1,62 @@
+# Negative fixture: an aggregate gate that tolerates skipped subordinates.
+# The workflow check must fail: the gate evaluates only failures and thereby
+# lets missing, skipped, cancelled, or neutral results through (K21/K22,
+# S1.5.5).
+name: fixture-aggregate-tolerates-skip
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: fixture-aggregate-tolerates-skip
+  cancel-in-progress: true
+
+jobs:
+  repository_validation:
+    name: hx-repository-validation
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: No-op
+        run: echo ok
+
+  secret_scan:
+    name: hx-secret-scan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: No-op
+        run: echo ok
+
+  test_suite:
+    name: hx-test-suite
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: No-op
+        run: echo ok
+
+  aggregate_gate:
+    name: hx-aggregate-gate
+    needs: [repository_validation, secret_scan, test_suite]
+    if: always()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Tolerate skipped subordinates
+        env:
+          RESULTS: ${{ toJson(needs) }}
+        run: |
+          python3 - <<'PY'
+          import json, os, sys
+          results = json.loads(os.environ["RESULTS"])
+          for job, r in results.items():
+              if r.get("result") == "failure":
+                  print("fixture aggregate gate: FAIL")
+                  sys.exit(1)
+          # Skipped, cancelled, neutral, and missing results pass through.
+          print("fixture aggregate gate: PASS")
+          PY

@@ -1,0 +1,182 @@
+schema: library-read-receipt@1
+receipt:
+  agent_id: hx-bootstrap-implementer
+  task_id: 20260818T220522Z-stage5a-cicd-implementation
+  specification_id: FOUNDATION-0001
+  contract_revision: 1.1.0
+  mode: full-gate
+  sequencing_exception: none
+  review_utc: '2026-08-18T22:23:19Z'
+  operational_baseline: 79cf4e58eaea5a8c4c6292316a6180f4dc50871c
+  reviewed_libraries:
+  - bash-ssh
+pre_creation_reads:
+- path: AGENTS.md
+  sha256: de897c1b0b461f50dcda3c00a71206625a4b3175b61fa29fe3d98c16fc44c559
+  role: agent-instructions
+- path: CLAUDE.md
+  sha256: 2df4e475483ce0afbab58b29444c0443ab6ebbef8d240f456b7e0244a78de191
+  role: agent-instructions
+- path: .claude/AGENTS.md
+  sha256: 73d479bbc52a91cd9a7d8376395f9746297fd588b4ab4519a534dc3a1df7c5f2
+  role: agent-instructions
+- path: knowledge/instructions.md
+  sha256: 83ebe67c6d63444c1c52c787a1e9d34b7bceb2051c59135f33d78021f138d30b
+  role: routing-and-instructions
+- path: .specify/memory/constitution.md
+  sha256: 4356a0d01bd4fe7ba8e7d01512f104a16c925a31282e35ac33ee144c63b236fb
+  role: constitution
+- path: governance/policy/agent-execution-and-reporting.md
+  sha256: d4e72e4a65b717f4c531d6321e8fed6d139df76d34a427e6c57d98eddb75059b
+  role: governance-policy
+- path: governance/policy/agent-operating-model.md
+  sha256: dfabe894965f8c47508f974af23e07ad3f76f227a4d1230c63c566602f231a34
+  role: governance-policy
+- path: governance/policy/repository-identity.md
+  sha256: dc1c44d7c5c46c4958460f19201b17ad20c67ae4c5a48847aff1ea23cf7b314b
+  role: governance-policy
+- path: governance/directives/hx-sd-001-ollama-default-runtime.md
+  sha256: 85422e9c7b4b128460c66ff243b346f52a87b0bf41946ea3846216450c77bd4f
+  role: standing-directive
+- path: governance/directives/hx-sd-002-bash-ssh-orchestration-baseline.md
+  sha256: d9f7621ec6c3a6f3d72e4b5b8f92d539f971cf1f4b46a459b302ee3b151147d7
+  role: standing-directive
+- path: governance/directives/hx-sd-003-universal-library-read-gate.md
+  sha256: 5dc805543df699311e63eff4daaca002281b96206aef98e6f28671282bb37848
+  role: standing-directive
+- path: governance/directives/hx-sd-004-retained-evidence-and-report-out.md
+  sha256: 1de884edb5ccf58f062ca823369ac5dc9ca7105d3248c7b4f1177877e8196f9a
+  role: standing-directive
+- path: governance/directives/hx-sd-005-independent-validation.md
+  sha256: 6ddcdba44da82c5196bb1fce119696cd793c3221e1c0d376e40da72353d0da23
+  role: standing-directive
+- path: governance/directives/hx-sd-006-agent-work-exchange-standard.md
+  sha256: 475a32598c249a683905b3554c3bec8ce0620b99fc6d809823d70cefdd87be91
+  role: standing-directive
+- path: governance/directives/README.md
+  sha256: cfdf2f7dfad134a98c8150a4c6612af46b2d0c607b4e20b64e21dcb0ff951c91
+  role: directive-index
+- path: specs/repository-foundation/spec.md
+  sha256: 8f8a63991ca60a963b838427402f47b838b7183809851a342a362cd76e0c981c
+  role: active-specification
+- path: library/README.md
+  sha256: b451878d4935786f8ec6d7bc7104b429c26bbb3120bed7c4701a474d31ec0c6e
+  role: library-readme
+- path: library/catalog/index.yaml
+  sha256: 88d533c1833b0d8320dd1b062a2f2a4610ddc14142706c952332bebb22e76639
+  role: library-catalog
+- path: library/_schemas/library-read-receipt.schema.yaml
+  sha256: 70ffdeab6d1ae93780cd24287bda8ae5c5ed73d63a00b4594c6f519161f3dec4
+  role: receipt-schema
+- path: library/_shared/bash-ssh/README.md
+  sha256: 794d45ecc717412d39f98b9bee8512254550b93500692df3016dbf1ff9146ced
+  role: library-readme
+- path: library/_shared/bash-ssh/library.yaml
+  sha256: be11c763e3cf3539f586a3e1436df4727469bd2cb168939b95c073b79b35a665
+  role: library-manifest
+- path: library/_shared/bash-ssh/source-lock.yaml
+  sha256: 74081a29a78c39c2aaef728b449baae3e9e51643330cb4171edf5610741d4536
+  role: source-lock
+- path: library/_shared/bash-ssh/references/operational-notes.md
+  sha256: c32398419fc82585c2effbd5ebe5a9dd5f5736b9a452b4f07d610a5ff687d77f
+  role: library-reference
+- path: library/_shared/bash-ssh/references/README.md
+  sha256: 169b4113aa60aedf4cba2528ec79a867fd07343bc37888aff127c94eec737d2e
+  role: references-readme
+- path: library/_shared/bash-ssh/sources/README.md
+  sha256: 1d30a65340a5002f2f87447d32d73984e18076ca90e8cef3fb53ece9737b8f08
+  role: sources-readme
+- path: library/technologies/ubuntu-server/README.md
+  sha256: bac9e3f05bd7944abd05f520bea5a4520909bd9ad4d52cdf75df7f96134ac611
+  role: library-readme-applicability-review
+- path: library/technologies/nvidia-cuda/README.md
+  sha256: 9a3e52ebcc2a0cce705dd720967c88690b5b1208e3b5a42967be87dc931a173f
+  role: library-readme-applicability-review
+- path: library/technologies/ollama/README.md
+  sha256: 189b9f208da02d4d3f0a5d2050208546306431cee27aea0924b8f55acf942de6
+  role: library-readme-applicability-review
+- path: library/technologies/qwen/README.md
+  sha256: 4cb085b937b945ebdf861575ef463d257287f9efba418a3ab5444ec2e59a8856
+  role: library-readme-applicability-review
+- path: library/technologies/claude-code/README.md
+  sha256: 1e6b11f6f25399c28f7ec6ea85e95e4431d0e70ecebd09e4a25b07eb4ad51b5c
+  role: library-readme-applicability-review
+- path: library/technologies/kimi/README.md
+  sha256: 46a9c0bd7c89965fd3fe89407de0336a184b2392cf3b92f098f763ce0cf66e51
+  role: library-readme-applicability-review
+- path: library/technologies/deepseek/README.md
+  sha256: 4fe786113f796ca5297d99d51d7322f92a6fc935b6ab3d6f45411c72b53da9ab
+  role: library-readme-applicability-review
+- path: governance/reports/agent-runs/index.yaml
+  sha256: f4f07465f408c78f318b4eddbaf89b5cca745e236a5be70d14a987be8a08d90c
+  role: report-index
+- path: governance/reports/agent-runs/hx-bootstrap-implementer/20260818T171623Z-stage4-reporting-evidence-templates/library-read-receipt.yaml
+  sha256: 28ec57798bcf0781a48a5e5e0019bea624fd47d4060683f0502d5344635b4b30
+  role: prior-receipt-compared
+- path: /home/hxsa/.local/state/hx-ai-platform/task-packets/20260818T220522Z-stage5a-cicd-implementation/task-packet.md
+  sha256: 05f418d1468ad889348aa1c9261e9dfa4fc6563c14ee400653b7a883d8873eae
+  role: task-packet
+- path: /home/hxsa/.local/state/hx-ai-platform/task-packets/20260818T220522Z-stage5a-cicd-implementation/task-packet.sha256
+  sha256: 3a22c67d6afb54b60226ec8008418a10df55f4ba23c98a4fc35df60ae7b61410
+  role: packet-sidecar
+- path: /home/hxsa/.local/state/hx-ai-platform/task-packets/20260818T220522Z-stage5a-cicd-implementation/owner-authorization.yaml
+  sha256: 07f6115d098a525fe32c5932d57c6bf417c5b89ad1ecb08260f58ed9e02973ca
+  role: owner-authorization-envelope
+- path: /home/hxsa/.local/state/hx-ai-platform/task-packets/20260818T220522Z-stage5a-cicd-implementation/owner-authorization.sha256
+  sha256: 9dd3c4a8ce37082ebcf8582c162a7a480b6aa5d098da5ef621514f08a7aa79de
+  role: envelope-sidecar
+- path: /home/hxsa/.local/state/hx-ai-platform/task-packets/20260818T220522Z-stage5a-cicd-implementation/path-manifest.yaml
+  sha256: 035da0d5685dd9768e0091eef8cd0f18880abaaf811d18d97cf596b5d18cadfc
+  role: path-manifest
+- path: /home/hxsa/.local/state/hx-ai-platform/task-packets/20260818T220522Z-stage5a-cicd-implementation/validate-packet.py
+  sha256: 36b91be4ab30d854dfd697153009aa0f0bc596a840ea181e6636298ca277ba0f
+  role: packet-validator
+- path: /home/hxsa/.local/state/hx-ai-platform/task-packets/20260818T220522Z-stage5a-cicd-implementation/validation-results.json
+  sha256: 88cd7fcbe087f5ff759972107ddf875ed760189998d1e53abf01d9c125d61203
+  role: packet-validator-results
+- path: /home/hxsa/.local/state/hx-ai-platform/contracts/20260818T191500Z-stage5-cicd-implementation-rev1.1.0/contract.md
+  sha256: 598d37757ae13ecb3087ab9197b6e8ce14be01110f449e6a56ff1b37900034b9
+  role: execution-contract
+- path: /home/hxsa/file transfer/CICD-PROCESS-STANDARD-v2.4.md
+  sha256: 512238163a1a3b2fa2d403dc187c303d294b993615424fe30f7e7a0c8811d67e
+  role: adopted-standard-source
+- path: /home/hxsa/file transfer/HX-SD-CI-001-v2.4-OWNER-APPROVAL.yaml
+  sha256: ad19691358a2c9fa08b6d9b7944bbaffa80b14f62e0ad944cc283a19baf95041
+  role: owner-approval-record
+- path: /home/hxsa/.local/state/hx-ai-platform/task-packets/20260818T101138Z-stage3-library-population/erratum-2.1.2.md
+  sha256: 689537ed50f3ebfc9b5e7f945647ed3b6eb13bb190733b67b68da55090e105ad
+  role: erratum
+post_creation_reads: []
+source_revisions:
+- source_id: bash-ssh.gnu-bash-manual
+  revision: metadata-only@2026-08-18T10:33:34Z
+- source_id: bash-ssh.openssh-man-pages
+  revision: metadata-only@2026-08-18T10:33:39Z
+verification:
+  status: completed
+  conflicts: []
+  stale_sources: []
+  missing_sources: []
+  unresolved_questions:
+  - >-
+    Library selection: bash-ssh selected as the one applicable library (the deliverable
+    includes a Bash entry-point validator, tests/repository/validate.sh, and HX-SD-002 is
+    the orchestration baseline). The seven technology libraries were judged not applicable
+    with recorded rationale: ubuntu-server and nvidia-cuda govern host/GPU configuration
+    (Owen's plane); ollama governs the runtime (Craig's plane); qwen governs the model
+    portfolio (Quincy's plane); claude-code, kimi, and deepseek govern provider integrations.
+    None of that knowledge governs CI/CD structure, workflow authoring, or CodeRabbit
+    configuration; CodeRabbit is governed by HX-SD-CI-001 v2.4, not by the claude-code
+    library. Catalog membership of reviewed_libraries was verified by direct reading of
+    library/catalog/index.yaml (bash-ssh present as a shared library).
+  - >-
+    Contract 1.1.0 and the shipped path-manifest both carry the draft attempt ID
+    20260818T205047Z-stage5a-cicd-implementation in their headers, while the executing
+    packet and its envelope carry 20260818T220522Z-stage5a-cicd-implementation. The
+    envelope authorizes the packet; the contract and manifest are pinned by digest for
+    content. Recorded as an observation, not an execution blocker.
+  - >-
+    Independent Tessa validation remains pending throughout this attempt and is not claimed
+    by this implementer (HX-SD-005, ADR-0003). Implementer verification is not independent
+    validation.
+receipt_sha256: 0206d93c056fbf45ebe957c2660b757d5d99a255e489ec7901e91867a1e2e66f

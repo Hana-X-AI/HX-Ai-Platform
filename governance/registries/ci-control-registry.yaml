@@ -1,0 +1,142 @@
+schema: ci-control-registry@1
+# HX-SD-CI-001 v2.4 Part 4.1 minimum control registry for HX-Ai-Platform.
+# Governing standard: governance/directives/hx-sd-ci-001-cicd-process-standard.md
+# (ADOPTED v2.4, SHA-256 512238163a1a3b2fa2d403dc187c303d294b993615424fe30f7e7a0c8811d67e).
+# Verification status values follow S13.4: VERIFIED, REPORTED, NOT VERIFIED, NOT
+# APPLICABLE, INFERRED. Nothing here is credited with behavior that has not been
+# observed on GitHub (S13.3); remote observation is Stage 5B work.
+
+repository:
+  identity: HX-Ai-Platform
+  identity_family: Hana-X agentic AI engineering infrastructure
+  control_plane_host: hxs-cp
+  visibility: NOT VERIFIED - assumed Internal/Private pending fail-closed Stage 5B verification (D-2)
+  default_branch: main
+  protected_branches:
+    - name: main
+      pull_request_required: NOT VERIFIED - Stage 5B
+      linear_history: NOT VERIFIED - Stage 5B
+      force_push_blocked: NOT VERIFIED - Stage 5B
+      deletion_blocked: NOT VERIFIED - Stage 5B
+      required_reviews: NOT VERIFIED - Stage 5B
+
+applicability_profiles:
+  selected:
+    - Core
+    - HX Infrastructure
+    - AI Review
+    - Internal/Private
+  not_applicable:
+    - profile: Public / OSS
+      rationale: >-
+        HX-Ai-Platform is an internal Hana-X infrastructure repository with no
+        authorized public or external-fork contribution path. Determination is
+        based on repository purpose, not maturity (D-2).
+      stage5b_obligation: >-
+        Independently verify actual GitHub repository visibility. If public or
+        permitting an external-fork contribution path, stop BLOCKED and return
+        the conflict. Do not silently retain this determination.
+    - profile: Release / Deployment
+      rationale: S14.8 withholds deployment authority from Foundation work.
+
+registered_checks:
+  - name: hx-repository-validation
+    expected_source: first-party GitHub Actions
+    expected_app: none - first-party
+    producing_workflow: .github/workflows/ci.yml
+    producing_job: repository_validation
+    trigger_classes:
+      - pull_request
+      - push:default-branch
+    permission_summary: 'contents: read (workflow default; no elevated job scope)'
+    control_owner: Jarvis Richardson
+    exception_reference: none
+    last_verified: NOT VERIFIED - Stage 5B
+    verification_status: NOT VERIFIED - Stage 5B
+    required_in_branch_protection: false
+  - name: hx-secret-scan
+    expected_source: first-party GitHub Actions
+    expected_app: none - first-party
+    producing_workflow: .github/workflows/ci.yml
+    producing_job: secret_scan
+    trigger_classes:
+      - pull_request
+      - push:default-branch
+    permission_summary: 'contents: read (workflow default; no elevated job scope)'
+    control_owner: Jarvis Richardson
+    exception_reference: none
+    last_verified: NOT VERIFIED - Stage 5B
+    verification_status: NOT VERIFIED - Stage 5B
+    required_in_branch_protection: false
+  - name: hx-test-suite
+    expected_source: first-party GitHub Actions
+    expected_app: none - first-party
+    producing_workflow: .github/workflows/ci.yml
+    producing_job: test_suite
+    trigger_classes:
+      - pull_request
+      - push:default-branch
+    permission_summary: 'contents: read (workflow default; no elevated job scope)'
+    control_owner: Jarvis Richardson
+    exception_reference: none
+    last_verified: NOT VERIFIED - Stage 5B
+    verification_status: NOT VERIFIED - Stage 5B
+    required_in_branch_protection: false
+  - name: hx-aggregate-gate
+    expected_source: first-party GitHub Actions
+    expected_app: none - first-party
+    producing_workflow: .github/workflows/ci.yml
+    producing_job: aggregate_gate
+    trigger_classes:
+      - pull_request
+      - push:default-branch
+    permission_summary: 'contents: read (workflow default; no elevated job scope)'
+    control_owner: Jarvis Richardson
+    exception_reference: none
+    last_verified: NOT VERIFIED - Stage 5B
+    verification_status: NOT VERIFIED - Stage 5B
+    required_in_branch_protection: true
+    run_condition: 'if: always()'
+    expected_subordinates:
+      - hx-repository-validation
+      - hx-secret-scan
+      - hx-test-suite
+    fail_conditions:
+      - missing
+      - failed
+      - cancelled
+      - neutral
+      - unexpectedly skipped
+      - inconclusive
+    skip_allowance: >-
+      Only via an explicit, tested applicability condition. None is declared for
+      this repository: all three subordinates are mandatory on every trigger
+      class, so any skip fails the gate.
+
+third_party_review:
+  provider: CodeRabbit
+  adoption: ADOPTED FOR PRODUCTION IMPLEMENTATION (HX-SD-CI-001 v2.4 Part 3.1)
+  role: production advisory reviewer (S4.1)
+  blocking: false
+  required_check: false
+  required_check_rationale: >-
+    No CodeRabbit check name is invented or pre-bound (D-5). S4.2 eligibility
+    requires an actual acceptance run observing the emitted check name, App
+    source, PR-class behavior, availability behavior, and a break-glass path.
+  configuration: .coderabbit.yaml
+  configuration_protection: .github/CODEOWNERS plus first-party config-integrity check (S4.3.2)
+  autofix_direct_branch: disabled
+  request_changes_workflow: disabled
+  merge_authority: first-party ruleset and human authority only
+  independent_validation: Tessa when required; never CodeRabbit self-validation
+  incident_and_outage_behavior: NOT VERIFIED - requires acceptance run
+  removal_procedure: owner-authorized App removal; configuration removed via governed CI policy PR
+  adoption_record_reference: governance/directives/hx-sd-ci-001-owner-approval.yaml
+
+drift_control:
+  rule: S9
+  comparison_basis: this registry is the governed inventory of required checks and wiring
+  cadence: after any ruleset or workflow change; at every release; at least quarterly
+  current_state: NOT VERIFIED - remote comparison requires Stage 5B (S9.5)
+
+risk_register: governance/registries/risk-register.yaml

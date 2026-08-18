@@ -1,0 +1,23 @@
+# HX-Ai-Platform CodeRabbit configuration.
+# Adopted posture: HX-SD-CI-001 v2.4 Part 3.1 minimum intent, plus the
+# required production configuration table. CodeRabbit is a production
+# ADVISORY reviewer (S4): not the sole merge authority, not an independent
+# validator, not a deployment authority. Direct-branch Autofix is disabled.
+# This file is a CI policy control surface: it is protected by CODEOWNERS
+# and a first-party config-integrity check (S4.3). A change to this file is
+# a CI policy change and should be isolated in a dedicated governance PR
+# (S4.3.3, Part 3.3).
+language: en-US
+
+reviews:
+  profile: assertive
+  request_changes_workflow: false
+  auto_review:
+    enabled: true
+    drafts: false
+  finishing_touches:
+    autofix:
+      enabled: false
+  tools:
+    github-checks:
+      enabled: true

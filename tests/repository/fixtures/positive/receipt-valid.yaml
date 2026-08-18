@@ -1,0 +1,27 @@
+schema: library-read-receipt@1
+receipt:
+  agent_id: hx-bootstrap-implementer
+  task_id: 20260818T220522Z-stage5a-cicd-implementation
+  specification_id: FOUNDATION-0001
+  contract_revision: 1.1.0
+  mode: full-gate
+  sequencing_exception: none
+  review_utc: '2026-08-18T22:00:00Z'
+  operational_baseline: 79cf4e58eaea5a8c4c6292316a6180f4dc50871c
+  reviewed_libraries:
+  - bash-ssh
+pre_creation_reads:
+- path: /external/fixture-only/reference.md
+  sha256: 0000000000000000000000000000000000000000000000000000000000000000
+  role: fixture-external
+post_creation_reads: []
+source_revisions:
+- source_id: bash-ssh.gnu-bash-manual
+  revision: metadata-only@2026-08-18T10:33:34Z
+verification:
+  status: completed
+  conflicts: []
+  stale_sources: []
+  missing_sources: []
+  unresolved_questions: []
+receipt_sha256: dc63927eaa9ae914b062ab9427d147d57df566d8be7ea4169a62cf35b5915283

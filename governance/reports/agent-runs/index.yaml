@@ -122,6 +122,35 @@ attempts:
       Implementer-level structural result only; not independent validation and
       not final acceptance. The attempt's own packet, sidecar, path manifest,
       validator, envelope, and session captures remain external.
+  - attempt_id: 20260818T220522Z-stage5a-cicd-implementation
+    agent_id: hx-bootstrap-implementer
+    task_id: 20260818T220522Z-stage5a-cicd-implementation
+    specification_id: FOUNDATION-0001
+    provider: DeepSeek via hx-claude-deepseek
+    stage: '5A'
+    historical_contract_revision: 1.1.0
+    executed_packet_sha256: 05f418d1468ad889348aa1c9261e9dfa4fc6563c14ee400653b7a883d8873eae
+    implementer_status: COMPLETE
+    receipt: present
+    receipt_canonical_sha256: 0206d93c056fbf45ebe957c2660b757d5d99a255e489ec7901e91867a1e2e66f
+    report_path: governance/reports/agent-runs/hx-bootstrap-implementer/20260818T220522Z-stage5a-cicd-implementation/
+    evidence_path: external — this attempt's packet, sidecars, path manifest, validator, envelope, and session captures are referenced, not imported (recursive self-import prohibited); pending Stage 6 bootstrap import
+    started_at: '2026-08-18T22:18:00Z'
+    completed_at: '2026-08-18T22:44:00Z'
+    time_source: >-
+      session-capture directory mtime (start); final closeout verification of
+      this bundle and its index entry (completion)
+    validation_status: Tessa independent validation pending
+    notes: >-
+      Implementer-level structural result only; not independent validation and
+      not owner acceptance (ADR-0003). Covers the Phase 5A.0 specification
+      amendment (spec change history 1.11.0) and the Phase 5A.1
+      repository-local CI/CD implementation. Contract 1.1.0 and the shipped
+      path-manifest carry the draft attempt ID
+      20260818T205047Z-stage5a-cicd-implementation in their headers while the
+      executing packet and envelope carry
+      20260818T220522Z-stage5a-cicd-implementation; recorded as an
+      observation, not a blocker.
 prohibited_non_entries: >-
   Stage 4 packets r1 (028d73e56e197a73acddf4f00d9575467a3d18b7a56f5ea021b9faac871a7b47,
   never executed) and r3 (3689cc08be3e026130ae695412890efebddd8ba601afbb3d784d74e33b7fb7c9,
