@@ -1,0 +1,92 @@
+schema: source-lock@1
+library: ubuntu-server
+baseline: 0d5cbcfa736d9a44158e28c4e7dd62967b987973
+sources:
+  - id: ubuntu-server.docs-root
+    owning_library: ubuntu-server
+    canonical_url: https://ubuntu.com/server/docs
+    retrieval_url: https://ubuntu.com/server/docs
+    source_available: true
+    retention_mode: metadata_only
+    local_path: null
+    verification_status: verified_official
+    temporal_status: current
+    license_or_terms: >-
+      Canonical copyright and site terms apply; redistribution terms not
+      affirmatively verified during acquisition.
+    retention_reason: >-
+      Canonical serves this page under its own copyright and site terms;
+      redistribution terms were not affirmatively verified during
+      acquisition, so the entry is retained as metadata only (contract
+      section 7, A4 fail-closed).
+    http_status: 200
+    content_type: null
+    byte_count: null
+    sha256: null
+    retrieved_at: '2026-08-18T10:30:56Z'
+  - id: ubuntu-server.install-guide
+    owning_library: ubuntu-server
+    canonical_url: https://ubuntu.com/server/docs/installation
+    retrieval_url: https://ubuntu.com/server/docs/installation
+    source_available: true
+    retention_mode: metadata_only
+    local_path: null
+    verification_status: verified_official
+    temporal_status: current
+    license_or_terms: >-
+      Canonical copyright and site terms apply; redistribution terms not
+      affirmatively verified during acquisition.
+    retention_reason: >-
+      The page is served to unauthenticated retrieval as a client-rendered
+      document shell; redistribution terms were not affirmatively verified
+      during acquisition, so the entry is retained as metadata only
+      (contract section 7, A4 fail-closed).
+    http_status: 200
+    content_type: null
+    byte_count: null
+    sha256: null
+    retrieved_at: '2026-08-18T10:30:59Z'
+  - id: ubuntu-server.release-cycle
+    owning_library: ubuntu-server
+    canonical_url: https://ubuntu.com/about/release-cycle
+    retrieval_url: https://ubuntu.com/about/release-cycle
+    source_available: true
+    retention_mode: metadata_only
+    local_path: null
+    verification_status: verified_official
+    temporal_status: rolling
+    license_or_terms: >-
+      Canonical copyright and site terms apply; redistribution terms not
+      affirmatively verified during acquisition.
+    retention_reason: >-
+      Release and LTS lifecycle windows change upstream; Canonical's
+      redistribution terms were not affirmatively verified during
+      acquisition, so the entry is retained as metadata only with rolling
+      temporal status (contract section 7, A4 fail-closed).
+    http_status: 200
+    content_type: null
+    byte_count: null
+    sha256: null
+    retrieved_at: '2026-08-18T10:31:00Z'
+  - id: ubuntu-server.package-management
+    owning_library: ubuntu-server
+    canonical_url: https://ubuntu.com/server/docs/package-management
+    retrieval_url: https://ubuntu.com/server/docs/package-management
+    source_available: true
+    retention_mode: metadata_only
+    local_path: null
+    verification_status: verified_official
+    temporal_status: current
+    license_or_terms: >-
+      Canonical copyright and site terms apply; redistribution terms not
+      affirmatively verified during acquisition.
+    retention_reason: >-
+      The page is served to unauthenticated retrieval as a client-rendered
+      document shell; redistribution terms were not affirmatively verified
+      during acquisition, so the entry is retained as metadata only
+      (contract section 7, A4 fail-closed).
+    http_status: 200
+    content_type: null
+    byte_count: null
+    sha256: null
+    retrieved_at: '2026-08-18T10:31:03Z'

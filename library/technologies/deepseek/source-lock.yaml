@@ -1,0 +1,52 @@
+schema: source-lock@1
+library: deepseek
+baseline: 0d5cbcfa736d9a44158e28c4e7dd62967b987973
+sources:
+  - id: deepseek.docs-claude-code-integration
+    owning_library: deepseek
+    canonical_url: https://api-docs.deepseek.com/guides/claude_code
+    retrieval_url: https://api-docs.deepseek.com/guides/claude_code
+    source_available: true
+    retention_mode: metadata_only
+    local_path: null
+    verification_status: verified_official
+    temporal_status: current
+    license_or_terms: >-
+      DeepSeek proprietary documentation; no redistribution terms verified
+      during acquisition.
+    retention_reason: >-
+      Vendor documentation carries proprietary terms; retained as metadata
+      only per the contract's fail-closed acquisition rules. Content
+      verified during acquisition: the page documents the deepseek-v4-pro
+      and deepseek-v4-flash Claude Code model mappings (V4-Pro-0813 /
+      V4-Flash-0731), recorded separately from observed HX acceptance
+      (contract section 7).
+    http_status: 200
+    content_type: null
+    byte_count: null
+    sha256: null
+    retrieved_at: '2026-08-18T10:35:07Z'
+  - id: deepseek.docs-model-identifiers
+    owning_library: deepseek
+    canonical_url: https://api-docs.deepseek.com/quick_start/pricing
+    retrieval_url: https://api-docs.deepseek.com/quick_start/pricing
+    source_available: true
+    retention_mode: metadata_only
+    local_path: null
+    verification_status: verified_official
+    temporal_status: rolling
+    license_or_terms: >-
+      DeepSeek proprietary documentation; no redistribution terms verified
+      during acquisition.
+    retention_reason: >-
+      The official pricing/model page is served to unauthenticated
+      retrieval as a client-rendered document shell. An unauthenticated
+      probe of https://api.deepseek.com/models returned HTTP 401 (requires
+      API key) and was rejected. Model identifiers were therefore verified
+      from the integration page's served content instead. Vendor terms
+      apply; retained as metadata only.
+    http_status: 200
+    content_type: null
+    byte_count: null
+    sha256: null
+    retrieved_at: '2026-08-18T10:35:07Z'

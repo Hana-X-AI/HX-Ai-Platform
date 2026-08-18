@@ -1,0 +1,47 @@
+schema: source-lock@1
+library: bash-ssh
+baseline: 0d5cbcfa736d9a44158e28c4e7dd62967b987973
+sources:
+  - id: bash-ssh.gnu-bash-manual
+    owning_library: bash-ssh
+    canonical_url: https://www.gnu.org/software/bash/manual/bash.html
+    retrieval_url: https://www.gnu.org/software/bash/manual/bash.html
+    source_available: true
+    retention_mode: metadata_only
+    local_path: null
+    verification_status: verified_official
+    temporal_status: current
+    license_or_terms: >-
+      GNU Free Documentation License (GNU manual); no local retention
+      required for HX operation.
+    retention_reason: >-
+      The bash-ssh library is locally authored with metadata-only external
+      references by contract (Stage 3 contract section 7); the manual is
+      recorded as verified official metadata and consulted upstream.
+    http_status: 200
+    content_type: null
+    byte_count: null
+    sha256: null
+    retrieved_at: '2026-08-18T10:33:34Z'
+  - id: bash-ssh.openssh-man-pages
+    owning_library: bash-ssh
+    canonical_url: https://man.openbsd.org/ssh
+    retrieval_url: https://man.openbsd.org/ssh
+    source_available: true
+    retention_mode: metadata_only
+    local_path: null
+    verification_status: verified_official
+    temporal_status: current
+    license_or_terms: >-
+      OpenBSD manual pages (BSD-licensed content); no local retention
+      required for HX operation.
+    retention_reason: >-
+      The bash-ssh library is locally authored with metadata-only external
+      references by contract (Stage 3 contract section 7); the OpenSSH
+      manual pages are recorded as verified official metadata and
+      consulted upstream.
+    http_status: 200
+    content_type: null
+    byte_count: null
+    sha256: null
+    retrieved_at: '2026-08-18T10:33:39Z'

@@ -1,0 +1,35 @@
+schema: library-manifest@1
+library:
+  id: kimi
+  name: Kimi
+  kind: technology
+  description: >-
+    Governed knowledge for the Kimi provider in HX: the official Claude
+    Code integration guide and model identifier reference as verified
+    metadata, the Stage 3 acceptance record (PARTIAL), and future relay
+    acceptance criteria.
+  ownership: hx-bootstrap-implementer
+  lifecycle_stage: stage-3-bootstrap
+dependencies:
+  - source_id: claude-code.docs-model-config
+    owning_library: claude-code
+    purpose: >-
+      The official Kimi Claude Code integration configures Claude Code
+      model mappings; the Claude Code model-configuration documentation is
+      the authoritative reference for the configuration surface being
+      extended. Declared in both this manifest and catalog/index.yaml per
+      the governed cross-library citation rules.
+governance:
+  source_lock: source-lock.yaml
+  references_dir: references
+  sources_dir: sources
+  schema_version: library-manifest@1
+  governed_by:
+    - HX-SD-001
+    - HX-SD-002
+    - HX-SD-003
+    - HX-SD-004
+    - HX-SD-005
+    - HX-SD-006
+    - FOUNDATION-0001
+    - 20260818T101138Z-stage3-library-population

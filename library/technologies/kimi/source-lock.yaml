@@ -1,0 +1,51 @@
+schema: source-lock@1
+library: kimi
+baseline: 0d5cbcfa736d9a44158e28c4e7dd62967b987973
+sources:
+  - id: kimi.docs-claude-code-kimi
+    owning_library: kimi
+    canonical_url: https://platform.kimi.ai/docs/guide/claude-code-kimi
+    retrieval_url: https://platform.kimi.ai/docs/guide/claude-code-kimi
+    source_available: true
+    retention_mode: metadata_only
+    local_path: null
+    verification_status: verified_official
+    temporal_status: current
+    license_or_terms: >-
+      Moonshot AI proprietary documentation; no redistribution terms
+      verified during acquisition.
+    retention_reason: >-
+      Vendor documentation carries proprietary terms; retained as metadata
+      only per the contract's fail-closed acquisition rules. Content
+      verified during acquisition: the guide documents the kimi-k3[1m]
+      recommendation for all Claude Code model mappings (contract section
+      7.1).
+    http_status: 200
+    content_type: null
+    byte_count: null
+    sha256: null
+    retrieved_at: '2026-08-18T10:35:17Z'
+  - id: kimi.docs-model-reference
+    owning_library: kimi
+    canonical_url: https://platform.kimi.ai/docs/overview
+    retrieval_url: https://platform.kimi.ai/docs/overview
+    source_available: true
+    retention_mode: metadata_only
+    local_path: null
+    verification_status: verified_official
+    temporal_status: rolling
+    license_or_terms: >-
+      Moonshot AI proprietary documentation; no redistribution terms
+      verified during acquisition.
+    retention_reason: >-
+      The requested model reference path
+      (platform.kimi.ai/docs/api/models) redirected (302) to the official
+      docs overview, recorded as the identifier reference landing page.
+      Model identifiers (kimi-k3, kimi-k3[1m], kimi-k2.7-code and others)
+      are documented across the official docs site. Vendor terms apply;
+      retained as metadata only.
+    http_status: 200
+    content_type: null
+    byte_count: null
+    sha256: null
+    retrieved_at: '2026-08-18T10:36:20Z'

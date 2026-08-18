@@ -1,0 +1,110 @@
+$schema: http://json-schema.org/draft-07/schema#
+$id: library-catalog.schema.yaml
+title: Library Catalog Schema
+description: >-
+  Governs catalog/index.yaml: the eight-library registry, the global
+  source-ID registry, and cross-library dependency declarations (Stage 3
+  contract section 11). Global source-ID uniqueness is enforced by the
+  acceptance-check validator over this schema.
+type: object
+additionalProperties: false
+required:
+  - schema
+  - baseline
+  - libraries
+  - source_registry
+  - cross_library_dependencies
+properties:
+  schema:
+    type: string
+    const: library-catalog@1
+  baseline:
+    type: string
+    const: 0d5cbcfa736d9a44158e28c4e7dd62967b987973
+  libraries:
+    type: array
+    minItems: 8
+    maxItems: 8
+    items:
+      type: object
+      additionalProperties: false
+      required:
+        - id
+        - dir
+        - kind
+      properties:
+        id:
+          type: string
+          pattern: '^[a-z0-9][a-z0-9._-]*$'
+        dir:
+          type: string
+          pattern: '^(technologies|_shared)/[a-z0-9][a-z0-9._-]*$'
+        kind:
+          type: string
+          enum:
+            - technology
+            - shared
+  source_registry:
+    type: array
+    minItems: 33
+    maxItems: 33
+    items:
+      type: object
+      additionalProperties: false
+      required:
+        - source_id
+        - owning_library
+      properties:
+        source_id:
+          type: string
+          pattern: '^[a-z0-9][a-z0-9._-]*$'
+        owning_library:
+          type: string
+          enum:
+            - ubuntu-server
+            - nvidia-cuda
+            - ollama
+            - qwen
+            - claude-code
+            - kimi
+            - deepseek
+            - bash-ssh
+  cross_library_dependencies:
+    type: array
+    items:
+      type: object
+      additionalProperties: false
+      required:
+        - source_id
+        - owning_library
+        - citing_library
+        - purpose
+      properties:
+        source_id:
+          type: string
+          pattern: '^[a-z0-9][a-z0-9._-]*$'
+        owning_library:
+          type: string
+          enum:
+            - ubuntu-server
+            - nvidia-cuda
+            - ollama
+            - qwen
+            - claude-code
+            - kimi
+            - deepseek
+            - bash-ssh
+        citing_library:
+          type: string
+          enum:
+            - ubuntu-server
+            - nvidia-cuda
+            - ollama
+            - qwen
+            - claude-code
+            - kimi
+            - deepseek
+            - bash-ssh
+        purpose:
+          type: string
+          minLength: 10

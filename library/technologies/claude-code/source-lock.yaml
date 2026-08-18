@@ -1,0 +1,153 @@
+schema: source-lock@1
+library: claude-code
+baseline: 0d5cbcfa736d9a44158e28c4e7dd62967b987973
+sources:
+  - id: claude-code.docs-settings
+    owning_library: claude-code
+    canonical_url: https://code.claude.com/docs/en/settings
+    retrieval_url: https://code.claude.com/docs/en/settings
+    source_available: true
+    retention_mode: metadata_only
+    local_path: null
+    verification_status: verified_official
+    temporal_status: current
+    license_or_terms: >-
+      Anthropic proprietary documentation; no redistribution terms verified
+      during acquisition.
+    retention_reason: >-
+      Anthropic documentation carries proprietary terms; retained as
+      metadata only per the contract's fail-closed acquisition rules
+      (contract section 7).
+    http_status: 200
+    content_type: null
+    byte_count: null
+    sha256: null
+    retrieved_at: '2026-08-18T10:33:03Z'
+  - id: claude-code.docs-model-config
+    owning_library: claude-code
+    canonical_url: https://code.claude.com/docs/en/model-config
+    retrieval_url: https://code.claude.com/docs/en/model-config
+    source_available: true
+    retention_mode: metadata_only
+    local_path: null
+    verification_status: verified_official
+    temporal_status: current
+    license_or_terms: >-
+      Anthropic proprietary documentation; no redistribution terms verified
+      during acquisition.
+    retention_reason: >-
+      Anthropic documentation carries proprietary terms; retained as
+      metadata only per the contract's fail-closed acquisition rules.
+      Cited cross-library by the kimi and deepseek libraries (declared in
+      catalog/index.yaml and both citing manifests).
+    http_status: 200
+    content_type: null
+    byte_count: null
+    sha256: null
+    retrieved_at: '2026-08-18T10:33:04Z'
+  - id: claude-code.docs-headless
+    owning_library: claude-code
+    canonical_url: https://code.claude.com/docs/en/headless
+    retrieval_url: https://code.claude.com/docs/en/headless
+    source_available: true
+    retention_mode: metadata_only
+    local_path: null
+    verification_status: verified_official
+    temporal_status: current
+    license_or_terms: >-
+      Anthropic proprietary documentation; no redistribution terms verified
+      during acquisition.
+    retention_reason: >-
+      Anthropic documentation carries proprietary terms; retained as
+      metadata only per the contract's fail-closed acquisition rules
+      (contract section 7).
+    http_status: 200
+    content_type: null
+    byte_count: null
+    sha256: null
+    retrieved_at: '2026-08-18T10:33:05Z'
+  - id: claude-code.docs-hooks
+    owning_library: claude-code
+    canonical_url: https://code.claude.com/docs/en/hooks
+    retrieval_url: https://code.claude.com/docs/en/hooks
+    source_available: true
+    retention_mode: metadata_only
+    local_path: null
+    verification_status: verified_official
+    temporal_status: current
+    license_or_terms: >-
+      Anthropic proprietary documentation; no redistribution terms verified
+      during acquisition.
+    retention_reason: >-
+      Anthropic documentation carries proprietary terms; retained as
+      metadata only per the contract's fail-closed acquisition rules
+      (contract section 7).
+    http_status: 200
+    content_type: null
+    byte_count: null
+    sha256: null
+    retrieved_at: '2026-08-18T10:33:07Z'
+  - id: claude-code.docs-agent-sdk
+    owning_library: claude-code
+    canonical_url: https://code.claude.com/docs/en/agent-sdk
+    retrieval_url: https://code.claude.com/docs/en/agent-sdk
+    source_available: true
+    retention_mode: metadata_only
+    local_path: null
+    verification_status: verified_official
+    temporal_status: current
+    license_or_terms: >-
+      Anthropic proprietary documentation; no redistribution terms verified
+      during acquisition.
+    retention_reason: >-
+      Anthropic documentation carries proprietary terms; retained as
+      metadata only per the contract's fail-closed acquisition rules
+      (contract section 7).
+    http_status: 200
+    content_type: null
+    byte_count: null
+    sha256: null
+    retrieved_at: '2026-08-18T10:33:08Z'
+  - id: claude-code.docs-remote-control
+    owning_library: claude-code
+    canonical_url: https://code.claude.com/docs/en/remote-control
+    retrieval_url: https://code.claude.com/docs/en/remote-control
+    source_available: true
+    retention_mode: metadata_only
+    local_path: null
+    verification_status: verified_official
+    temporal_status: current
+    license_or_terms: >-
+      Anthropic proprietary documentation; no redistribution terms verified
+      during acquisition.
+    retention_reason: >-
+      Anthropic documentation carries proprietary terms; retained as
+      metadata only per the contract's fail-closed acquisition rules,
+      including the Remote Control limitations content (contract section
+      7).
+    http_status: 200
+    content_type: null
+    byte_count: null
+    sha256: null
+    retrieved_at: '2026-08-18T10:33:09Z'
+  - id: claude-code.docs-github-actions
+    owning_library: claude-code
+    canonical_url: https://code.claude.com/docs/en/github-actions
+    retrieval_url: https://code.claude.com/docs/en/github-actions
+    source_available: true
+    retention_mode: metadata_only
+    local_path: null
+    verification_status: verified_official
+    temporal_status: current
+    license_or_terms: >-
+      Anthropic proprietary documentation; no redistribution terms verified
+      during acquisition.
+    retention_reason: >-
+      Anthropic documentation carries proprietary terms; retained as
+      metadata only per the contract's fail-closed acquisition rules
+      (contract section 7).
+    http_status: 200
+    content_type: null
+    byte_count: null
+    sha256: null
+    retrieved_at: '2026-08-18T10:33:10Z'

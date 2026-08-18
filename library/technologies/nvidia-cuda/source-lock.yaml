@@ -1,0 +1,89 @@
+schema: source-lock@1
+library: nvidia-cuda
+baseline: 0d5cbcfa736d9a44158e28c4e7dd62967b987973
+sources:
+  - id: nvidia-cuda.toolkit-docs
+    owning_library: nvidia-cuda
+    canonical_url: https://docs.nvidia.com/cuda/
+    retrieval_url: https://docs.nvidia.com/cuda/
+    source_available: true
+    retention_mode: metadata_only
+    local_path: null
+    verification_status: verified_official
+    temporal_status: rolling
+    license_or_terms: >-
+      NVIDIA proprietary documentation; no redistribution terms verified
+      during acquisition.
+    retention_reason: >-
+      NVIDIA documentation carries proprietary terms; the contract directs
+      fail-closed metadata-only retention where terms are not affirmatively
+      verified (contract section 7).
+    http_status: 200
+    content_type: null
+    byte_count: null
+    sha256: null
+    retrieved_at: '2026-08-18T10:31:11Z'
+  - id: nvidia-cuda.install-guide-linux
+    owning_library: nvidia-cuda
+    canonical_url: https://docs.nvidia.com/cuda/cuda-installation-guide-linux/
+    retrieval_url: https://docs.nvidia.com/cuda/cuda-installation-guide-linux/
+    source_available: true
+    retention_mode: metadata_only
+    local_path: null
+    verification_status: verified_official
+    temporal_status: current
+    license_or_terms: >-
+      NVIDIA proprietary documentation; no redistribution terms verified
+      during acquisition.
+    retention_reason: >-
+      NVIDIA documentation carries proprietary terms; the contract directs
+      fail-closed metadata-only retention where terms are not affirmatively
+      verified (contract section 7).
+    http_status: 200
+    content_type: null
+    byte_count: null
+    sha256: null
+    retrieved_at: '2026-08-18T10:31:12Z'
+  - id: nvidia-cuda.driver-docs
+    owning_library: nvidia-cuda
+    canonical_url: https://docs.nvidia.com/datacenter/tesla/drivers/index.html
+    retrieval_url: https://docs.nvidia.com/datacenter/tesla/drivers/index.html
+    source_available: true
+    retention_mode: metadata_only
+    local_path: null
+    verification_status: verified_official
+    temporal_status: current
+    license_or_terms: >-
+      NVIDIA proprietary documentation; no redistribution terms verified
+      during acquisition.
+    retention_reason: >-
+      NVIDIA documentation carries proprietary terms; the contract directs
+      fail-closed metadata-only retention where terms are not affirmatively
+      verified (contract section 7).
+    http_status: 200
+    content_type: null
+    byte_count: null
+    sha256: null
+    retrieved_at: '2026-08-18T10:31:14Z'
+  - id: nvidia-cuda.compat-matrix
+    owning_library: nvidia-cuda
+    canonical_url: https://docs.nvidia.com/deploy/cuda-compatibility/
+    retrieval_url: https://docs.nvidia.com/deploy/cuda-compatibility/
+    source_available: true
+    retention_mode: metadata_only
+    local_path: null
+    verification_status: verified_official
+    temporal_status: rolling
+    license_or_terms: >-
+      NVIDIA proprietary documentation; no redistribution terms verified
+      during acquisition.
+    retention_reason: >-
+      NVIDIA documentation carries proprietary terms; the contract directs
+      fail-closed metadata-only retention where terms are not affirmatively
+      verified (contract section 7). Cited cross-library by the ollama
+      library (declared in catalog/index.yaml).
+    http_status: 200
+    content_type: null
+    byte_count: null
+    sha256: null
+    retrieved_at: '2026-08-18T10:31:15Z'

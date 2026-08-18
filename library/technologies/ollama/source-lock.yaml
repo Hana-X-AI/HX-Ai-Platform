@@ -1,0 +1,171 @@
+schema: source-lock@1
+library: ollama
+baseline: 0d5cbcfa736d9a44158e28c4e7dd62967b987973
+sources:
+  - id: ollama.docs-faq
+    owning_library: ollama
+    canonical_url: https://docs.ollama.com/faq
+    retrieval_url: https://docs.ollama.com/faq
+    source_available: true
+    retention_mode: metadata_only
+    local_path: null
+    verification_status: verified_official
+    temporal_status: current
+    license_or_terms: >-
+      Ollama website content copyright Ollama Inc.; no redistribution terms
+      verified for the website copy.
+    retention_reason: >-
+      The website copy carries Ollama's own terms; redistribution rights
+      were not affirmatively verified, so the entry is retained as metadata
+      only. The same content is available in the MIT-licensed repository
+      (.mdx set).
+    http_status: 200
+    content_type: null
+    byte_count: null
+    sha256: null
+    retrieved_at: '2026-08-18T10:30:44Z'
+  - id: ollama.docs-gpu
+    owning_library: ollama
+    canonical_url: https://docs.ollama.com/gpu
+    retrieval_url: https://docs.ollama.com/gpu
+    source_available: true
+    retention_mode: metadata_only
+    local_path: null
+    verification_status: verified_official
+    temporal_status: current
+    license_or_terms: >-
+      Ollama website content copyright Ollama Inc.; no redistribution terms
+      verified for the website copy.
+    retention_reason: >-
+      Resolved via the official sitemap after the stale /hardware path
+      assumption was rejected (contract A2). Website copy retained as
+      metadata only; the retained repository artifact
+      (ollama.repo-docs-mdx-set) carries the MIT-licensed content.
+    http_status: 200
+    content_type: null
+    byte_count: null
+    sha256: null
+    retrieved_at: '2026-08-18T10:32:29Z'
+  - id: ollama.docs-import
+    owning_library: ollama
+    canonical_url: https://docs.ollama.com/import
+    retrieval_url: https://docs.ollama.com/import
+    source_available: true
+    retention_mode: metadata_only
+    local_path: null
+    verification_status: verified_official
+    temporal_status: current
+    license_or_terms: >-
+      Ollama website content copyright Ollama Inc.; no redistribution terms
+      verified for the website copy.
+    retention_reason: >-
+      Website copy carries Ollama's own terms; redistribution rights were
+      not affirmatively verified, so the entry is retained as metadata only.
+    http_status: 200
+    content_type: null
+    byte_count: null
+    sha256: null
+    retrieved_at: '2026-08-18T10:30:46Z'
+  - id: ollama.docs-context-length
+    owning_library: ollama
+    canonical_url: https://docs.ollama.com/context-length
+    retrieval_url: https://docs.ollama.com/context-length
+    source_available: true
+    retention_mode: metadata_only
+    local_path: null
+    verification_status: verified_official
+    temporal_status: current
+    license_or_terms: >-
+      Ollama website content copyright Ollama Inc.; no redistribution terms
+      verified for the website copy.
+    retention_reason: >-
+      Website copy carries Ollama's own terms; redistribution rights were
+      not affirmatively verified, so the entry is retained as metadata only.
+    http_status: 200
+    content_type: null
+    byte_count: null
+    sha256: null
+    retrieved_at: '2026-08-18T10:30:47Z'
+  - id: ollama.docs-linux
+    owning_library: ollama
+    canonical_url: https://docs.ollama.com/linux
+    retrieval_url: https://docs.ollama.com/linux
+    source_available: true
+    retention_mode: metadata_only
+    local_path: null
+    verification_status: verified_official
+    temporal_status: current
+    license_or_terms: >-
+      Ollama website content copyright Ollama Inc.; no redistribution terms
+      verified for the website copy.
+    retention_reason: >-
+      Website copy carries Ollama's own terms; redistribution rights were
+      not affirmatively verified, so the entry is retained as metadata only.
+    http_status: 200
+    content_type: null
+    byte_count: null
+    sha256: null
+    retrieved_at: '2026-08-18T10:30:49Z'
+  - id: ollama.docs-modelfile
+    owning_library: ollama
+    canonical_url: https://docs.ollama.com/modelfile
+    retrieval_url: https://docs.ollama.com/modelfile
+    source_available: true
+    retention_mode: metadata_only
+    local_path: null
+    verification_status: verified_official
+    temporal_status: current
+    license_or_terms: >-
+      Ollama website content copyright Ollama Inc.; no redistribution terms
+      verified for the website copy.
+    retention_reason: >-
+      Website copy carries Ollama's own terms; redistribution rights were
+      not affirmatively verified, so the entry is retained as metadata only.
+    http_status: 200
+    content_type: null
+    byte_count: null
+    sha256: null
+    retrieved_at: '2026-08-18T10:30:50Z'
+  - id: ollama.docs-api
+    owning_library: ollama
+    canonical_url: https://docs.ollama.com/api/introduction
+    retrieval_url: https://docs.ollama.com/api/introduction
+    source_available: true
+    retention_mode: metadata_only
+    local_path: null
+    verification_status: verified_official
+    temporal_status: current
+    license_or_terms: >-
+      Ollama website content copyright Ollama Inc.; no redistribution terms
+      verified for the website copy.
+    retention_reason: >-
+      The requested https://docs.ollama.com/api returned HTTP 308 to
+      /api/introduction (chain recorded in the Stage 3 report); the final
+      URL is retained as metadata only because the website copy carries
+      Ollama's own terms.
+    http_status: 200
+    content_type: null
+    byte_count: null
+    sha256: null
+    retrieved_at: '2026-08-18T10:34:58Z'
+  - id: ollama.repo-docs-mdx-set
+    owning_library: ollama
+    canonical_url: >-
+      https://github.com/ollama/ollama/tree/d67ad83426633195089509347ffd4fe795120198/docs
+    retrieval_url: >-
+      https://raw.githubusercontent.com/ollama/ollama/d67ad83426633195089509347ffd4fe795120198/docs/gpu.mdx
+    source_available: true
+    retention_mode: local_artifact
+    local_path: sources/ollama-docs-gpu-d67ad834.mdx
+    verification_status: verified_official
+    temporal_status: current
+    license_or_terms: >-
+      MIT License, Copyright (c) Ollama — LICENSE verified at
+      https://github.com/ollama/ollama/blob/d67ad83426633195089509347ffd4fe795120198/LICENSE
+      during acquisition (2026-08-18).
+    retention_reason: null
+    http_status: 200
+    content_type: text/plain; charset=utf-8
+    byte_count: 11960
+    sha256: c0e73ade4fa90a5b1e04d6025fc84d51f962157577604972870a31eaa3718a6c
+    retrieved_at: '2026-08-18T10:34:59Z'

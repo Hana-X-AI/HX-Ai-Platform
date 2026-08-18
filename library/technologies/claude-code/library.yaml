@@ -1,0 +1,27 @@
+schema: library-manifest@1
+library:
+  id: claude-code
+  name: Claude Code
+  kind: technology
+  description: >-
+    Governed knowledge for Claude Code in HX: the seven required official
+    documentation entries (settings, model configuration, headless
+    execution, hooks, Agent SDK, Remote Control, GitHub Actions), held as
+    verified metadata with locally authored operational guidance.
+  ownership: hx-bootstrap-implementer
+  lifecycle_stage: stage-3-bootstrap
+dependencies: []
+governance:
+  source_lock: source-lock.yaml
+  references_dir: references
+  sources_dir: sources
+  schema_version: library-manifest@1
+  governed_by:
+    - HX-SD-001
+    - HX-SD-002
+    - HX-SD-003
+    - HX-SD-004
+    - HX-SD-005
+    - HX-SD-006
+    - FOUNDATION-0001
+    - 20260818T101138Z-stage3-library-population

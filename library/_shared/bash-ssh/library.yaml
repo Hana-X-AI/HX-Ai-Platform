@@ -1,0 +1,26 @@
+schema: library-manifest@1
+library:
+  id: bash-ssh
+  name: Bash/SSH Orchestration Baseline
+  kind: shared
+  description: >-
+    Locally authored Bash/SSH orchestration guidance for HX (HX-SD-002
+    baseline; Ansible prohibited), with the GNU Bash manual and OpenSSH
+    manual pages recorded as metadata-only external references.
+  ownership: hx-bootstrap-implementer
+  lifecycle_stage: stage-3-bootstrap
+dependencies: []
+governance:
+  source_lock: source-lock.yaml
+  references_dir: references
+  sources_dir: sources
+  schema_version: library-manifest@1
+  governed_by:
+    - HX-SD-001
+    - HX-SD-002
+    - HX-SD-003
+    - HX-SD-004
+    - HX-SD-005
+    - HX-SD-006
+    - FOUNDATION-0001
+    - 20260818T101138Z-stage3-library-population

@@ -1,0 +1,89 @@
+schema: source-lock@1
+library: qwen
+baseline: 0d5cbcfa736d9a44158e28c4e7dd62967b987973
+sources:
+  - id: qwen.repo-qwen3.8
+    owning_library: qwen
+    canonical_url: https://github.com/QwenLM/Qwen3.8
+    retrieval_url: >-
+      https://raw.githubusercontent.com/QwenLM/Qwen3.8/2ea10dc725823bf7c3e21ce8557cbe15245132ae/README.md
+    source_available: true
+    retention_mode: local_artifact
+    local_path: sources/qwen3.8-readme-2ea10dc.md
+    verification_status: verified_official
+    temporal_status: rolling
+    license_or_terms: >-
+      Apache License 2.0 — LICENSE verified at
+      https://github.com/QwenLM/Qwen3.8/blob/2ea10dc725823bf7c3e21ce8557cbe15245132ae/LICENSE
+      during acquisition (2026-08-18).
+    retention_reason: null
+    http_status: 200
+    content_type: text/plain; charset=utf-8
+    byte_count: 14334
+    sha256: a71ec46607f81d6056336fb0a8431a26a1c7d8db6ac568a0c021c36f1ed3c92e
+    retrieved_at: '2026-08-18T10:34:59Z'
+  - id: qwen.model-card-qwen3.8-27b
+    owning_library: qwen
+    canonical_url: https://huggingface.co/Qwen/Qwen3.8-27B
+    retrieval_url: >-
+      https://huggingface.co/Qwen/Qwen3.8-27B/resolve/1d4bf0f2ff6012fd82039f2fa52739d0dd7c60c0/README.md
+    source_available: true
+    retention_mode: local_artifact
+    local_path: sources/qwen3.8-27b-card-1d4bf0f.md
+    verification_status: verified_official
+    temporal_status: rolling
+    license_or_terms: >-
+      Apache License 2.0 — repository LICENSE verified at
+      https://huggingface.co/Qwen/Qwen3.8-27B/blob/1d4bf0f2ff6012fd82039f2fa52739d0dd7c60c0/LICENSE
+      during acquisition (2026-08-18); card frontmatter declares
+      license: apache-2.0.
+    retention_reason: null
+    http_status: 200
+    content_type: text/plain; charset=utf-8
+    byte_count: 65012
+    sha256: 57e4bdb258ee1a7d2635c5174ebd4e56abe392505cdb5f8bbb356b0dc4293641
+    retrieved_at: '2026-08-18T10:35:00Z'
+  - id: qwen.ollama-library-qwen3.8
+    owning_library: qwen
+    canonical_url: https://ollama.com/library/qwen3.8
+    retrieval_url: https://ollama.com/library/qwen3.8
+    source_available: true
+    retention_mode: metadata_only
+    local_path: null
+    verification_status: verified_official
+    temporal_status: rolling
+    license_or_terms: >-
+      Ollama website content copyright Ollama Inc.; no redistribution terms
+      verified for the website copy.
+    retention_reason: >-
+      Official Ollama library page for the qwen3.8 family; verified as
+      present and serving the Qwen3.8-27B entry during acquisition. Website
+      copy carries Ollama's own terms, so the entry is retained as metadata
+      only.
+    http_status: 200
+    content_type: null
+    byte_count: null
+    sha256: null
+    retrieved_at: '2026-08-18T10:35:05Z'
+  - id: qwen.ollama-tags-qwen3.8
+    owning_library: qwen
+    canonical_url: https://ollama.com/library/qwen3.8/tags
+    retrieval_url: https://ollama.com/library/qwen3.8/tags
+    source_available: true
+    retention_mode: metadata_only
+    local_path: null
+    verification_status: verified_official
+    temporal_status: rolling
+    license_or_terms: >-
+      Ollama website content copyright Ollama Inc.; no redistribution terms
+      verified for the website copy.
+    retention_reason: >-
+      Official Ollama tags page for qwen3.8; the published tag set was
+      verified during acquisition (latest, 27b, and the 27b quantized
+      variants). Website copy carries Ollama's own terms, so the entry is
+      retained as metadata only.
+    http_status: 200
+    content_type: null
+    byte_count: null
+    sha256: null
+    retrieved_at: '2026-08-18T10:35:06Z'

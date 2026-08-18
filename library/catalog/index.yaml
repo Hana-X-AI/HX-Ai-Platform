@@ -1,0 +1,117 @@
+schema: library-catalog@1
+baseline: 0d5cbcfa736d9a44158e28c4e7dd62967b987973
+libraries:
+  - id: ubuntu-server
+    dir: technologies/ubuntu-server
+    kind: technology
+  - id: nvidia-cuda
+    dir: technologies/nvidia-cuda
+    kind: technology
+  - id: ollama
+    dir: technologies/ollama
+    kind: technology
+  - id: qwen
+    dir: technologies/qwen
+    kind: technology
+  - id: claude-code
+    dir: technologies/claude-code
+    kind: technology
+  - id: kimi
+    dir: technologies/kimi
+    kind: technology
+  - id: deepseek
+    dir: technologies/deepseek
+    kind: technology
+  - id: bash-ssh
+    dir: _shared/bash-ssh
+    kind: shared
+source_registry:
+  - source_id: ubuntu-server.docs-root
+    owning_library: ubuntu-server
+  - source_id: ubuntu-server.install-guide
+    owning_library: ubuntu-server
+  - source_id: ubuntu-server.release-cycle
+    owning_library: ubuntu-server
+  - source_id: ubuntu-server.package-management
+    owning_library: ubuntu-server
+  - source_id: nvidia-cuda.toolkit-docs
+    owning_library: nvidia-cuda
+  - source_id: nvidia-cuda.install-guide-linux
+    owning_library: nvidia-cuda
+  - source_id: nvidia-cuda.driver-docs
+    owning_library: nvidia-cuda
+  - source_id: nvidia-cuda.compat-matrix
+    owning_library: nvidia-cuda
+  - source_id: ollama.docs-faq
+    owning_library: ollama
+  - source_id: ollama.docs-gpu
+    owning_library: ollama
+  - source_id: ollama.docs-import
+    owning_library: ollama
+  - source_id: ollama.docs-context-length
+    owning_library: ollama
+  - source_id: ollama.docs-linux
+    owning_library: ollama
+  - source_id: ollama.docs-modelfile
+    owning_library: ollama
+  - source_id: ollama.docs-api
+    owning_library: ollama
+  - source_id: ollama.repo-docs-mdx-set
+    owning_library: ollama
+  - source_id: qwen.repo-qwen3.8
+    owning_library: qwen
+  - source_id: qwen.model-card-qwen3.8-27b
+    owning_library: qwen
+  - source_id: qwen.ollama-library-qwen3.8
+    owning_library: qwen
+  - source_id: qwen.ollama-tags-qwen3.8
+    owning_library: qwen
+  - source_id: claude-code.docs-settings
+    owning_library: claude-code
+  - source_id: claude-code.docs-model-config
+    owning_library: claude-code
+  - source_id: claude-code.docs-headless
+    owning_library: claude-code
+  - source_id: claude-code.docs-hooks
+    owning_library: claude-code
+  - source_id: claude-code.docs-agent-sdk
+    owning_library: claude-code
+  - source_id: claude-code.docs-remote-control
+    owning_library: claude-code
+  - source_id: claude-code.docs-github-actions
+    owning_library: claude-code
+  - source_id: kimi.docs-claude-code-kimi
+    owning_library: kimi
+  - source_id: kimi.docs-model-reference
+    owning_library: kimi
+  - source_id: deepseek.docs-claude-code-integration
+    owning_library: deepseek
+  - source_id: deepseek.docs-model-identifiers
+    owning_library: deepseek
+  - source_id: bash-ssh.gnu-bash-manual
+    owning_library: bash-ssh
+  - source_id: bash-ssh.openssh-man-pages
+    owning_library: bash-ssh
+cross_library_dependencies:
+  - source_id: nvidia-cuda.compat-matrix
+    owning_library: nvidia-cuda
+    citing_library: ollama
+    purpose: >-
+      The retained Ollama GPU support artifact (docs/gpu.mdx) conditions
+      supported NVIDIA driver and compute-capability versions against the
+      official CUDA compatibility matrix; the citation names the owning
+      library as required by the governed cross-library citation rules.
+  - source_id: claude-code.docs-model-config
+    owning_library: claude-code
+    citing_library: kimi
+    purpose: >-
+      The official Kimi Claude Code integration configures Claude Code model
+      mappings; the Claude Code model-configuration documentation is the
+      authoritative reference for the configuration surface being extended.
+  - source_id: claude-code.docs-model-config
+    owning_library: claude-code
+    citing_library: deepseek
+    purpose: >-
+      The official DeepSeek Claude Code integration sets Claude Code model
+      mapping environment variables; the Claude Code model-configuration
+      documentation is the authoritative reference for that surface.

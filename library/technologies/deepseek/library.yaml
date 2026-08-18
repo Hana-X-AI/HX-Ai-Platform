@@ -1,0 +1,35 @@
+schema: library-manifest@1
+library:
+  id: deepseek
+  name: DeepSeek
+  kind: technology
+  description: >-
+    Governed knowledge for the DeepSeek provider in HX: the official Claude
+    Code integration page and model identifier reference as verified
+    metadata, with the documented V4 Pro and Flash mappings recorded
+    separately from observed HX acceptance.
+  ownership: hx-bootstrap-implementer
+  lifecycle_stage: stage-3-bootstrap
+dependencies:
+  - source_id: claude-code.docs-model-config
+    owning_library: claude-code
+    purpose: >-
+      The official DeepSeek Claude Code integration sets Claude Code model
+      mapping environment variables; the Claude Code model-configuration
+      documentation is the authoritative reference for that surface.
+      Declared in both this manifest and catalog/index.yaml per the
+      governed cross-library citation rules.
+governance:
+  source_lock: source-lock.yaml
+  references_dir: references
+  sources_dir: sources
+  schema_version: library-manifest@1
+  governed_by:
+    - HX-SD-001
+    - HX-SD-002
+    - HX-SD-003
+    - HX-SD-004
+    - HX-SD-005
+    - HX-SD-006
+    - FOUNDATION-0001
+    - 20260818T101138Z-stage3-library-population
