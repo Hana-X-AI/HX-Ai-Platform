@@ -1,0 +1,44 @@
+schema: evidence-manifest@1
+attempt_id: 20260819T005412Z-stage5b-github-control-plane
+agent_id: hx-bootstrap-implementer
+specification_id: FOUNDATION-0001
+stage: 5B
+host: hxs-cp
+mission: repository-foundation
+operational_baseline: 6bba6f2aab48aa6bd397a6d9f5ef9ef7c2bf3ad8
+collected_utc: '2026-08-19T01:31:10Z'
+collection_method: >-
+  Direct read-only observation during crash-recovery finalization. GitHub
+  facts collected with gh api GET requests only. Local facts collected with
+  git, gh surface commands, dpkg, and stat. No mutation of any kind.
+credential_handling: >-
+  No credential value was read, displayed, copied, hashed, or retained. Only
+  the credential file path, mode, and ownership were observed.
+artifacts:
+  - path: github-readonly-observations.json
+    sha256: 04b3322ef1f80828feaa64c8805bcef7c7db2943bc63ce82115e8526fd141593
+    role: remote read-only observation of identity, repository, and ruleset state
+  - path: local-control-plane-state.txt
+    sha256: 3d9cba4841c215e0b6051e1d7f9f4cf44d1cf10bb55d2a8b2e2c6908f3c6fb97
+    role: local observation of gh provenance, credential surface, git transport, and repository git state
+verified_blockers:
+  - id: VB-1
+    finding: repository visibility is public
+    verification: VERIFIED by direct observation
+  - id: VB-2
+    finding: no ruleset exists; ruleset 20167729 returns HTTP 404
+    verification: VERIFIED by direct observation
+  - id: VB-3
+    finding: the retained fine-grained token has no expiration
+    verification: OWNER-REPORTED; not independently verified
+non_mutation_assertions:
+  remote_mutations_performed: none - RM1 through RM8 all unperformed
+  local_mutations_performed: none - LM1 and LM2 never applied
+  commits_created: 0
+  pushes_performed: 0
+  pull_requests_created: 0
+  rulesets_changed: 0
+  coderabbit_installed: false
+  branch_published: false
+report_path: governance/reports/agent-runs/hx-bootstrap-implementer/20260819T005412Z-stage5b-github-control-plane/
+validation_status: Tessa independent validation pending - after Stage 6 only

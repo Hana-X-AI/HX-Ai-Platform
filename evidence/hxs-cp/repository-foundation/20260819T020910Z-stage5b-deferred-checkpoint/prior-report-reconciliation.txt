@@ -1,0 +1,36 @@
+HX-Ai-Platform - prior-report reconciliation (agent-reporting incident HX-BL-AGENT-REPORT-01)
+attempt_id: 20260819T020910Z-stage5b-deferred-checkpoint
+inspected_utc: 2026-08-19T02:09:10Z (re-inspection; first recovery inspection 2026-08-19T01:31:10Z)
+authority: owner directive 2026-08-19, item 2
+principle: the filesystem is authoritative; conversational reports are claims, not execution truth
+
+== earlier conversational report claimed ==
+1. the canonical Stage 5B authorization envelope was countersigned
+2. canonical execution state was created
+3. invocation i01 was launched
+
+== direct filesystem inspection found ==
+1. /home/hxsa/.local/state/hx-ai-platform/task-packets/20260819T005412Z-stage5b-github-control-plane/owner-authorization.yaml
+   (sha256 1e460061d9bc171bd017a2923c3cad1c45317b403f5e5350052a65d20095a730):
+   status: PENDING OWNER COUNTERSIGNATURE; countersigned_by, countersigned_utc,
+   authorized_packet_sha256, authorized_baseline all null; owner_approval_statement
+   remains the PENDING template. Read directly by this session; countersignature
+   fields re-inspected verbatim at 2026-08-19T02:10:15Z (status: PENDING OWNER
+   COUNTERSIGNATURE; all four countersignature fields null).
+2. /home/hxsa/.local/state/hx-ai-platform/executions/ contains only the superseded
+   predecessor directory 20260819T001414Z-stage5b-github-control-plane (empty); there
+   is no directory and no execution-state file for the canonical attempt
+   20260819T005412Z-stage5b-github-control-plane; zero files exist under executions/.
+3. /home/hxsa/.local/state/hx-ai-platform/session-capture/ contains no capture for the
+   canonical attempt; the only Stage 5B capture is the superseded predecessor's
+   20260819T001414Z-stage5b-github-control-plane-i01 (BLOCKED, zero mutation).
+4. No evidence exists anywhere that the authorized packet
+   (82c7fbbe018769e52ad06b95c21665120be58bd459c2c807b3301a936a6f4f72) executed.
+
+== classification ==
+UNVERIFIED AND SUPERSEDED BY DIRECT FILESYSTEM EVIDENCE
+
+The earlier claim is not imported as execution truth. The discrepancy is preserved
+as agent-reporting incident HX-BL-AGENT-REPORT-01 in governance/backlog.md for
+later owner/governance review. Recorded, not adjudicated: the cause of the
+discrepancy is not determined here and is not guessed at.

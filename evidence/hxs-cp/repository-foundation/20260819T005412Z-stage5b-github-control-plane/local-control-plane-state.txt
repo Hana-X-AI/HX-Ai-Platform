@@ -1,0 +1,42 @@
+HX-Ai-Platform - Stage 5B local control-plane state observation
+attempt_id: 20260819T005412Z-stage5b-github-control-plane
+observed_utc: 2026-08-19T01:31:10Z
+host: hxs-cp   operator: hxsa   repository: /opt/HX-Ai-Platform
+credential_disclosure: none - no token value read, displayed, copied, hashed, or retained
+
+== gh client ==
+version_line: gh version 2.97.0 (2026-07-31)
+binary_path: /usr/bin/gh
+dpkg_package: gh 2.97.0
+apt_source_file: /etc/apt/sources.list.d/github-cli.list
+apt_source_entry: deb [arch=amd64 signed-by=/etc/apt/keyrings/githubcli-archive-keyring.gpg] https://cli.github.com/packages stable main
+
+== authentication surface (no credential values) ==
+credential_file: /home/hxsa/.config/gh/hosts.yml
+credential_file_mode: 600
+credential_file_owner: hxsa:hxsa
+credential_dir_mode: 771
+authenticated_account: hanax-ai
+host_git_protocol: ssh
+gh_global_git_protocol_default: https
+token_class: fine-grained repository-scoped personal access token (class recorded; value never read)
+
+== git transport state ==
+origin_fetch: git@github-hx-ai-platform:Hana-X-AI/HX-Ai-Platform.git
+origin_push: git@github-hx-ai-platform:Hana-X-AI/HX-Ai-Platform.git
+origin_changed_by_this_attempt: false - LM1 never applied
+git_credential_helper_entries: 0 (LM2 never applied)
+ssh_alias_and_deploy_key: untouched
+
+== repository git state ==
+branch: bootstrap/repository-foundation
+head: 6bba6f2aab48aa6bd397a6d9f5ef9ef7c2bf3ad8
+operational_baseline: 6bba6f2aab48aa6bd397a6d9f5ef9ef7c2bf3ad8
+head_equals_baseline: true
+remote_tracking_refs:
+    origin/HEAD -> origin/main
+    origin/copilot/establish-repository-structure
+    origin/main
+foundation_branch_published: false
+commits_created_by_this_attempt: 0
+pushes_performed: 0

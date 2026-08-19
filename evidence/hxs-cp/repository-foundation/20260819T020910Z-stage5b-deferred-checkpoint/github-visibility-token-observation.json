@@ -1,0 +1,45 @@
+{
+  "schema": "hx-readonly-observation@1",
+  "attempt_id": "20260819T020910Z-stage5b-deferred-checkpoint",
+  "observed_utc": "2026-08-19T02:05:04Z",
+  "observer": "hx-bootstrap-implementer deferred-checkpoint session (harness-reported model kimi-k3 via hx-claude, interactive)",
+  "method": "gh api read-only GET requests only; no mutation performed",
+  "credential_disclosure": "none - no token value read, displayed, copied, hashed, or retained; token expiration observed via API response header only",
+  "observations": {
+    "http_status": "HTTP/2.0 200 OK",
+    "authenticated_identity": {
+      "login": "hanax-ai",
+      "type": "User"
+    },
+    "repository": {
+      "default_branch": "main",
+      "full_name": "Hana-X-AI/HX-Ai-Platform",
+      "owner_login": "Hana-X-AI",
+      "owner_type": "Organization",
+      "permissions": {
+        "admin": true,
+        "maintain": true,
+        "pull": true,
+        "push": true,
+        "triage": true
+      },
+      "private": false,
+      "visibility": "public"
+    },
+    "token_expiration_response_header": "2026-09-18 01:26:03 UTC",
+    "current_api_access": "PASS"
+  },
+  "token_lifetime_fact": {
+    "owner_action": "the owner changed the fine-grained PAT lifetime to 30 days (owner-stated, 2026-08-19)",
+    "consistency_check": "observed expiration 2026-09-18 01:26:03 UTC is consistent with a 30-day lifetime anchored at 2026-08-19T01:26:03Z",
+    "expiration_date_verification": "VERIFIED by direct observation of the Github-Authentication-Token-Expiration response header at 2026-08-19T02:05:04Z",
+    "earlier_403_state": "historical and superseded - the earlier reported organization-policy HTTP 403 state is contradicted by direct observation: repository API requests succeed with effective admin permissions at both 2026-08-19T01:30:50Z and 2026-08-19T02:05:04Z",
+    "supersedes": "the VB-3 non-expiration defect recorded at the Stage 5B safe stop (20260819T005412Z-stage5b-github-control-plane)"
+  },
+  "visibility_conformance_observation": {
+    "desired_visibility": "private",
+    "observed_visibility": "public",
+    "conformance_status": "NONCONFORMING",
+    "note": "owner decision D-9 (2026-08-19): the desired profile remains Internal/Private; the public repository is an implementation-state conflict, not a change in owner intent"
+  }
+}

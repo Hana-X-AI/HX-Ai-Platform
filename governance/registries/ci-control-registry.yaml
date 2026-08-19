@@ -5,12 +5,39 @@ schema: ci-control-registry@1
 # Verification status values follow S13.4: VERIFIED, REPORTED, NOT VERIFIED, NOT
 # APPLICABLE, INFERRED. Nothing here is credited with behavior that has not been
 # observed on GitHub (S13.3); remote observation is Stage 5B work.
+# Owner decision D-9 (2026-08-19) adds repository.visibility_conformance with
+# owner-directed conformance vocabulary (NONCONFORMING / VERIFIED NONCONFORMING /
+# CONFLICT), distinct from the S13.4 claim vocabulary used elsewhere in this
+# registry.
 
 repository:
   identity: HX-Ai-Platform
   identity_family: Hana-X agentic AI engineering infrastructure
   control_plane_host: hxs-cp
-  visibility: NOT VERIFIED - assumed Internal/Private pending fail-closed Stage 5B verification (D-2)
+  visibility: public - VERIFIED by direct read-only GitHub observation (see visibility_conformance)
+  visibility_conformance:
+    desired_visibility: private
+    observed_visibility: public
+    conformance_status: NONCONFORMING
+    public_oss_profile_status: CONFLICT - REPOSITORY MUST BECOME PRIVATE
+    verification_status: VERIFIED NONCONFORMING
+    publication_permitted: false
+    decision_reference: >-
+      Owner decision D-9 (2026-08-19). The approved desired profile remains
+      Internal/Private (D-2); Public / OSS remains NOT APPLICABLE on purpose
+      grounds below. The public repository is an implementation-state conflict,
+      not a change in owner intent. Changing visibility is an owner act recorded
+      under HX-BL-STAGE5B-VISIBILITY.
+    observation_source: >-
+      Read-only gh api GET repos/Hana-X-AI/HX-Ai-Platform (visibility, private
+      fields); zero mutation; no credential value handled
+    observation_utc: '2026-08-19T02:05:04Z'
+    prior_observation_utc: >-
+      2026-08-19T01:30:50Z (Stage 5B safe-stop evidence
+      github-readonly-observations.json, attempt
+      20260819T005412Z-stage5b-github-control-plane)
+    observation_evidence: evidence/hxs-cp/repository-foundation/20260819T020910Z-stage5b-deferred-checkpoint/github-visibility-token-observation.json
+    backlog_item: HX-BL-STAGE5B-VISIBILITY
   default_branch: main
   protected_branches:
     - name: main

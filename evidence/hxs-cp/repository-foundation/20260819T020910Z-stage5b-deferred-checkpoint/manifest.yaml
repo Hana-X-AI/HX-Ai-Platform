@@ -1,0 +1,47 @@
+schema: evidence-manifest@1
+attempt_id: 20260819T020910Z-stage5b-deferred-checkpoint
+agent_id: hx-bootstrap-implementer
+specification_id: FOUNDATION-0001
+stage: 5B deferred checkpoint
+host: hxs-cp
+mission: repository-foundation
+operational_baseline: 6bba6f2aab48aa6bd397a6d9f5ef9ef7c2bf3ad8
+collected_utc: '2026-08-19T02:10:15Z'
+collection_method: >-
+  Owner-directed corrections and read-only observation. GitHub facts collected
+  with gh api GET requests only. Credential-directory facts collected with stat
+  metadata reads and one owner-directed chmod 0700 on the directory. Prior-report
+  reconciliation collected by direct filesystem inspection of the packet,
+  executions, and session-capture state trees. No remote mutation of any kind.
+credential_handling: >-
+  No credential value was read, displayed, copied, hashed, or retained. Token
+  expiration was observed via the Github-Authentication-Token-Expiration
+  response header only. The hosts.yml credential file was never opened; only
+  its mode and ownership were observed.
+artifacts:
+  - path: credential-directory-mode.txt
+    sha256: 61698a988f20337de85aaf2e30c94c87d0e2c6a2ef615ef88cb683200db1bec7
+    role: local credential-storage correction record (directory 0771 to 0700; file 0600 unchanged)
+  - path: github-visibility-token-observation.json
+    sha256: 40e01c3c03a548c445f119c2c7428e1cb59d1132dca801da1cc4f8ad71eb6819
+    role: remote read-only observation of identity, repository visibility, API access, and token expiration header
+  - path: prior-report-reconciliation.txt
+    sha256: 31bd12e4026edf43c331c7c738e26baffabccb70ab5776285129038318123086
+    role: agent-reporting incident HX-BL-AGENT-REPORT-01 direct-inspection record
+owner_directive_items_applied:
+  - item 1 provider provenance recorded (recovery implementer owner-attested Anthropic claude-opus-5[1m]; this checkpoint session harness-reported kimi-k3; Kimi and DeepSeek did not perform the crash-recovery work)
+  - item 2 prior-report reconciliation recorded as incident HX-BL-AGENT-REPORT-01 (UNVERIFIED AND SUPERSEDED BY DIRECT FILESYSTEM EVIDENCE)
+  - item 3 token-lifetime fact recorded (30-day lifetime; expiration 2026-09-18 01:26:03 UTC verified via response header; earlier 403 historical and superseded; current API access PASS)
+  - item 4 credential-directory mode corrected (0771 to 0700; hosts.yml 0600 verified unchanged)
+  - item 5 CI control registry corrected per owner decision D-9 (governance/registries/ci-control-registry.yaml)
+non_mutation_assertions:
+  remote_mutations_performed: none
+  commits_created: 0
+  pushes_performed: 0
+  merges_performed: 0
+  pull_requests_created: 0
+  rulesets_changed: 0
+  visibility_changed: false
+  stage6_executed: false
+report_path: governance/reports/agent-runs/hx-bootstrap-implementer/20260819T020910Z-stage5b-deferred-checkpoint/
+validation_status: Tessa independent validation pending - after the frozen Stage 6 commit only (D-4, D-6)

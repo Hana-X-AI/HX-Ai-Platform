@@ -1,0 +1,180 @@
+schema: agent-run-manifest@1
+attempt_id: 20260819T020910Z-stage5b-deferred-checkpoint
+agent_id: hx-bootstrap-implementer
+task_id: 20260819T020910Z-stage5b-deferred-checkpoint
+specification_id: FOUNDATION-0001
+stage: 5B deferred checkpoint
+contract_revision: 1.3.0
+task_authority: >-
+  Owner review directive 2026-08-19 (OWNER REVIEW - PREPARE STAGE 5B DEFERRED
+  CHECKPOINT). No execution contract exists for this checkpoint task;
+  contract_revision records the governing Stage 5B contract to which the
+  deferred outcome being packaged belongs.
+operational_baseline: 6bba6f2aab48aa6bd397a6d9f5ef9ef7c2bf3ad8
+implementer_status: COMPLETE
+canonical_report_plane: true
+
+provider:
+  crash_recovery_implementer: >-
+    Anthropic claude-opus-5[1m] (Opus 5 with 1M context) via Claude Code
+    2.1.235, Claude Max login, session a841a310-93ab-4677-908c-547c4f122f7d,
+    interactive - owner attestation 2026-08-19, model route corroborated by
+    retained records (stage5b report section 4, that bundle's manifest, index
+    entry seven). Kimi and DeepSeek did not perform the crash-recovery work.
+  checkpoint_preparation_actual: >-
+    hx-claude harness, harness-reported model kimi-k3, interactive. Recording,
+    read-only observation, and one owner-directed local chmod only. No
+    packet-governed execution; no part of the crash-recovery work.
+  packet_designated_uninvoked: DeepSeek via hx-claude-deepseek (Stage 5B packet; never invoked)
+
+owner_decisions_recorded:
+  - id: D-6
+    decision: >-
+      Separate Stage 5B deferred-outcome checkpoint commit before Stage 6;
+      then revise the Stage 6 contract against the new commit, execute
+      Stage 6, create the final frozen Stage 6 commit, and have Tessa
+      validate the frozen Stage 6 commit. The Stage 5B deferred report and
+      Stage 6 closure are never combined into one untraceable commit.
+    recorded_in: report.md section 15
+  - id: D-8
+    decision: >-
+      Ghost Protocol definition, recorded verbatim in report.md section 15:
+      the focused infrastructure-delivery phase beginning after the local
+      repository foundation is frozen, independently reviewed to the
+      authorized scope, and accepted by the owner under any documented
+      operational exceptions; ending when the initial Hana-X AI
+      infrastructure and model-delivery objectives are operationally
+      delivered and accepted.
+    recorded_in: report.md section 15 (verbatim owner text)
+  - id: D-9
+    decision: >-
+      CI control registry desired profile remains Internal/Private; the
+      registry now distinguishes desired from observed visibility and records
+      the public state as NONCONFORMING / VERIFIED NONCONFORMING with
+      publication_permitted false. The public repository is an
+      implementation-state conflict, not a change in owner intent.
+    recorded_in: governance/registries/ci-control-registry.yaml (visibility_conformance)
+
+decisions_pending_owner:
+  - id: D-7
+    text: >-
+      Whether the Stage 5B safe-stop records are committed before Stage 6
+      begins, making the Stage 6 baseline that commit rather than 6bba6f2a...
+    implementer_recommendation: >-
+      Decide yes; record as answered by the D-6 sequencing decision (the D-6
+      checkpoint commit is the Stage 5B deferred-outcome commit; the revised
+      Stage 6 contract pins it as baseline).
+  - id: D-10
+    text: >-
+      Whether the document registry is in Stage 6 scope or deferred, given
+      that it is new governed structure.
+    implementer_recommendation: >-
+      Keep in Stage 6 scope; a complete document inventory makes the frozen
+      baseline materially more auditable and deferral would push governance
+      construction into Ghost Protocol, where D-8 defines governance as
+      guardrails rather than the primary work product.
+  - id: D-11
+    text: >-
+      Tessa's provider route and session isolation, and confirmation that she
+      performs her own Library Read Gate.
+    implementer_recommendation: >-
+      Fresh isolated session on a provider route that did not perform the
+      implementation under validation (ADR-0003), owner-named at contract
+      ratification; her own Library Read Gate and receipt are mandatory and
+      become a packet precondition artifact.
+
+agent_reporting_incident:
+  id: HX-BL-AGENT-REPORT-01
+  classification: UNVERIFIED AND SUPERSEDED BY DIRECT FILESYSTEM EVIDENCE
+  summary: >-
+    An earlier conversational report claimed the canonical envelope was
+    countersigned, execution state created, and invocation i01 launched.
+    Direct filesystem inspection found the envelope PENDING OWNER
+    COUNTERSIGNATURE with all countersignature fields null, no canonical
+    execution-state file, no canonical invocation capture, and no evidence
+    the authorized packet executed. Not imported as execution truth;
+    preserved in governance/backlog.md for later owner/governance review.
+  inspection_evidence: evidence/hxs-cp/repository-foundation/20260819T020910Z-stage5b-deferred-checkpoint/prior-report-reconciliation.txt
+
+files_created:
+  - path: governance/reports/agent-runs/hx-bootstrap-implementer/20260819T020910Z-stage5b-deferred-checkpoint/report.md
+    sha256: 04083cb6db3967a2a37af4136dbff9bc9c2a1034f778782cb4224a6897b517f3
+    role: deferred-checkpoint report
+  - path: governance/reports/agent-runs/hx-bootstrap-implementer/20260819T020910Z-stage5b-deferred-checkpoint/library-read-receipt.yaml
+    sha256: 9151e7ad602be6ae996099cb9584cf53cd35c757004570f8bd50fdd9af9aac1d
+    role: library read receipt
+  - path: evidence/hxs-cp/repository-foundation/20260819T020910Z-stage5b-deferred-checkpoint/credential-directory-mode.txt
+    sha256: 61698a988f20337de85aaf2e30c94c87d0e2c6a2ef615ef88cb683200db1bec7
+    role: retained evidence
+  - path: evidence/hxs-cp/repository-foundation/20260819T020910Z-stage5b-deferred-checkpoint/github-visibility-token-observation.json
+    sha256: 40e01c3c03a548c445f119c2c7428e1cb59d1132dca801da1cc4f8ad71eb6819
+    role: retained evidence
+  - path: evidence/hxs-cp/repository-foundation/20260819T020910Z-stage5b-deferred-checkpoint/prior-report-reconciliation.txt
+    sha256: 31bd12e4026edf43c331c7c738e26baffabccb70ab5776285129038318123086
+    role: retained evidence
+  - path: evidence/hxs-cp/repository-foundation/20260819T020910Z-stage5b-deferred-checkpoint/manifest.yaml
+    sha256: 73eff0b945bafec521e8390252160575c4913b172f15098d02b25a5097fa72ed
+    role: evidence manifest
+
+tracked_modifications:
+  - path: governance/reports/agent-runs/index.yaml
+    reason: eighth index entry appended; indexing a report inherently modifies this file (Stage 5A K31 correction)
+  - path: governance/backlog.md
+    reason: >-
+      Owner-directed updates: D-9 note on HX-BL-STAGE5B-VISIBILITY; token-lifetime
+      update on HX-BL-STAGE5B-CREDENTIAL; new review record HX-BL-AGENT-REPORT-01;
+      backlog-ordering line.
+  - path: governance/registries/ci-control-registry.yaml
+    reason: >-
+      Owner-directed D-9 governed correction: visibility_conformance block
+      distinguishing desired (private) from observed (public) visibility;
+      falsified assumption line replaced; header note added.
+
+local_non_repository_correction:
+  - path: /home/hxsa/.config/gh
+    change: directory mode 0771 to 0700 (owner-directed chmod); hosts.yml confirmed 0600, never read or modified
+    classification: local credential-storage correction, not a repository implementation change
+
+deliberately_not_modified:
+  - path: governance/reports/agent-runs/hx-bootstrap-implementer/20260819T005412Z-stage5b-github-control-plane/
+    reason: >-
+      The Stage 5B safe-stop bundle is append-only after handoff; facts that
+      postdate it (token lifetime, gh directory correction) are recorded
+      additively in this bundle and the backlog, not by editing it.
+  - path: specs/repository-foundation/spec.md
+    reason: >-
+      Status/stage-model correction and Stage 5B deferral recording are
+      Stage 6 phase 6.0 scope (governed amendment), not this task's authority.
+  - path: governance/decisions/repository-foundation-decisions.md
+    reason: >-
+      Durable incorporation of D-6 through D-11 is Stage 6 contract scope,
+      mirroring D-1 through D-5 via the Stage 5A.0 amendment (change history
+      1.11.0). The decisions are carried verbatim in report.md until then.
+  - path: governance/registries/risk-register.yaml
+    reason: no new accepted risk was authorized
+  - path: /home/hxsa/.config/gh/hosts.yml
+    reason: credential file; never read, never modified
+
+receipt:
+  present: true
+  mode: full-gate
+  sequencing_exception: none
+  canonical_sha256: d893c12e8682292ac5e9fb3959e2d9b615eaba985b37555d3bee5ebaa8730385
+  byte_sha256: 9151e7ad602be6ae996099cb9584cf53cd35c757004570f8bd50fdd9af9aac1d
+  reviewed_libraries:
+    - bash-ssh
+
+hard_guard: No repository publication is permitted while visibility remains public.
+
+evidence_path: evidence/hxs-cp/repository-foundation/20260819T020910Z-stage5b-deferred-checkpoint/
+external_artifacts_referenced: >-
+  Stage 5B owner-authorization envelope (PENDING,
+  1e460061d9bc171bd017a2923c3cad1c45317b403f5e5350052a65d20095a730) and the
+  Stage 6 local-closure contract draft (not authorized,
+  c8c688279769286dd0c6b48a9af65c8fdce97fed1e478d9c7e29437d73eb96cf) are
+  referenced, not imported; import is Stage 6 scope.
+git_boundary: >-
+  HEAD unchanged at 6bba6f2aab48aa6bd397a6d9f5ef9ef7c2bf3ad8; zero commits;
+  nothing staged by commit acts; nothing pushed or merged. The checkpoint
+  commit is proposed, not created; it requires separate owner authorization.
+validation_status: Tessa independent validation pending - after the frozen Stage 6 commit only (D-4, D-6); not claimed by this implementer

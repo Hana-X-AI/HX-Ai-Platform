@@ -1,0 +1,187 @@
+schema: library-read-receipt@1
+receipt:
+  agent_id: hx-bootstrap-implementer
+  task_id: 20260819T020910Z-stage5b-deferred-checkpoint
+  specification_id: FOUNDATION-0001
+  contract_revision: 1.3.0
+  mode: full-gate
+  sequencing_exception: none
+  review_utc: '2026-08-19T02:04:50Z'
+  operational_baseline: 6bba6f2aab48aa6bd397a6d9f5ef9ef7c2bf3ad8
+  reviewed_libraries:
+  - bash-ssh
+pre_creation_reads:
+- path: AGENTS.md
+  sha256: de897c1b0b461f50dcda3c00a71206625a4b3175b61fa29fe3d98c16fc44c559
+  role: agent-instructions
+- path: CLAUDE.md
+  sha256: 2df4e475483ce0afbab58b29444c0443ab6ebbef8d240f456b7e0244a78de191
+  role: agent-instructions
+- path: .claude/AGENTS.md
+  sha256: 73d479bbc52a91cd9a7d8376395f9746297fd588b4ab4519a534dc3a1df7c5f2
+  role: agent-instructions
+- path: knowledge/instructions.md
+  sha256: 83ebe67c6d63444c1c52c787a1e9d34b7bceb2051c59135f33d78021f138d30b
+  role: routing-and-instructions
+- path: .specify/memory/constitution.md
+  sha256: 4356a0d01bd4fe7ba8e7d01512f104a16c925a31282e35ac33ee144c63b236fb
+  role: constitution
+- path: governance/AGENTS.md
+  sha256: 356227a6598791034697c68ef5e75467d12b42496c80671d408ad7f39981e7ce
+  role: governance-plane-instructions
+- path: governance/policy/agent-execution-and-reporting.md
+  sha256: d4e72e4a65b717f4c531d6321e8fed6d139df76d34a427e6c57d98eddb75059b
+  role: governance-policy
+- path: governance/directives/hx-sd-002-bash-ssh-orchestration-baseline.md
+  sha256: d9f7621ec6c3a6f3d72e4b5b8f92d539f971cf1f4b46a459b302ee3b151147d7
+  role: standing-directive
+- path: governance/directives/hx-sd-003-universal-library-read-gate.md
+  sha256: 5dc805543df699311e63eff4daaca002281b96206aef98e6f28671282bb37848
+  role: standing-directive
+- path: governance/directives/hx-sd-004-retained-evidence-and-report-out.md
+  sha256: 1de884edb5ccf58f062ca823369ac5dc9ca7105d3248c7b4f1177877e8196f9a
+  role: standing-directive
+- path: governance/directives/hx-sd-005-independent-validation.md
+  sha256: 6ddcdba44da82c5196bb1fce119696cd793c3221e1c0d376e40da72353d0da23
+  role: standing-directive
+- path: governance/directives/hx-sd-ci-001-cicd-process-standard.md
+  sha256: 512238163a1a3b2fa2d403dc187c303d294b993615424fe30f7e7a0c8811d67e
+  role: governing-standard-ci (ADOPTED v2.4; registry semantics and claim vocabulary)
+- path: specs/repository-foundation/spec.md
+  sha256: ec0ef9966f9710c5c1411364f8877b06a7adbbb21a775b65c024a8a9f2fe8e9a
+  role: active-specification
+- path: governance/decisions/repository-foundation-decisions.md
+  sha256: 64a06c21800f5316acd9d468ec6b5510d1b55bbb5deaf90763ae558fd98dc031
+  role: decision-records (D-1 through D-5; D-6 through D-11 incorporation is Stage 6 contract scope)
+- path: governance/backlog.md
+  sha256: 265a8b1833b399517f65ae386494ee405906597f2dfaf8e6524c69f483b37929
+  role: backlog-baseline-state (baseline digest; the working tree additionally carried the prior session's uncommitted Stage 5B deferral section, which this task extended by owner direction)
+- path: governance/reports/agent-runs/index.yaml
+  sha256: 657bfc6ff49cf399c52a0c8f4e2324bddeac008c2cdce4163c4ca9262331ecc6
+  role: report-index-baseline-state (baseline digest; the working tree additionally carried the prior session's uncommitted seventh entry)
+- path: governance/registries/ci-control-registry.yaml
+  sha256: a8ae0525c19f6138c2bee526ef6b6080473a919169a234314e78ca99b6a9cb19
+  role: ci-control-registry-pre-correction (baseline digest; the owner-directed D-9 correction is applied additively by this task)
+- path: library/catalog/index.yaml
+  sha256: 88d533c1833b0d8320dd1b062a2f2a4610ddc14142706c952332bebb22e76639
+  role: library-catalog
+- path: library/_schemas/library-read-receipt.schema.yaml
+  sha256: 70ffdeab6d1ae93780cd24287bda8ae5c5ed73d63a00b4594c6f519161f3dec4
+  role: receipt-schema
+- path: library/_shared/bash-ssh/README.md
+  sha256: 794d45ecc717412d39f98b9bee8512254550b93500692df3016dbf1ff9146ced
+  role: library-readme
+- path: library/_shared/bash-ssh/library.yaml
+  sha256: be11c763e3cf3539f586a3e1436df4727469bd2cb168939b95c073b79b35a665
+  role: library-manifest
+- path: library/_shared/bash-ssh/source-lock.yaml
+  sha256: 74081a29a78c39c2aaef728b449baae3e9e51643330cb4171edf5610741d4536
+  role: source-lock
+- path: library/_shared/bash-ssh/references/operational-notes.md
+  sha256: c32398419fc82585c2effbd5ebe5a9dd5f5736b9a452b4f07d610a5ff687d77f
+  role: library-reference
+- path: tests/repository/validate.sh
+  sha256: 8b5dfcbde4eacfed64ed1955473e4a447a7184b1fe7b541dc0d7bcba57566eee
+  role: validator-source
+- path: tests/repository/test_checks.py
+  sha256: fa2600986eb68da374d64c441e28056bbc3f18afb55aba6a80db0f8346adad5a
+  role: validator-source
+- path: tests/repository/lib/common.py
+  sha256: 231f8d1f843423f0e32a628e3b47e7c09502da9c4ed16934f1e463fecced8f55
+  role: validator-source
+- path: tests/repository/checks/report_index.py
+  sha256: db4ad6a6580cbb0a482b65c9aaa99cfc4d03a559bb597a41fdfe2dc070fb9ddc
+  role: validator-source
+- path: tests/repository/checks/receipts.py
+  sha256: 2eba69ff239f72b8189ac7d256a4d0540933fc0fa7ed91fb69cee02d29d2035a
+  role: validator-source
+- path: tests/repository/checks/evidence_paths.py
+  sha256: dfca5857250db0c26961db2c8546267641c5e648ec31d140759e763c97bdcd2d
+  role: validator-source
+- path: tests/repository/checks/control_registry.py
+  sha256: 8d6da610214f6f7158b0e9d4baa1a39a6321ecc3998762ba38e6fdaa96a14c2b
+  role: validator-source
+- path: tests/repository/checks/markup.py
+  sha256: b36c072cc3e7ee9e3fa136a959b1e5470fa1d5138bea6eda9d6aa98d8651523d
+  role: validator-source
+- path: tests/repository/checks/secrets.py
+  sha256: edce4f23d6c84d6df8075a10cb6f0728d29cf388833cbd71d03039a226056b12
+  role: validator-source
+- path: tests/repository/checks/schemas.py
+  sha256: 7f2078ebc98db8a07a5af88a79bf498dcfbc63087fd82e0260be43f433c12880
+  role: validator-source
+- path: /opt/HX-Ai-Platform/governance/reports/agent-runs/hx-bootstrap-implementer/20260819T005412Z-stage5b-github-control-plane/report.md
+  sha256: 250741b29d960e7db23dcddbefa7dd05110a12295f0b3dcc1d5a3d5d8700cf26
+  role: stage5b-safe-stop-report (working-tree record absent at baseline; external provenance)
+- path: /opt/HX-Ai-Platform/governance/reports/agent-runs/hx-bootstrap-implementer/20260819T005412Z-stage5b-github-control-plane/manifest.yaml
+  sha256: 24732f3a7f8d47afacfd2e49a24c2a2de4a7ee1a0ec2d5d64590dc69a4dc8801
+  role: stage5b-run-manifest (working-tree record absent at baseline; external provenance)
+- path: /opt/HX-Ai-Platform/governance/reports/agent-runs/hx-bootstrap-implementer/20260819T005412Z-stage5b-github-control-plane/library-read-receipt.yaml
+  sha256: b66c9ec85692449815bff68327a0d07c599900a56ed9a0de48e035ad6445cc2e
+  role: stage5b-receipt-prior (working-tree record absent at baseline; external provenance)
+- path: /opt/HX-Ai-Platform/evidence/hxs-cp/repository-foundation/20260819T005412Z-stage5b-github-control-plane/github-readonly-observations.json
+  sha256: 04b3322ef1f80828feaa64c8805bcef7c7db2943bc63ce82115e8526fd141593
+  role: stage5b-evidence (working-tree record absent at baseline; external provenance)
+- path: /opt/HX-Ai-Platform/evidence/hxs-cp/repository-foundation/20260819T005412Z-stage5b-github-control-plane/local-control-plane-state.txt
+  sha256: 3d9cba4841c215e0b6051e1d7f9f4cf44d1cf10bb55d2a8b2e2c6908f3c6fb97
+  role: stage5b-evidence (working-tree record absent at baseline; external provenance)
+- path: /opt/HX-Ai-Platform/evidence/hxs-cp/repository-foundation/20260819T005412Z-stage5b-github-control-plane/manifest.yaml
+  sha256: 746e1769da1254643c09542da0a81762fb83c82fc1c24af4257a70a702408084
+  role: stage5b-evidence-manifest (working-tree record absent at baseline; external provenance)
+- path: /home/hxsa/.local/state/hx-ai-platform/contracts/20260819T013500Z-stage6-local-closure/contract.md
+  sha256: c8c688279769286dd0c6b48a9af65c8fdce97fed1e478d9c7e29437d73eb96cf
+  role: stage6-contract-draft (DRAFT, not authorized; section 8 decision table carries the exact texts of D-6 through D-11)
+- path: /home/hxsa/.local/state/hx-ai-platform/task-packets/20260819T005412Z-stage5b-github-control-plane/owner-authorization.yaml
+  sha256: 1e460061d9bc171bd017a2923c3cad1c45317b403f5e5350052a65d20095a730
+  role: owner-authorization-envelope (directly inspected; PENDING OWNER COUNTERSIGNATURE)
+post_creation_reads: []
+source_revisions:
+- source_id: bash-ssh.gnu-bash-manual
+  revision: metadata-only@2026-08-18T10:33:34Z
+- source_id: bash-ssh.openssh-man-pages
+  revision: metadata-only@2026-08-18T10:33:39Z
+verification:
+  status: completed
+  conflicts: []
+  stale_sources: []
+  missing_sources: []
+  unresolved_questions:
+  - 'Library selection: bash-ssh selected as the one applicable library. The technical surface
+    of this checkpoint task is shell credential handling, credential-file and directory
+    permissions, and git/gh CLI observation, all governed by HX-SD-002 and this library. The
+    seven technology libraries were judged not applicable: ubuntu-server and nvidia-cuda govern
+    host and GPU configuration (Owen''s plane); ollama governs the runtime (Craig''s plane);
+    qwen governs the model portfolio (Quincy''s plane); claude-code, kimi, and deepseek govern
+    provider integrations. CI registry semantics are governed by HX-SD-CI-001 v2.4, not by any
+    technology library. Catalog membership was verified by direct reading of
+    library/catalog/index.yaml (bash-ssh present as a shared library).'
+  - 'Task authority: this checkpoint task ran under the owner review directive of 2026-08-19,
+    not under an execution contract. contract_revision records 1.3.0, the governing Stage 5B
+    contract to which the deferred outcome being packaged belongs. No Stage 5B packet work was
+    performed or resumed, and Stage 6 was not executed.'
+  - 'Baseline-relative digests: repo-relative reads are recorded at their operational-baseline
+    blob digests. governance/backlog.md, governance/reports/agent-runs/index.yaml, and
+    governance/registries/ci-control-registry.yaml were read in the working tree, which at
+    review time carried the prior session''s uncommitted Stage 5B records; the baseline digest
+    is the reproducible pre-modification reference and the divergence is disclosed in the role
+    notes and the report.'
+  - 'Provider attribution: the Stage 5B crash-recovery finalization is owner-attested to
+    Anthropic claude-opus-5[1m] (Claude Max login, Claude Code 2.1.235, session
+    a841a310-93ab-4677-908c-547c4f122f7d, interactive); retained records corroborate the model
+    route. Kimi and DeepSeek did not perform the crash-recovery work. This checkpoint-preparation
+    session is harness-reported as kimi-k3 and performed recording and read-only observation
+    only; the divergence is recorded, not concealed.'
+  - 'Prior-report discrepancy: an earlier conversational report claimed the canonical envelope
+    was countersigned, execution state created, and invocation i01 launched. Direct filesystem
+    inspection found the envelope PENDING with all countersignature fields null, no canonical
+    execution state, and no canonical invocation capture. Classified UNVERIFIED AND SUPERSEDED
+    BY DIRECT FILESYSTEM EVIDENCE; preserved as incident HX-BL-AGENT-REPORT-01; cause not
+    determined and not guessed at.'
+  - 'Token handling: the fine-grained PAT value was never read, displayed, copied, hashed, or
+    retained. Token expiration 2026-09-18 01:26:03 UTC was observed via the
+    Github-Authentication-Token-Expiration response header at 2026-08-19T02:05:04Z; the
+    owner-stated 30-day lifetime change is consistent with that observation. The earlier
+    organization-policy 403 state is historical and superseded; current API access PASS.'
+  - Independent Tessa validation remains pending and is not claimed by this implementer
+    (HX-SD-005, ADR-0003). Implementer verification is never independent validation.
+receipt_sha256: d893c12e8682292ac5e9fb3959e2d9b615eaba985b37555d3bee5ebaa8730385

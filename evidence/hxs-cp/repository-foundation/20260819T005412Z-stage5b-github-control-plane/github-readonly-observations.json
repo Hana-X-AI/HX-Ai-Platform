@@ -1,0 +1,52 @@
+{
+  "schema": "hx-readonly-observation@1",
+  "attempt_id": "20260819T005412Z-stage5b-github-control-plane",
+  "observed_utc": "2026-08-19T01:30:50Z",
+  "observer": "hx-bootstrap-implementer recovery session",
+  "method": "gh api read-only GET requests only; no mutation performed",
+  "credential_disclosure": "none - no token value read, displayed, copied, hashed, or retained",
+  "observations": {
+    "authenticated_identity": {
+      "login": "hanax-ai",
+      "type": "User"
+    },
+    "repository": {
+      "default_branch": "main",
+      "fork": false,
+      "full_name": "Hana-X-AI/HX-Ai-Platform",
+      "owner_login": "Hana-X-AI",
+      "owner_type": "Organization",
+      "permissions": {
+        "admin": true,
+        "maintain": true,
+        "pull": true,
+        "push": true,
+        "triage": true
+      },
+      "private": false,
+      "visibility": "public"
+    },
+    "rulesets_list": [],
+    "ruleset_20167729": {
+      "http_status": 404,
+      "result": "Not Found",
+      "interpretation": "ruleset 20167729 does not exist; it cannot be reconciled, only newly created"
+    }
+  },
+  "conflicts_detected": [
+    {
+      "id": "VB-1",
+      "finding": "repository visibility is public",
+      "conflicts_with": "governance/registries/ci-control-registry.yaml applicability_profiles: Internal/Private selected; Public / OSS recorded NOT APPLICABLE",
+      "obligation_triggered": "the registry's own stage5b_obligation requires stopping BLOCKED and returning the conflict, and forbids silently retaining the determination",
+      "disposition": "returned to owner; recorded in HX-BL-STAGE5B-VISIBILITY; hard guard in force"
+    },
+    {
+      "id": "VB-2",
+      "finding": "no rulesets exist on the repository",
+      "conflicts_with": "the Stage 5B contract's RM6 reconciliation of ruleset 20167729",
+      "obligation_triggered": "RM6 stop_blocked_if: ruleset absent",
+      "disposition": "returned to owner; recorded in HX-BL-STAGE5B-RULESET; creation requires a new owner decision"
+    }
+  ]
+}

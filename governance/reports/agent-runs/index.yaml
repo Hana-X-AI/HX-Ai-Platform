@@ -151,6 +151,104 @@ attempts:
       executing packet and envelope carry
       20260818T220522Z-stage5a-cicd-implementation; recorded as an
       observation, not a blocker.
+  - attempt_id: 20260819T005412Z-stage5b-github-control-plane
+    agent_id: hx-bootstrap-implementer
+    task_id: 20260819T005412Z-stage5b-github-control-plane
+    specification_id: FOUNDATION-0001
+    provider: >-
+      Packet-designated DeepSeek via hx-claude-deepseek; this safe-stop
+      finalization authored on Anthropic claude-opus-5[1m] via Claude Code
+      after a crash, under direct owner direction. Divergence recorded.
+    stage: 5B
+    historical_contract_revision: 1.3.0
+    executed_packet_sha256: >-
+      none - the canonical attempt was never invoked. Authorized packet digest
+      82c7fbbe018769e52ad06b95c21665120be58bd459c2c807b3301a936a6f4f72; its
+      authorization envelope remains PENDING OWNER COUNTERSIGNATURE.
+    implementer_status: STOPPED
+    stage_disposition: STOPPED - DEFERRED BY OWNER WITH VERIFIED BLOCKERS
+    receipt: present
+    receipt_canonical_sha256: 2ae00f195d3c09ab5ad5cb3bb69cf55aa1d9c968fa31a1d095d7406d65e17ffa
+    report_path: governance/reports/agent-runs/hx-bootstrap-implementer/20260819T005412Z-stage5b-github-control-plane/
+    evidence_path: evidence/hxs-cp/repository-foundation/20260819T005412Z-stage5b-github-control-plane/
+    started_at: null
+    completed_at: '2026-08-19T01:31:10Z'
+    time_source: >-
+      No start time exists - the canonical attempt was never invoked. Completion
+      is the final read-only observation of the recovery finalization. The
+      superseded predecessor invocation i01 ran 2026-08-19T00:25:47Z to
+      2026-08-19T00:31:00Z and returned BLOCKED with zero mutation.
+    verified_blockers:
+      - VB-1 repository visibility is public, conflicting with the approved Internal/Private profile
+      - VB-2 ruleset 20167729 does not exist and no ruleset exists; creation is new design work, not reconciliation
+      - VB-3 the retained fine-grained token has no expiration
+    backlog_items:
+      - HX-BL-STAGE5B-VISIBILITY
+      - HX-BL-STAGE5B-RULESET
+      - HX-BL-STAGE5B-CREDENTIAL
+      - HX-BL-STAGE5B-REMOTE
+    validation_status: Tessa independent validation pending
+    notes: >-
+      Implementer-level structural and observational result only; not
+      independent validation and not owner acceptance (ADR-0003).
+      Authentication to GitHub succeeded, but GATE-M1 did not authorize
+      continuation because repository-policy preconditions failed. Zero remote
+      mutation: RM1 through RM8 all unperformed. Zero authorized local
+      mutation: LM1 and LM2 never applied. Nothing pushed, no branch published,
+      no pull request, CodeRabbit not installed, no ruleset changed. Every
+      owner-supplied fact was independently corroborated by read-only
+      observation; the earlier reported HTTP 403 and 366-day organization
+      policy state is recorded as superseded by that observation, with the
+      cause of the change not determined. Hard guard in force: no repository
+      publication while visibility remains public.
+  - attempt_id: 20260819T020910Z-stage5b-deferred-checkpoint
+    agent_id: hx-bootstrap-implementer
+    task_id: 20260819T020910Z-stage5b-deferred-checkpoint
+    specification_id: FOUNDATION-0001
+    provider: >-
+      Crash-recovery implementer owner-attested Anthropic claude-opus-5[1m]
+      (Opus 5 with 1M context) via Claude Code 2.1.235, Claude Max login,
+      session a841a310-93ab-4677-908c-547c4f122f7d, interactive; Kimi and
+      DeepSeek did not perform the crash-recovery work. This checkpoint
+      preparation authored on the hx-claude harness, harness-reported kimi-k3,
+      interactive, under direct owner direction; recording, read-only
+      observation, and one owner-directed local chmod only. Divergence
+      recorded.
+    stage: 5B deferred checkpoint
+    historical_contract_revision: 1.3.0
+    task_authority: owner review directive 2026-08-19 - no execution contract
+    implementer_status: COMPLETE
+    receipt: present
+    receipt_canonical_sha256: d893c12e8682292ac5e9fb3959e2d9b615eaba985b37555d3bee5ebaa8730385
+    report_path: governance/reports/agent-runs/hx-bootstrap-implementer/20260819T020910Z-stage5b-deferred-checkpoint/
+    evidence_path: evidence/hxs-cp/repository-foundation/20260819T020910Z-stage5b-deferred-checkpoint/
+    started_at: '2026-08-19T01:51:36Z'
+    completed_at: '2026-08-19T02:30:26Z'
+    time_source: >-
+      Start: first read-only orientation observation. Completion: the
+      post-mutation validator closeout (report sections 6 and 13c).
+    owner_decisions_recorded:
+      - D-6 checkpoint sequencing
+      - D-8 Ghost Protocol definition (verbatim in report section 15)
+      - D-9 CI control registry correction (ci-control-registry.yaml)
+    decisions_pending_owner:
+      - D-7
+      - D-10
+      - D-11
+    related_attempt: 20260819T005412Z-stage5b-github-control-plane
+    incident_recorded: HX-BL-AGENT-REPORT-01
+    validation_status: Tessa independent validation pending - after the frozen Stage 6 commit only (D-4, D-6)
+    notes: >-
+      Implementer-level recording and verification only; not independent
+      validation and not owner acceptance (ADR-0003). Packages the Stage 5B
+      deferred outcome for the D-6 checkpoint commit: provider provenance;
+      prior-report reconciliation classified UNVERIFIED AND SUPERSEDED BY
+      DIRECT FILESYSTEM EVIDENCE; token-lifetime fact (expiration 2026-09-18
+      01:26:03 UTC verified via response header; token value never read);
+      credential-directory correction 0771 to 0700 (local, non-repository);
+      and the D-9 registry correction. Zero commits; nothing pushed or
+      merged; Stage 6 not executed. Hard guard in force: no repository
+      publication while visibility remains public.
 prohibited_non_entries: >-
   Stage 4 packets r1 (028d73e56e197a73acddf4f00d9575467a3d18b7a56f5ea021b9faac871a7b47,
   never executed) and r3 (3689cc08be3e026130ae695412890efebddd8ba601afbb3d784d74e33b7fb7c9,
