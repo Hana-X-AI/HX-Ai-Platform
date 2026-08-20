@@ -316,6 +316,29 @@ attempts:
   vocabulary_note: The report truth state is PASS; the index implementer_status is COMPLETE. These are
     two different vocabularies and the report_index check enforces the index one. Recorded here so the
     divergence is visible rather than rediscovered.
+- attempt_id: 20260820T193322Z-r2-library-tiers
+  agent_id: hx-meta-agent
+  task_id: 20260820T193322Z-r2-library-tiers
+  specification_id: FOUNDATION-0001
+  provider: native Anthropic via hx-claude-anthropic
+  stage: population
+  work_package: R-2
+  historical_contract_revision: 1.2.0
+  tier: T2
+  implementer_status: COMPLETE
+  report_truth_state: PASS
+  receipt: absent
+  receipt_note: Library Read Gate satisfied within the continuing session that authored P-0; no separate
+    receipt written for this attempt. Disclosed rather than implied.
+  report_path: governance/reports/agent-runs/hx-meta-agent/20260820T193322Z-r2-library-tiers/
+  evidence_path: none - authoring package produced no external evidence
+  started_at: '2026-08-20T19:33:22Z'
+  completed_at: '2026-08-20T19:41:03Z'
+  time_source: attempt execution
+  validation_status: independent validation REQUIRED (T2) and not yet performed
+  notes: 'R-2: L0/L1 tiers for all eight catalogued libraries, each pinning the digests of what it summarises,
+    plus check 15 library_tiers which fails on drift. Gates written BEFORE the work. Three deviations
+    disclosed.'
 prohibited_non_entries: 'Stage 4 packets r1 (028d73e56e197a73acddf4f00d9575467a3d18b7a56f5ea021b9faac871a7b47,
   never executed) and r3 (3689cc08be3e026130ae695412890efebddd8ba601afbb3d784d74e33b7fb7c9, never executed)
   are provenance only: not imported, not index entries.'

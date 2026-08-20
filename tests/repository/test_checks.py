@@ -20,7 +20,8 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspa
 from tests.repository.lib import common
 from tests.repository.checks import (
     agent_contracts, baseline_libraries, catalog_membership, coderabbit_config,
-    control_registry, evidence_paths, gates, markup, receipts, report_index, schemas,
+    control_registry, evidence_paths, gates, library_tiers, markup, receipts,
+    report_index, schemas,
     secrets, structure, workflows,
 )
 
@@ -505,6 +506,78 @@ def test_gates_check():
     return ok
 
 
+
+# --------------------------------------------------------- library tiers
+def test_library_tiers():
+    """K24: a tier must be pinned to what it summarises, and drift must fail.
+
+    The whole value of an abstract is that a reader trusts it instead of opening
+    the source. That makes a stale abstract worse than no abstract, so drift is
+    a hard failure here rather than a warning.
+    """
+    ok = True
+    with tempfile.TemporaryDirectory() as d:
+        libdir = os.path.join(d, "library", "technologies", "demo")
+        os.makedirs(libdir)
+        src = os.path.join(libdir, "README.md")
+        with open(src, "w", encoding="utf-8") as fh:
+            fh.write("# demo\n\noriginal content\n")
+        real = common.sha256_file(src)
+
+        def write_tier(name, tier, digest, body="a summary"):
+            with open(os.path.join(libdir, name), "w", encoding="utf-8") as fh:
+                fh.write("---\n"
+                         "schema: library-tier@1\n"
+                         f"tier: {tier}\n"
+                         "library: demo\n"
+                         "authored_utc: '2026-08-20T00:00:00Z'\n"
+                         "authored_against: '0000000'\n"
+                         "summarises:\n"
+                         "- path: library/technologies/demo/README.md\n"
+                         f"  sha256: {digest}\n"
+                         f"---\n\n{body}\n")
+
+        write_tier("abstract.md", "L0", real)
+        write_tier("overview.md", "L1", real)
+        errs = library_tiers.check_tier(d, "library/technologies/demo/abstract.md",
+                                        "L0", "demo", 700)
+        ok &= t("library_tiers: a current, pinned tier passes", errs == [], str(errs))
+
+        # The case the whole check exists for.
+        with open(src, "a", encoding="utf-8") as fh:
+            fh.write("a line added after the tier was written\n")
+        errs = library_tiers.check_tier(d, "library/technologies/demo/abstract.md",
+                                        "L0", "demo", 700)
+        ok &= t("library_tiers: a tier whose source changed is STALE",
+                any("STALE" in e for e in errs), str(errs))
+
+        # A tier pinned to nothing cannot be shown to be current.
+        write_tier("abstract.md", "L0", real)
+        with open(os.path.join(libdir, "abstract.md"), "w", encoding="utf-8") as fh:
+            fh.write("---\nschema: library-tier@1\ntier: L0\nlibrary: demo\n"
+                     "authored_utc: 'x'\nauthored_against: 'y'\nsummarises: []\n"
+                     "---\n\nunpinned\n")
+        errs = library_tiers.check_tier(d, "library/technologies/demo/abstract.md",
+                                        "L0", "demo", 700)
+        ok &= t("library_tiers: a tier that summarises nothing fails",
+                any("summarises nothing" in e for e in errs), str(errs))
+
+        # A tier that is not cheaper than its source has no purpose.
+        write_tier("abstract.md", "L0", common.sha256_file(src), body="x" * 900)
+        errs = library_tiers.check_tier(d, "library/technologies/demo/abstract.md",
+                                        "L0", "demo", 700)
+        ok &= t("library_tiers: a tier over its character budget fails",
+                any("budget" in e for e in errs), str(errs))
+
+        # A missing tier is a missing tier.
+        os.remove(os.path.join(libdir, "abstract.md"))
+        errs = library_tiers.check_tier(d, "library/technologies/demo/abstract.md",
+                                        "L0", "demo", 700)
+        ok &= t("library_tiers: a missing tier fails",
+                any("has no abstract.md" in e for e in errs), str(errs))
+    return ok
+
+
 def main():
     test_fixtures_present()
     test_receipt_fixtures()
@@ -517,6 +590,7 @@ def main():
     test_smoke_assertions()
     test_gate_check()
     test_gates_check()
+    test_library_tiers()
 
     print(f"test_checks: {len(PASSED)} passed, {len(FAILED)} failed")
     for name, detail in FAILED:

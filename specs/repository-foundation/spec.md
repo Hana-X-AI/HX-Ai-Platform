@@ -232,7 +232,9 @@ appear in either plane.
 │       ├── claude-code/                           [S3]
 │       ├── kimi/                                  [S3]
 │       └── deepseek/                              [S3]
-│       (each: README.md, library.yaml, source-lock.yaml, references/, sources/)
+│       (each: README.md, library.yaml, source-lock.yaml, references/, sources/,
+│        and R2 tiers abstract.md [L0] and overview.md [L1], each pinning the
+│        digests of the files it summarises)
 ├── platform/                                      [S2]
 │   ├── README.md                                  [S2]
 │   ├── _shared/
@@ -266,11 +268,15 @@ appear in either plane.
 │       ├── validate.sh                            [S5]
 │       ├── gate-check.py                          [P0 — acceptance-gate checker]
 │       ├── gate-helpers/                          [P0]
-│       │   └── count-index-entries.py             [P0]
+│       │   ├── count-index-entries.py             [P0]
+│       │   ├── tier-budget.py                     [R2]
+│       │   ├── tier-provenance.py                 [R2]
+│       │   └── tree-drift.py                      [R2]
 │       ├── lib/                                   [S5]
 │       │   └── common.py                          [S5]
-│       ├── checks/                                [S5 — fourteen deterministic checks]
+│       ├── checks/                                [S5 — fifteen deterministic checks]
 │       │   ├── gates.py                           [P0 — frozen gate ledgers]
+│       │   ├── library_tiers.py                   [R2 — tier currency]
 │       │   ├── structure.py                       [S5]
 │       │   ├── schemas.py                         [S5]
 │       │   ├── agent_contracts.py                 [S5]

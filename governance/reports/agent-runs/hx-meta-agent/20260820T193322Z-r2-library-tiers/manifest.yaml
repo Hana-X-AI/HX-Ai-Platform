@@ -1,0 +1,48 @@
+schema: attempt-manifest@1
+attempt_id: 20260820T193322Z-r2-library-tiers
+task_id: 20260820T193322Z-r2-library-tiers
+work_package: R-2
+specification_id: FOUNDATION-0001
+contract_revision: 1.2.0
+agent_id: hx-meta-agent
+provider: native Anthropic via hx-claude-anthropic
+requested_model: claude-opus-5[1m]
+served_model: claude-opus-5
+operational_baseline: 7eecdecc8ec598858d109a6b2f9a1ef19aa555f1
+tier: T2
+tier_justification: Adds a deterministic check and amends the authoritative tree.
+implementer_status: PASS
+gate_ledger:
+  met: 10
+  total: 10
+  abandoned: 0
+  authored_before_work: true
+  note: Gates written before the work, against the operational baseline. Three passed
+    at authoring; seven described artefacts that did not yet exist.
+acceptance_class: implementer verification only; no independent validation performed
+  or claimed
+independent_validation: REQUIRED (T2) - not yet performed
+bundle_files:
+- path: governance/reports/agent-runs/hx-meta-agent/20260820T193322Z-r2-library-tiers/report.md
+  role: attempt-report
+  byte_sha256: fb0cfa1aaca3ddcd17b35a293a6128b8ae78793509086726e65a5c454ae401c6
+- path: governance/reports/agent-runs/hx-meta-agent/20260820T193322Z-r2-library-tiers/manifest.yaml
+  role: manifest
+- path: governance/reports/agent-runs/hx-meta-agent/20260820T193322Z-r2-library-tiers/GATES.md
+  role: acceptance-gate-ledger
+  byte_sha256: 0365b8826804bf0fa8deb96141ee34d4b9982e629fc9cd4e853069a1b9fd2b6c
+external_evidence: []
+deviations:
+- id: D-1
+  summary: 'G3 amended mid-attempt: its CHECK grepped suite output for a case name,
+    which passing tests never print. Repointed at the test source; criterion unchanged.
+    Amendment recorded in the ledger beside the gate and the property proved directly.'
+- id: D-2
+  summary: 'Defect found in the new check while writing its tests: an unquoted commit
+    value parses as an integer and reads as absent. Non-string identity fields are
+    now rejected with an explanation.'
+- id: D-3
+  summary: tree-drift.py checks the reverse direction at top level only; the tree
+    declares repeated structures in prose. Limit documented in the helper rather than
+    left implicit.
+written_utc: '2026-08-20T19:41:03Z'
