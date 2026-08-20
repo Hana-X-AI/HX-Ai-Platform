@@ -227,22 +227,57 @@ ci_pipeline_status:
     aggregate gate carrying needs and if always(), every action pinned to a full
     commit SHA and GitHub-owned, no tabs, no CRLF, no BOM, trailing newline
     present. No defect was found in it.
-  leading_hypothesis: >-
-    At the time of the push the organization was on the free plan with a private
-    repository. Actions entitlement for private repositories differs on that
-    plan. The organization moved to Team on 2026-08-20 after the failure. This
-    is a hypothesis, not a finding: it is recorded as unproven and it must be
-    tested, not assumed.
-  why_not_yet_retested: >-
-    A startup_failure cannot be retried, and the workflow declares no
-    workflow_dispatch trigger, so no new run can be raised without a new commit
-    to main. Adding workflow_dispatch is proposed as its own bounded change so
-    that CI can be verified on demand rather than only when someone pushes.
+  root_cause: >-
+    CONFIRMED 2026-08-20T15:00:18Z. The organization was on the free plan with a
+    private repository when the push at 14:03:38Z produced startup_failure. The
+    organization moved to Team at approximately 14:35Z. The next push to main,
+    at 15:00:18Z, raised a run against the real workflow path
+    .github/workflows/ci.yml with four jobs, where the earlier run had produced
+    a BuildFailed placeholder with zero jobs. The variable that changed between
+    the two runs was the plan. The hypothesis recorded earlier in this registry
+    is now a finding.
+  hypothesis_supersession: >-
+    An earlier revision of this block recorded the plan explanation as an
+    unproven hypothesis that must be tested rather than assumed. It was tested
+    and it held. This entry supersedes it. The earlier caution is retained in
+    Git history rather than deleted, because a governed record should show what
+    was known when.
+  first_successful_run:
+    run_id: 32383528349
+    started_utc: '2026-08-20T15:00:18Z'
+    head_sha: 1b2d6b0cad5d6258df0411339f1d1b97c3f02fe3
+    jobs_started: 4
+    check_runs_produced: 4
+    conclusion: failure
+    note: >-
+      The pipeline executing and the pipeline passing are different facts. This
+      run executed. It did not pass.
+  defect_found_by_first_run:
+    id: CI-DEF-001
+    condition: >-
+      All three subordinate jobs checked out the repository with the
+      actions/checkout default fetch-depth of 1, a shallow clone carrying only
+      the tip commit.
+    effect: >-
+      The receipts check verifies that every path a Library Read Receipt records
+      existed at that attempt's own baseline commit. With no baseline commits in
+      the clone, every historical path reads as absent. Twelve of thirteen
+      checks passed; receipts failed on sound receipts.
+    corroboration: >-
+      The identical failure, naming the same receipts, was reproduced
+      independently on 2026-08-20 in a disposable workspace by cloning the
+      repository without history. Restoring full history cleared it.
+    fix: fetch-depth 0 on every checkout step; applied in this same change.
+    classification: >-
+      A defect in the CI definition, not in the repository content and not in
+      the receipts check. The check was correct and the pipeline was lying to
+      it.
   consequence_recorded: >-
-    Until a check run is observed, hx-aggregate-gate cannot be made a required
-    status check. The D-5 control design is therefore DEFINED but NOT ENFORCED.
-    This registry states that plainly rather than describing the pipeline as if
-    it works.
+    hx-aggregate-gate remains DEFINED but NOT ENFORCED until a green run is
+    observed. Four check runs now exist, so the prerequisite for making it a
+    required status check is satisfied; the remaining condition is a passing
+    run. This registry states that plainly rather than describing the pipeline
+    as if it works.
 
 third_party_review:
   provider: CodeRabbit

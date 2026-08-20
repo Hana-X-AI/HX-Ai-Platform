@@ -40,6 +40,13 @@ jobs:
     steps:
       - name: Check out repository
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          # Full history is REQUIRED, not an optimisation. The receipts check
+          # verifies that every path a Library Read Receipt records existed at
+          # that attempt's own baseline commit. The default shallow clone
+          # (fetch-depth 1) carries no baseline commits, so every historical
+          # path reads as absent and the check fails on sound receipts.
+          fetch-depth: 0
       - name: Run deterministic repository validation
         run: bash tests/repository/validate.sh
 
@@ -50,6 +57,13 @@ jobs:
     steps:
       - name: Check out repository
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          # Full history is REQUIRED, not an optimisation. The receipts check
+          # verifies that every path a Library Read Receipt records existed at
+          # that attempt's own baseline commit. The default shallow clone
+          # (fetch-depth 1) carries no baseline commits, so every historical
+          # path reads as absent and the check fails on sound receipts.
+          fetch-depth: 0
       - name: Run first-party secret scan
         run: python3 tests/repository/checks/secrets.py
 
@@ -60,6 +74,13 @@ jobs:
     steps:
       - name: Check out repository
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          # Full history is REQUIRED, not an optimisation. The receipts check
+          # verifies that every path a Library Read Receipt records existed at
+          # that attempt's own baseline commit. The default shallow clone
+          # (fetch-depth 1) carries no baseline commits, so every historical
+          # path reads as absent and the check fails on sound receipts.
+          fetch-depth: 0
       - name: Run gate unit tests
         run: python3 tests/repository/test_checks.py
 
