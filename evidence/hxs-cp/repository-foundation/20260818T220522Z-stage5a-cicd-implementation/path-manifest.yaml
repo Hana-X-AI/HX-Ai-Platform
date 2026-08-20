@@ -1,0 +1,210 @@
+schema: stage5-path-manifest@1
+contract_revision: 1.1.0
+attempt_id: 20260818T205047Z-stage5a-cicd-implementation
+phase: 5A
+operational_baseline: 79cf4e58eaea5a8c4c6292316a6180f4dc50871c
+agent_id: hx-bootstrap-implementer
+subordinate_to: specs/repository-foundation/spec.md is the single authoritative repository tree. This manifest is an execution
+  inventory subordinate to that specification and is not an architecture definition (D-1).
+governing_standard:
+  id: HX-SD-CI-001
+  version: '2.4'
+  status: ADOPTED
+  sha256: 512238163a1a3b2fa2d403dc187c303d294b993615424fe30f7e7a0c8811d67e
+  approval_sha256: ad19691358a2c9fa08b6d9b7944bbaffa80b14f62e0ad944cc283a19baf95041
+applicability_profiles:
+  selected:
+  - Core
+  - HX Infrastructure
+  - AI Review
+  - Internal/Private
+  not_applicable:
+  - profile: Public / OSS
+    rationale: HX-Ai-Platform is an internal Hana-X infrastructure repository with no authorized public or external-fork contribution
+      path. Determination is based on repository purpose, not maturity (D-2).
+    stage5b_obligation: Independently verify actual GitHub repository visibility. If public or permitting an external-fork
+      contribution path, stop BLOCKED and return the conflict. Do not silently retain this determination.
+  - profile: Release / Deployment
+    rationale: S14.8 withholds deployment authority from Foundation work.
+first_party_check_registry:
+- name: hx-repository-validation
+  workflow: .github/workflows/ci.yml
+  job_id: repository_validation
+  entrypoint: tests/repository/validate.sh
+  trigger_classes:
+  - pull_request
+  - push:default-branch
+  control_owner: Jarvis Richardson
+  expected_source: first-party GitHub Actions
+  required_in_branch_protection: false
+  verification_status: NOT VERIFIED - Stage 5B
+- name: hx-secret-scan
+  workflow: .github/workflows/ci.yml
+  job_id: secret_scan
+  entrypoint: tests/repository/checks/secrets.py
+  trigger_classes:
+  - pull_request
+  - push:default-branch
+  control_owner: Jarvis Richardson
+  expected_source: first-party GitHub Actions
+  required_in_branch_protection: false
+  verification_status: NOT VERIFIED - Stage 5B
+- name: hx-test-suite
+  workflow: .github/workflows/ci.yml
+  job_id: test_suite
+  entrypoint: tests/repository/test_checks.py
+  trigger_classes:
+  - pull_request
+  - push:default-branch
+  control_owner: Jarvis Richardson
+  expected_source: first-party GitHub Actions
+  required_in_branch_protection: false
+  verification_status: NOT VERIFIED - Stage 5B
+- name: hx-aggregate-gate
+  workflow: .github/workflows/ci.yml
+  job_id: aggregate_gate
+  entrypoint: in-workflow evaluation of the expected subordinate result set
+  trigger_classes:
+  - pull_request
+  - push:default-branch
+  control_owner: Jarvis Richardson
+  expected_source: first-party GitHub Actions
+  required_in_branch_protection: true
+  run_condition: 'if: always()'
+  expected_subordinates:
+  - hx-repository-validation
+  - hx-secret-scan
+  - hx-test-suite
+  fail_conditions:
+  - missing
+  - failed
+  - cancelled
+  - neutral
+  - unexpectedly skipped
+  - inconclusive
+  skip_allowance: only via an explicit, tested applicability condition
+  verification_status: NOT VERIFIED - Stage 5B
+phases:
+  5A_0_specification_amendment:
+    phase: 5A.0
+    title: Authoritative specification amendment
+    creates_files: []
+    creates_dirs: []
+    tracked_modifications:
+    - &id001
+      path: specs/repository-foundation/spec.md
+      reason: admit the approved Stage 5 paths into the single authoritative tree, classify them as Foundation Stage 5 CI/CD
+        implementation paths, and record the amendment in change history (D-1)
+    gate: must be applied AND validated before any Stage 5 implementation path is created (D-1.8)
+  5A_1_implementation:
+    phase: 5A.1
+    title: Repository-local CI implementation
+    precondition: 5A.0 applied and validated
+    groups:
+      A_governance_materialization:
+        dirs: []
+        files:
+        - governance/directives/hx-sd-ci-001-cicd-process-standard.md
+        - governance/directives/hx-sd-ci-001-owner-approval.yaml
+        - governance/registries/ci-control-registry.yaml
+        - governance/registries/risk-register.yaml
+      B_ci_surface:
+        dirs:
+        - .github/workflows
+        files:
+        - .github/workflows/ci.yml
+        - .github/CODEOWNERS
+        - .coderabbit.yaml
+      C_validator_plane:
+        dirs:
+        - tests
+        - tests/repository
+        - tests/repository/checks
+        - tests/repository/lib
+        files:
+        - tests/README.md
+        - tests/repository/validate.sh
+        - tests/repository/lib/common.py
+        - tests/repository/test_checks.py
+        - tests/repository/checks/structure.py
+        - tests/repository/checks/schemas.py
+        - tests/repository/checks/agent_contracts.py
+        - tests/repository/checks/receipts.py
+        - tests/repository/checks/catalog_membership.py
+        - tests/repository/checks/baseline_libraries.py
+        - tests/repository/checks/report_index.py
+        - tests/repository/checks/evidence_paths.py
+        - tests/repository/checks/coderabbit_config.py
+        - tests/repository/checks/markup.py
+        - tests/repository/checks/workflows.py
+        - tests/repository/checks/secrets.py
+        - tests/repository/checks/control_registry.py
+      D_fixtures:
+        dirs:
+        - tests/repository/fixtures
+        - tests/repository/fixtures/positive
+        - tests/repository/fixtures/negative
+        files:
+        - tests/repository/fixtures/README.md
+        - tests/repository/fixtures/positive/receipt-valid.yaml
+        - tests/repository/fixtures/positive/coderabbit-compliant.yaml
+        - tests/repository/fixtures/negative/receipt-empty-libraries.yaml
+        - tests/repository/fixtures/negative/receipt-unknown-library.yaml
+        - tests/repository/fixtures/negative/catalog-empty.yaml
+        - tests/repository/fixtures/negative/coderabbit-autofix-enabled.yaml
+        - tests/repository/fixtures/negative/workflow-unpinned-action.yml
+        - tests/repository/fixtures/negative/workflow-missing-timeout.yml
+        - tests/repository/fixtures/negative/aggregate-gate-skipped-subordinate.yml
+derived_counts:
+  new_repository_files: 34
+  new_repository_directories: 8
+  imported_external_artifacts: 2
+  tracked_modifications: 2
+  files_created_in_phase_5A_0: 0
+  files_created_in_phase_5A_1: 34
+tracked_modifications:
+- *id001
+- path: README.md
+  reason: HX-SD-CI-001 v2.4 S13.1 requires an executive summary or link to the governed risk register
+imports:
+- source: /home/hxsa/file transfer/CICD-PROCESS-STANDARD-v2.4.md
+  destination: governance/directives/hx-sd-ci-001-cicd-process-standard.md
+  kind: adopted-standard
+  byte_sha256: 512238163a1a3b2fa2d403dc187c303d294b993615424fe30f7e7a0c8811d67e
+- source: /home/hxsa/file transfer/HX-SD-CI-001-v2.4-OWNER-APPROVAL.yaml
+  destination: governance/directives/hx-sd-ci-001-owner-approval.yaml
+  kind: owner-approval-evidence
+  byte_sha256: ad19691358a2c9fa08b6d9b7944bbaffa80b14f62e0ad944cc283a19baf95041
+stage5b_blocked:
+  status: BLOCKED - separate owner-authorized execution contract required
+  stage5a_dependency_on_gh: none - Stage 5A does not require gh and is not blocked by its absence (D-3)
+  prohibited_in_this_contract:
+  - install gh
+  - authenticate GitHub CLI
+  - install the CodeRabbit GitHub App
+  - modify rulesets
+  - bind required checks
+  - change repository visibility
+  - push
+  - merge
+  - contact GitHub administration
+  items:
+  - gh installation or an alternative authenticated method
+  - CodeRabbit App installation and permission scope
+  - repository ruleset configuration
+  - expected App source binding
+  - one-time required-check installation acceptance
+  - independent verification of repository visibility (D-2)
+  - remote enforcement
+  repository_paths_created_in_5B: 0
+tessa_sequencing:
+  decision: D-4
+  rule: Tessa independent validation occurs once, after Stage 6, against the final frozen repository-foundation baseline.
+    No interim Tessa validation against the Stage 4 commit. Stage 4 remains eligible retained evidence but is not the final
+    acceptance target.
+coderabbit_authority:
+  role: production advisory reviewer during initial Stage 5 operation
+  required_check: false
+  rule: Do not invent or pre-bind a CodeRabbit required-check name. Its emitted check name, App source, PR-class behavior,
+    availability behavior, and break-glass path must be observed during an actual acceptance run before it is eligible to
+    be required (D-5).

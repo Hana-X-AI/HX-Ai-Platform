@@ -1,0 +1,207 @@
+Stage 6 local closure - phase 6.7 closeout validation capture
+attempt: 20260819T153922Z-stage6-local-closure
+invocation: -i03 (RESUME under contract revision 1.4.1; main segment and retry-02 continuation)
+contract: 1.4.1
+baseline: bb671470989452eca26920b831dd395ba0cea6af (HEAD unchanged at capture time; zero commits; zero index mutations yet - capture precedes step-3 staging)
+terminal state: in execution at capture time; recorded externally per the record-finality split (report Part III section 35)
+
+NOTE ON RUN SHAPE: this capture was regenerated under contract 1.4.1 phase
+6.7.2 after the index, report, and manifest finalizations and before the
+inventory rebuild and staging. Nothing is staged at capture time, so the
+validator and unit suites ran against the worktree content that constitutes
+the declared 76-path staged set (the 69 preserved paths byte-exact, the
+corrected .gitignore, and the six lifecycle-finalized 6.7.2 targets).
+Frozen-baseline-inventory.yaml is finalized AFTER this capture (its content
+digest is externally attested as a record file); the post-finalization
+confirmation run over every final byte - the inventory included - is
+recorded in the external execution state and the completion response, not
+in this file, because appending it here would change this file's digest
+after the inventory pins it. The -i03 run history: run alpha
+(pre-finalization, ~04:05Z) validator 12/13 with the single expected
+report_index failure - index entry 9 pinned the superseded -i01 receipt
+canonical digest against the finalized -i03 receipt file; the failure line
+read "report_index: index entry 20260819T153922Z-stage6-local-closure
+receipt_canonical_sha256 does not reproduce"; every other check PASS; unit
+42/42 PASS (the live-check evidence that report_index recomputes digests
+from the retained file). Run A (after the index finalization, ~04:10Z)
+validator 13/13 PASS, unit 42/42 PASS. Run B below (after the report and
+manifest finalizations, 2026-08-20T04:14:55Z) is the closeout run for this capture.
+
+===== repository validator, run B closeout (bash tests/repository/validate.sh) =====
+
+[PASS] structure
+[PASS] schemas
+[PASS] agent_contracts
+[PASS] receipts
+[PASS] catalog_membership
+[PASS] baseline_libraries
+[PASS] report_index
+[PASS] evidence_paths
+[PASS] coderabbit_config
+[PASS] markup
+[PASS] workflows
+[PASS] secrets
+[PASS] control_registry
+
+Checks executed: 13 | failures: 0
+HX-Ai-Platform repository validation: PASS
+
+===== unit suite, run B (python3 tests/repository/test_checks.py) =====
+
+test_checks: 42 passed, 0 failed
+test_checks: PASS
+
+===== -i02 run facts (contract 1.4.0, retained) =====
+
+The -i02 invocation ran the same suites against the worktree constituting
+the 76-path staged set of its revision: validator 13/13 PASS and unit 42/42
+PASS at 2026-08-19T22:51:31Z (after the step-1 .gitignore correction,
+before any bundle write), again at 23:14:34Z (pre-finalization), and at
+23:29:48Z (over the finalized -i02 report); outputs retained externally at
+/tmp/hx-i02/validator-v1.txt and /tmp/hx-i02/unit-v1.txt and cited in the
+-i02 continuation record (report Part II sections 20 and 24). The -i02
+closeout capture file itself was left mid-write by the interruption; its
+content was never digest-pinned by any governed record.
+
+===== self-reference scan =====
+
+The 1.4.1 pre-commit self-reference scan (phase 6.7 step 5) runs after
+staging and after the tree and covering-digest computation (step 4) and
+before the commit (step 6): no staged file may contain the staged tree
+object ID, the covering staged-inventory digest, or any field carrying or
+purporting to carry the frozen commit's own resulting SHA - none of the
+three exists at capture time. Its outcome is attested in the external
+execution state (self_reference_scan_attested) and reported in the
+completion response. The -i01 closeout scans under the 1.3.0 rule passed
+and are retained in the -i01 capture below.
+
+===== git status --porcelain (at capture) =====
+
+ M .gitignore
+ M governance/backlog.md
+ M governance/decisions/repository-foundation-decisions.md
+ M governance/reports/agent-runs/index.yaml
+ M specs/repository-foundation/spec.md
+?? evidence/hxs-cp/repository-foundation/20260818T171623Z-stage4-reporting-evidence-templates/
+?? evidence/hxs-cp/repository-foundation/20260818T220522Z-stage5a-cicd-implementation/
+?? evidence/hxs-cp/repository-foundation/20260819T001414Z-stage5b-github-control-plane/
+?? evidence/hxs-cp/repository-foundation/20260819T005412Z-stage5b-github-control-plane/contract/
+?? evidence/hxs-cp/repository-foundation/20260819T005412Z-stage5b-github-control-plane/execution-state-absence-observation-listing.txt
+?? evidence/hxs-cp/repository-foundation/20260819T005412Z-stage5b-github-control-plane/execution-state-absence-observation.yaml
+?? evidence/hxs-cp/repository-foundation/20260819T005412Z-stage5b-github-control-plane/import-manifest.yaml
+?? evidence/hxs-cp/repository-foundation/20260819T005412Z-stage5b-github-control-plane/packet/
+?? evidence/hxs-cp/repository-foundation/20260819T153922Z-stage6-local-closure/
+?? governance/operations/exceptions/
+?? governance/policy/ghost-protocol-autonomous-execution-standard.md
+?? governance/registries/document-registry.yaml
+?? governance/reports/agent-runs/hx-bootstrap-implementer/20260819T153922Z-stage6-local-closure/
+?? tests/repository/checks/__pycache__/
+?? tests/repository/lib/__pycache__/
+
+===== git rev-parse HEAD (unchanged baseline) =====
+
+bb671470989452eca26920b831dd395ba0cea6af
+
+===== retained -i01 capture (contract 1.3.0, BLOCKED closeout) - history, unmodified, pin ae39abf89fdc2e0a1441dbac30c6f443ae6ed98ce0f1570962cbf5aef5006ecb =====
+
+Stage 6 local closure - phase 6.7 closeout validation capture
+attempt: 20260819T153922Z-stage6-local-closure
+contract: 1.3.0
+baseline: bb671470989452eca26920b831dd395ba0cea6af (HEAD unchanged; zero commits; zero index mutations)
+terminal state: BLOCKED (pre-commit record unsatisfiable as specified; see frozen-baseline-inventory.yaml)
+
+NOTE ON RUN SHAPE: nothing was staged (the Git index was never touched), so
+the validator and unit suites ran against the worktree content that
+constitutes the declared 75-path staged set. Two repository-validator runs
+are retained: the pre-capture run (this capture artifact did not yet exist;
+structure FAIL on its own absence - expected) and the final run with the
+complete 75-path worktree (13/13 PASS).
+
+
+===== repository validator, pre-capture run (bash tests/repository/validate.sh) =====
+
+[FAIL] structure
+  - structure: tree-declared file missing on disk: evidence/hxs-cp/repository-foundation/20260819T153922Z-stage6-local-closure/validation-results.txt
+[PASS] schemas
+[PASS] agent_contracts
+[PASS] receipts
+[PASS] catalog_membership
+[PASS] baseline_libraries
+[PASS] report_index
+[PASS] evidence_paths
+[PASS] coderabbit_config
+[PASS] markup
+[PASS] workflows
+[PASS] secrets
+[PASS] control_registry
+
+Checks executed: 13 | failures: 1
+HX-Ai-Platform repository validation: FAIL
+
+===== unit suite (python3 tests/repository/test_checks.py) =====
+
+test_checks: 42 passed, 0 failed
+test_checks: PASS
+
+===== self-reference scan, closeout (74 files; packet 6.7 step 3) =====
+
+self-reference scan mode=closeout files_scanned=74
+V1/V2 violations (fields carrying or purporting to carry the frozen commit's own resulting SHA): 0
+40-hex tokens classified: 74 (recorded parent SHA bb6714709894... or historical/demonstration digests; no resulting-commit-SHA value exists)
+prose mentions of the prohibition (not violations): 6
+result: PASS
+
+===== self-reference scan, this capture artifact (post-creation) =====
+
+self-reference scan mode=file files_scanned=1
+V1/V2 violations (fields carrying or purporting to carry the frozen commit's own resulting SHA): 0
+40-hex tokens classified: 2 (recorded parent SHA bb6714709894... or historical/demonstration digests; no resulting-commit-SHA value exists)
+prose mentions of the prohibition (not violations): 1
+result: PASS
+
+===== git status --porcelain (closeout) =====
+
+M governance/backlog.md
+ M governance/decisions/repository-foundation-decisions.md
+ M governance/reports/agent-runs/index.yaml
+ M specs/repository-foundation/spec.md
+?? evidence/hxs-cp/repository-foundation/20260818T171623Z-stage4-reporting-evidence-templates/
+?? evidence/hxs-cp/repository-foundation/20260818T220522Z-stage5a-cicd-implementation/
+?? evidence/hxs-cp/repository-foundation/20260819T001414Z-stage5b-github-control-plane/
+?? evidence/hxs-cp/repository-foundation/20260819T005412Z-stage5b-github-control-plane/contract/
+?? evidence/hxs-cp/repository-foundation/20260819T005412Z-stage5b-github-control-plane/execution-state-absence-observation-listing.txt
+?? evidence/hxs-cp/repository-foundation/20260819T005412Z-stage5b-github-control-plane/execution-state-absence-observation.yaml
+?? evidence/hxs-cp/repository-foundation/20260819T005412Z-stage5b-github-control-plane/import-manifest.yaml
+?? evidence/hxs-cp/repository-foundation/20260819T005412Z-stage5b-github-control-plane/packet/
+?? evidence/hxs-cp/repository-foundation/20260819T153922Z-stage6-local-closure/
+?? governance/operations/exceptions/
+?? governance/policy/ghost-protocol-autonomous-execution-standard.md
+?? governance/registries/document-registry.yaml
+?? governance/reports/agent-runs/hx-bootstrap-implementer/20260819T153922Z-stage6-local-closure/
+?? tests/repository/checks/__pycache__/
+?? tests/repository/lib/__pycache__/
+
+
+
+===== git rev-parse HEAD (unchanged baseline) =====
+
+bb671470989452eca26920b831dd395ba0cea6af
+
+===== repository validator, final run (this artifact present) =====
+
+[PASS] structure
+[PASS] schemas
+[PASS] agent_contracts
+[PASS] receipts
+[PASS] catalog_membership
+[PASS] baseline_libraries
+[PASS] report_index
+[PASS] evidence_paths
+[PASS] coderabbit_config
+[PASS] markup
+[PASS] workflows
+[PASS] secrets
+[PASS] control_registry
+
+Checks executed: 13 | failures: 0
+HX-Ai-Platform repository validation: PASS

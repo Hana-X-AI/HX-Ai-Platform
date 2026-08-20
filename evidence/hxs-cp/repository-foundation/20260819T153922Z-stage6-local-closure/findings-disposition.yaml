@@ -1,0 +1,115 @@
+schema: findings-disposition@1
+attempt: 20260819T153922Z-stage6-local-closure
+contract_revision: 1.3.0
+phase: '6.5'
+recorded_utc: '2026-08-19T18:55:00Z'
+operational_baseline: bb671470989452eca26920b831dd395ba0cea6af
+governed_record: governance/backlog.md (section "Stage 6 findings disposition (2026-08-19)")
+repository_mutation_by_this_phase: governance/backlog.md only (declared tracked modification)
+dispositions:
+- id: D1
+  title: C08 external mode normalization not performed
+  source: Stage 4 findings register (imported Stage 6 phase 6.1)
+  disposition: CLOSED
+  reason: Resolved at Stage 4 — chmod 0600 applied to the three external session captures, digests unchanged, no repository effect; the imported destination copies are 0600 in the repository.
+  closing_authority: Stage 4 finding resolution, recorded in the imported register; confirmed Stage 6 phase 6.5
+  evidence: evidence/hxs-cp/repository-foundation/20260818T171623Z-stage4-reporting-evidence-templates/findings/findings-register.yaml
+- id: F1
+  title: Stage 3 receipt records transient /tmp staging paths
+  source: Stage 4 findings register (imported Stage 6 phase 6.1)
+  disposition: CLOSED
+  reason: Resolved by additive addendum at Stage 4; the source receipt is deliberately unmodified and the addendum is imported byte-identically. Its forward corrections are implemented by the permanent validator (see F4).
+  closing_authority: Stage 4 finding resolution plus the Stage 5A validator implementation
+  evidence: evidence/hxs-cp/repository-foundation/20260818T171623Z-stage4-reporting-evidence-templates/findings/F1-receipt-path-addendum.yaml
+- id: F3
+  title: unrecognized_model warnings on Claude Code auxiliary query paths
+  source: Stage 4 findings register (imported Stage 6 phase 6.1)
+  disposition: CARRIED
+  reason: Reclassified at Stage 4 as a documented-unsupported configuration to tolerate, not a defect awaiting an upstream fix; root cause is not claimed and requires the separately authorized controlled structured-output probe. Not closable locally.
+  authority_needed_to_close: owner authorization of the controlled structured-output probe
+  residual_risk: low — non-fatal in all four observations; mitigations already carried (deterministic --name usage; separate stdout/stderr capture)
+- id: F4
+  title: Permanent deterministic validator is a Stage 5 responsibility
+  source: Stage 4 findings register (imported Stage 6 phase 6.1)
+  disposition: CLOSED
+  carried_requirements:
+  - requirement: semantic catalog-membership validation for reviewed_libraries (JSON Schema cannot express it)
+    status: SATISFIED
+    evidence: tests/repository/checks/catalog_membership.py (validator check 05; Stage 5A K16)
+  - requirement: mandatory baseline-library set as repository policy, not artifact-class schema constants
+    status: SATISFIED
+    evidence: tests/repository/checks/baseline_libraries.py (validator check 06; Stage 5A K17) — the mandatory set is declared as policy in the check, not as schema constants
+  - requirement: receipt-path shape check (F1 forward correction)
+    status: SATISFIED
+    evidence: tests/repository/checks/receipts.py requirement 1 (governed path shape with agent_id/task_id matching the directory names)
+  - requirement: receipt digest verification against the attempt's baseline commit, not HEAD (F1 carried requirement)
+    status: SATISFIED
+    evidence: tests/repository/checks/receipts.py requirement 3 (digests verified against the receipt's own operational_baseline commit, never working-tree HEAD; /tmp staging paths treated as external provenance, not content-verified)
+  - requirement: the amendment's transient harness is evidence only and must not be invoked as repository tooling
+    status: SATISFIED
+    evidence: the transient harness is retained only under evidence/hxs-cp/repository-foundation/20260818T124500Z-stage3-schema-generalization/verification/; tests/repository/validate.sh runs only the thirteen first-party checks under tests/repository/checks/
+  closing_authority: Stage 5A validator implementation, verified by the Stage 6 phase 6.7 full-suite run
+- id: F5
+  title: Independent Tessa validation pending
+  source: Stage 4 findings register (imported Stage 6 phase 6.1)
+  disposition: CARRIED
+  reason: Not resolvable by any implementer — HX-SD-005 and the operating model forbid an implementer validating its own work. The Stage 4 remaining blocker (no frozen commit existed to validate) is resolved structurally by this stage — the Stage 6 frozen commit is the validation target and the external Tessa handoff packet is produced under phase 6.8 — but validation itself remains unperformed.
+  authority_needed_to_close: the owner naming the frozen commit and directing Tessa's execution in a separate session with no implementation write authority
+- id: D-A
+  title: Stage 5A third tracked modification of index.yaml compelled by the packet
+  source: Stage 5A deviation record (erratum 1 boundary pair, imported Stage 6 phase 6.1)
+  disposition: CLOSED
+  reason: K31 was corrected to FAIL and the boundary was amended to three tracked modifications by erratum 1; the erratum boundary pair is imported byte-identically under the Stage 5A evidence directory and the deviation is recorded in the index entry notes.
+  closing_authority: Stage 5A erratum 1 (owner-approved boundary amendment)
+  evidence: evidence/hxs-cp/repository-foundation/20260818T220522Z-stage5a-cicd-implementation/ (erratum-1 boundary pair)
+- id: D-B
+  title: Stage 5A unrequested index header contract_revision overwrite (1.2.0 to 1.1.0)
+  source: Stage 5A deviation record
+  disposition: CLOSED
+  reason: The overwrite was reverted at Stage 5A; the policy is now recorded explicitly in the index header (header_contract_revision_policy, added Stage 6 phase 6.3) — the header records the contract revision under which the report-index plane was established and changes only by explicit owner direction.
+  closing_authority: Stage 5A revert plus the Stage 6 phase 6.3 explicit policy record
+  evidence: governance/reports/agent-runs/index.yaml header_contract_revision_policy
+- id: VB-1
+  title: Repository visibility is public, conflicting with the approved Internal/Private profile
+  source: Stage 5B verified blocker (safe-stop report; ci-control-registry D-9 record)
+  disposition: CARRIED
+  carried_as: HX-BL-STAGE5B-VISIBILITY
+  reason: The visibility change is an owner act and cannot be performed locally. The D-9 registry record (desired private / observed public / VERIFIED NONCONFORMING / publication_permitted false) is verified present and unchanged in phase 6.4. The hard guard stands — no repository publication while visibility remains public.
+  authority_needed_to_close: explicit owner authorization and execution of the visibility change
+- id: VB-2
+  title: Ruleset 20167729 does not exist and no ruleset exists
+  source: Stage 5B verified blocker (safe-stop report)
+  disposition: CARRIED
+  carried_as: HX-BL-STAGE5B-RULESET
+  reason: Ruleset creation is new design work, not reconciliation, and requires a new owner decision. No remote mutation is authorized or performed by this stage.
+  authority_needed_to_close: owner decision directing ruleset design and creation
+- id: VB-3
+  title: The retained fine-grained token has no expiration
+  source: Stage 5B verified blocker (safe-stop report)
+  disposition: SUPERSEDED — carried residue remains open
+  supersession: The owner's 30-day token-lifetime change supersedes the non-expiration defect — expiration 2026-09-18 01:26:03 UTC, directly verified 2026-08-19T02:05:04Z via the GitHub API response header; the token value has never been read, displayed, copied, hashed, or retained. The earlier organization-policy 403 state is historical and superseded.
+  carried_residue: The governed long-term credential replacement (GitHub App or credential-rotation mechanism) remains open under HX-BL-STAGE5B-CREDENTIAL.
+  evidence: evidence/hxs-cp/repository-foundation/20260819T020910Z-stage5b-deferred-checkpoint/github-visibility-token-observation.json
+- id: credential-directory-observation
+  title: gh configuration directory mode 0771 (hosts.yml 0600)
+  source: Stage 5B deferred-checkpoint observation
+  disposition: CLOSED
+  reason: The directory mode was corrected 0771 to 0700 on 2026-08-19 with hosts.yml confirmed 0600 and never read. Nothing remains open on this item.
+  closing_authority: owner-directed local correction recorded at the Stage 5B deferred checkpoint
+  evidence: evidence/hxs-cp/repository-foundation/20260819T020910Z-stage5b-deferred-checkpoint/credential-directory-mode.txt (committed at the checkpoint baseline)
+- id: HX-BL-AGENT-REPORT-01
+  title: Agent-reporting incident — premature canonical-execution claim in the Stage 5B recovery window
+  source: Stage 5B deferred-checkpoint reconciliation record
+  disposition: CARRIED
+  reason: Classification UNVERIFIED AND SUPERSEDED BY DIRECT FILESYSTEM EVIDENCE; the claim is not imported as execution truth; the cause is recorded as not determined and is not guessed at. Preserved for later owner/governance review of agent-reporting reliability; not execution-authorized.
+  authority_needed_to_close: owner/governance review
+  evidence: evidence/hxs-cp/repository-foundation/20260819T020910Z-stage5b-deferred-checkpoint/prior-report-reconciliation.txt
+remote_behaviour_confirmation: >-
+  Confirmed (contract 6.5): no foundation requirement is claimed satisfied by
+  remote behaviour. Every Stage 5B remote requirement — visibility change,
+  ruleset creation, publication, CodeRabbit activation, pull-request and
+  negative enforcement testing, required-check binding, remote evidence
+  retention — remains open under the four HX-BL-STAGE5B backlog items. All
+  Stage 6 claims rest on local, inspectable evidence. The only remote
+  interactions this foundation records are the Stage 5B read-only
+  observations, and they substantiate nonconformance, not satisfaction.

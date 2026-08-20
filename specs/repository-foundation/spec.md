@@ -1,7 +1,7 @@
 ---
 id: FOUNDATION-0001
 title: Repository foundation (bootstrap)
-status: In Progress — Stage 4 of 6; in execution under contract 1.2.0
+status: In Progress — Stage 6 of 6; in execution under contract 1.3.0
 version: 1.0.0
 ratified: 2026-08-18
 ---
@@ -70,7 +70,93 @@ appear in either plane.
 │       └── constitution.md                        [S2]
 ├── evidence/                                      [S4]
 │   ├── README.md                                  [S4]
-│   ├── hxs-cp/                                    [S4; Stage 3, amendment, and blocked Stage 4 attempt evidence imported S4; bootstrap evidence S6]
+│   ├── hxs-cp/                                    [S4; Stage 3, amendment, and blocked Stage 4 attempt evidence imported S4; Stage 4 final, Stage 5A, and Stage 5B external evidence imported S6; bootstrap evidence S6]
+│   │   └── repository-foundation/                 [S4 mission dir; attempt-shaped evidence dirs; Stage 6 imports and observation records S6]
+│   │       ├── 20260818T101138Z-stage3-library-population/ [S3 attempt evidence; imported S4; reconciled S6]
+│   │       ├── 20260818T115121Z-stage4-reporting-evidence-templates-r2/ [S4 blocked-attempt evidence; imported S4; reconciled S6]
+│   │       ├── 20260818T115121Z-stage4-reporting-evidence-templates-r3/ [S4 blocked-attempt evidence; imported S4; reconciled S6]
+│   │       ├── 20260818T124500Z-stage3-schema-generalization/ [S3 corrective-amendment attempt evidence; imported S4; reconciled S6]
+│   │       ├── 20260818T171623Z-stage4-reporting-evidence-templates/ [S6 — Stage 4 final external packet, invocation captures, and findings imported byte-identically]
+│   │       │   ├── findings/                      [S6 — register and F1 addendum relocated beneath the originating attempt per their recorded provenance]
+│   │       │   │   ├── F1-receipt-path-addendum.yaml [S6]
+│   │       │   │   └── findings-register.yaml     [S6]
+│   │       │   ├── session/                       [S6 — Stage 4 final invocation captures]
+│   │       │   │   ├── exit-code.txt              [S6]
+│   │       │   │   ├── stderr.log                 [S6]
+│   │       │   │   └── stdout.log                 [S6]
+│   │       │   ├── import-manifest.yaml           [S6 — import closure record authored by Stage 6]
+│   │       │   ├── owner-authorization.sha256     [S6]
+│   │       │   ├── owner-authorization.yaml       [S6]
+│   │       │   ├── path-manifest.yaml             [S6]
+│   │       │   ├── task-packet.md                 [S6]
+│   │       │   ├── task-packet.sha256             [S6]
+│   │       │   ├── validate-packet.py             [S6]
+│   │       │   └── validation-results.json        [S6]
+│   │       ├── 20260818T220522Z-stage5a-cicd-implementation/ [S6 — Stage 5A external packet, erratum boundary, and invocation captures imported byte-identically]
+│   │       │   ├── session/                       [S6 — Stage 5A invocation captures]
+│   │       │   │   ├── exit-code.txt              [S6]
+│   │       │   │   ├── stderr.log                 [S6]
+│   │       │   │   └── stdout.log                 [S6]
+│   │       │   ├── erratum-boundary-1.md          [S6]
+│   │       │   ├── erratum-boundary-1.sha256      [S6]
+│   │       │   ├── import-manifest.yaml           [S6]
+│   │       │   ├── owner-authorization.sha256     [S6]
+│   │       │   ├── owner-authorization.yaml       [S6]
+│   │       │   ├── path-manifest.yaml             [S6]
+│   │       │   ├── SHA256SUMS                     [S6]
+│   │       │   ├── task-packet.md                 [S6]
+│   │       │   ├── task-packet.sha256             [S6]
+│   │       │   ├── validate-packet.py             [S6]
+│   │       │   └── validation-results.json        [S6]
+│   │       ├── 20260819T001414Z-stage5b-github-control-plane/ [S6 — superseded Stage 5B contract 1.2.0 packet retained unmodified, with i01 invocation captures]
+│   │       │   ├── session/                       [S6]
+│   │       │   │   └── 20260819T001414Z-stage5b-github-control-plane-i01/ [S6]
+│   │       │   │       ├── invocation-metadata.yaml [S6]
+│   │       │   │       ├── stderr.log             [S6]
+│   │       │   │       └── stdout.log             [S6]
+│   │       │   ├── execution-state.schema.yaml    [S6]
+│   │       │   ├── import-manifest.yaml           [S6]
+│   │       │   ├── owner-authorization.sha256     [S6]
+│   │       │   ├── owner-authorization.yaml       [S6]
+│   │       │   ├── path-manifest.yaml             [S6]
+│   │       │   ├── SHA256SUMS                     [S6]
+│   │       │   ├── task-packet.md                 [S6]
+│   │       │   ├── task-packet.sha256             [S6]
+│   │       │   ├── validate-packet.py             [S6]
+│   │       │   └── validation-results.json        [S6]
+│   │       ├── 20260819T005412Z-stage5b-github-control-plane/ [S5B canonical attempt; safe-stop evidence committed at the checkpoint baseline; packet and contract bundles and absence observation S6]
+│   │       │   ├── contract/                      [S6 — Stage 5B contract 1.3.0 bundle]
+│   │       │   │   ├── contract.md                [S6]
+│   │       │   │   ├── execution-state.schema.yaml [S6]
+│   │       │   │   ├── path-manifest.yaml         [S6]
+│   │       │   │   ├── SHA256SUMS                 [S6]
+│   │       │   │   ├── validate-contract.py       [S6]
+│   │       │   │   └── validation-results.json    [S6]
+│   │       │   ├── packet/                        [S6 — canonical Stage 5B packet and uncountersigned envelope]
+│   │       │   │   ├── execution-state.schema.yaml [S6]
+│   │       │   │   ├── owner-authorization.sha256 [S6]
+│   │       │   │   ├── owner-authorization.yaml   [S6]
+│   │       │   │   ├── path-manifest.yaml         [S6]
+│   │       │   │   ├── SHA256SUMS                 [S6]
+│   │       │   │   ├── task-packet.md             [S6]
+│   │       │   │   ├── task-packet.sha256         [S6]
+│   │       │   │   ├── validate-packet.py         [S6]
+│   │       │   │   └── validation-results.json    [S6]
+│   │       │   ├── execution-state-absence-observation-listing.txt [S6 — supporting listing capture]
+│   │       │   ├── execution-state-absence-observation.yaml [S6 — result NO EXECUTION EVIDENCE OBSERVED]
+│   │       │   ├── github-readonly-observations.json [S5B checkpoint]
+│   │       │   ├── import-manifest.yaml           [S6]
+│   │       │   ├── local-control-plane-state.txt  [S5B checkpoint]
+│   │       │   └── manifest.yaml                  [S5B checkpoint]
+│   │       ├── 20260819T020910Z-stage5b-deferred-checkpoint/ [S5B deferred-checkpoint evidence; committed at the checkpoint baseline]
+│   │       └── 20260819T153922Z-stage6-local-closure/ [S6 — this attempt's evidence plane]
+│   │           ├── findings-disposition.yaml      [S6]
+│   │           ├── frozen-baseline-inventory.yaml [S6]
+│   │           ├── import-manifest.yaml           [S6]
+│   │           ├── provenance-verification.txt    [S6]
+│   │           ├── registry-verification.txt      [S6]
+│   │           ├── stage5b-controls-verification.txt [S6]
+│   │           └── validation-results.txt         [S6]
 │   ├── hxs-1/                                     [S4 governed-empty]
 │   ├── hxs-2/                                     [S4 governed-empty]
 │   ├── hxs-3/                                     [S4 governed-empty]
@@ -84,11 +170,14 @@ appear in either plane.
 │   │   ├── hx-sd-ci-001-cicd-process-standard.md  [S5 — adopted HX-SD-CI-001 v2.4]
 │   │   └── hx-sd-ci-001-owner-approval.yaml       [S5 — detached owner approval]
 │   ├── operations/
+│   │   ├── exceptions/                            [S6 — operational exceptions plane (D-8)]
+│   │   │   └── ghost-protocol-operational-exception.yaml [S6 — ratified Ghost Protocol exception record; effective only after Tessa's scoped validation and final owner acceptance]
 │   │   └── ollama/
 │   │       └── hxs-4-audit-charter.md             [S2]
 │   ├── policy/
 │   │   ├── agent-execution-and-reporting.md       [S2]
 │   │   ├── agent-operating-model.md               [S1]
+│   │   ├── ghost-protocol-autonomous-execution-standard.md [S6 — Ghost Protocol Autonomous Execution Standard (D-8)]
 │   │   ├── repository-identity.md                 [S1]
 │   │   └── tessa-independent-validation-methodology.md [S2]
 │   ├── provenance/
@@ -97,6 +186,7 @@ appear in either plane.
 │   │   ├── agent-catalog.yaml                     [S2]
 │   │   ├── agent-operating-model.json             [S1]
 │   │   ├── ci-control-registry.yaml               [S5]
+│   │   ├── document-registry.yaml                 [S6 — governed foundation document inventory (D-10)]
 │   │   └── risk-register.yaml                     [S5]
 │   └── reports/
 │       └── agent-runs/                            [S4]
@@ -107,7 +197,11 @@ appear in either plane.
 │           ├── craig-ollama/                      [S4]
 │           ├── quincy-model-portfolio/            [S4]
 │           ├── tessa-independent-validation/      [S4]
-│           └── hx-bootstrap-implementer/          [S4 dir; Stage 3, amendment, two blocked Stage 4 attempts, and current Stage 4 attempt recorded S4; bootstrap attempt S6]
+│           └── hx-bootstrap-implementer/          [S4 dir; Stage 3, amendment, two blocked Stage 4 attempts, and Stage 4 final attempt recorded S4; Stage 5A, Stage 5B safe-stop, and Stage 5B deferred-checkpoint records S5; Stage 6 attempt recorded S6]
+│               └── 20260819T153922Z-stage6-local-closure/ [S6 — Stage 6 report bundle]
+│                   ├── library-read-receipt.yaml  [S6]
+│                   ├── manifest.yaml              [S6]
+│                   └── report.md                  [S6]
 ├── knowledge/                                     [S2]
 │   └── instructions.md                            [S2]
 ├── library/                                       [S3]
@@ -202,6 +296,11 @@ validation (ADR-0002).
 All Stage 5 additions in the tree above are classified as Foundation Stage 5
 CI/CD implementation paths. This amendment authorizes repository structure only. It does not claim CI execution, GitHub enforcement, CodeRabbit operation, deployment authority, or independent validation.
 
+All Stage 6 additions in the tree above are classified as Foundation Stage 6
+closure paths. This amendment authorizes repository structure only. It does
+not claim remote enforcement, publication, deployment, Ghost Protocol
+effectiveness, or independent validation.
+
 ## Requirements
 
 | ID | Requirement | Implemented by |
@@ -248,6 +347,20 @@ CI/CD implementation paths. This amendment authorizes repository structure only.
   unverified. Deployment to HXS model servers has not begun.
 - The repository foundation executes its six-stage plan; each stage closes
   with an owner-reviewed execution report.
+- Stage 5B (GitHub control-plane enforcement) is STOPPED — DEFERRED BY OWNER
+  WITH VERIFIED BLOCKERS (VB-1 public visibility conflict; VB-2 ruleset
+  20167729 does not exist; VB-3 token non-expiration, superseded by the
+  owner's 30-day token-lifetime change). The Stage 5B deferred outcome — the
+  safe-stop bundle, the deferred-checkpoint bundle, the D-9 registry
+  correction, the backlog records, and report-index entries seven and
+  eight — is committed at checkpoint commit
+  `bb671470989452eca26920b831dd395ba0cea6af`, recorded here as the Stage 5B
+  deferred-outcome record and the only authorized Stage 6 baseline (D-6,
+  D-7). Requirements depending on remote enforcement — GitHub CI
+  enforcement, CodeRabbit production activation, branch protection and
+  required-check binding, and remote repository acceptance — are unmet; no
+  repository artifact may claim otherwise. The hard guard stands: nothing
+  may be pushed while Hana-X-AI/HX-Ai-Platform remains public.
 
 ## Stage Model
 
@@ -256,9 +369,9 @@ CI/CD implementation paths. This amendment authorizes repository structure only.
 | Stage 1 | Canonical structure, root controls, five-file reconciliation | Approved 2026-08-18; execution report pending review |
 | Stage 2 | Governance, permanent agent contracts, and host boundaries | Accepted for progression — independent validation pending |
 | Stage 3 | Governed local-library population | Owner-accepted for progression; corrective amendment accepted at `5d16c0885300b28d0272310b5e605d43ddc9eea5`; Tessa validation pending |
-| Stage 4 | Reporting, evidence, receipts, and specification templates | In execution under contract 1.2.0 |
-| Stage 5 | Deterministic repository validator | Requires separate owner approval |
-| Stage 6 | Bootstrap report and independent-validation handoff | Requires separate owner approval |
+| Stage 4 | Reporting, evidence, receipts, and specification templates | Executed and committed (attempt 20260818T171623Z-stage4-reporting-evidence-templates, contract 1.2.0); Tessa independent validation pending |
+| Stage 5 | Deterministic repository validator | Stage 5A executed and committed (attempt 20260818T220522Z-stage5a-cicd-implementation, contract 1.1.0); Stage 5B STOPPED — DEFERRED BY OWNER WITH VERIFIED BLOCKERS (attempt 20260819T005412Z-stage5b-github-control-plane); the deferred outcome is committed at checkpoint commit `bb671470989452eca26920b831dd395ba0cea6af` (D-6, D-7); requirements depending on remote enforcement are unmet |
+| Stage 6 | Bootstrap report and independent-validation handoff | In execution under contract 1.3.0 (attempt 20260819T153922Z-stage6-local-closure) against the Stage 5B deferred-outcome checkpoint baseline |
 
 ## Acceptance Criteria
 
@@ -349,3 +462,4 @@ CI/CD implementation paths. This amendment authorizes repository structure only.
 | 2026-08-18 | 1.9.0 | Stage 2 implementer verification: PASS; Stage 2 accepted for progression by the owner; independent Kimi/Tessa validation pending; Stage 3 not authorized. |
 | 2026-08-18 | 1.10.0 | Stage 4 executed under contract 1.2.0: Stage 3 acceptance, erratum 2.1.2, and the schema-generalization corrective amendment recorded; Stage 4 attempts r2 and r3 recorded as BLOCKED with zero repository mutation; Tessa independent validation pending. |
 | 2026-08-18 | 1.11.0 | Stage 5A specification amendment: the authoritative tree admits the approved Stage 5 CI/CD implementation paths, classified as Foundation Stage 5 CI/CD implementation paths, with no new top-level directory (D-1; manifest subordinate to this specification). The adopted standard HX-SD-CI-001 v2.4 is recorded with SHA-256 `512238163a1a3b2fa2d403dc187c303d294b993615424fe30f7e7a0c8811d67e`. Owner decisions D-1 through D-5 are incorporated: sequenced sub-phase 5A.0 gating 5A.1 (D-1); Internal/Private profile with Public/OSS NOT APPLICABLE on purpose grounds and fail-closed 5B visibility verification (D-2); 5A independent of `gh` with 5B authorization-blocked (D-3); Tessa validation after Stage 6 only (D-4); four registered first-party check names with only `hx-aggregate-gate` proposed as required (D-5). |
+| 2026-08-19 | 1.12.0 | Stage 6 specification amendment under contract 1.3.0: the authoritative tree admits the Foundation Stage 6 closure paths declared in the path manifest — the document registry (D-10), the Ghost Protocol operational-exception record with the new `governance/operations/exceptions/` plane (D-8), the Autonomous Execution Standard, the imported external-evidence paths including the findings import beneath the originating attempt's evidence directory, and this attempt's report and evidence paths — with no new top-level directory. The stale status frontmatter and Stage Model are corrected: Stage 4 and Stage 5A are executed and committed; Stage 5B is recorded STOPPED — DEFERRED BY OWNER WITH VERIFIED BLOCKERS; requirements depending on remote enforcement are recorded unmet; checkpoint commit `bb671470989452eca26920b831dd395ba0cea6af` is recorded as the Stage 5B deferred-outcome record. Owner decisions D-6 through D-11 are incorporated: a separate Stage 5B deferred-outcome checkpoint commit preceding Stage 6, with the frozen Stage 6 commit validated by Tessa and the two commits never combined (D-6); the checkpoint commit as the only authorized Stage 6 baseline (D-7); the Ghost Protocol definition supplied verbatim by the owner (D-8); the desired Internal/Private profile with the observed public state recorded VERIFIED NONCONFORMING and publication_permitted false (D-9); the document registry retained in Stage 6 scope (D-10); the Stage 6 implementation route Kimi K3 and the Tessa route native Anthropic Opus 5 with 1M context in an entirely new session validating only the frozen Stage 6 commit (D-11). |

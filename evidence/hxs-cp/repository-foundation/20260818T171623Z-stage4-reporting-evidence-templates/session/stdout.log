@@ -1,0 +1,99 @@
+# COMPLETION RESPONSE — TERMINAL STATE: `COMPLETE`
+
+Task packet SHA-256 (from `task-packet.sha256`): `7abe68067a80e743a9666c075eaa91e175b435cb7984000c8a63e414728bad06`
+
+## 1. Preflight evidence — ALL PASS
+
+- Envelope `owner-authorization.yaml` verifies against its sidecar (`b62b79945b89871341562f70aee14658e3058226f63aaec9052bb58d933541b4`); every field matches the packet: contract revision `1.2.0`, task ID, operational baseline, packet SHA-256, permission mode `auto`, owner, approval timestamp, scope, prohibited scope, approval statement.
+- `task-packet.sha256` verifies: `7abe6806…bad06` ✓
+- `path-manifest.yaml` = `9001ea70ae7c618d7076937354a9cc2c75b8832593d90277af4dc26f818e2b6b` ✓
+- `HEAD` = `5d16c0885300b28d0272310b5e605d43ddc9eea5`, tree clean at entry, branch `bootstrap/repository-foundation` ✓
+- `library/` = 57 tracked files; `evidence/`, `governance/reports/`, `specs/_template/`, `tests/` all absent at entry ✓
+- Four corrected schema digests match ✓
+- **All 32 import source paths independently re-hashed against recorded `byte_sha256`: 0 failures** ✓
+- `validate-packet.py` re-run by this attempt: **16/16 assertions PASS, exit 0** ✓
+
+## 2. Created path inventory — `derived_counts` quoted and reproduced
+
+`derived_counts` (from `path-manifest.yaml`): `new_repository_files: 63`, `new_repository_directories: 33`, `imported_external_artifacts: 32`, `tracked_modifications: 1`. **Recomputed from the manifest path set: 63 / 33 / 32 / 1 — reproduce exactly.** Path set bijective both ways (C03): no undeclared path, no missing declared path.
+
+## 3. Import reconciliation — 32/32 artifacts
+
+All 32 artifacts copied byte-identically and verified by full SHA-256 against `imports[].byte_sha256` after copy and again at final verification (C06). Full source/destination/digest/byte-count mapping is in the four `import-manifest.yaml` files: E (Stage 3: 10), G (amendment: 10), I (r2: 6), K (r3: 6) — 32/32 mapped bijectively (C07).
+
+## 4. Mode-normalization record (pre/post digests)
+
+- Stage 3 captures (`…/20260818T101138Z-stage3-library-population/session/`): `stdout.log`, `stderr.log`, `exit-code.txt` — `0o664 → 0o600`; session directory `0o775 → 0o700`. All three digests unchanged by `chmod` (verified pre/post: `6549235e…`, `158b5519…`, `418a5c17…`).
+- r2/r3 captures: asserted `0o600` (source modes preserved), **no change**; digests verified. r2/r3 session directories set `0o700` for consistency with the evidence-plane README.
+
+## 5. Post-import canonical-state fields as written
+
+In every `import-manifest.yaml` and in `index.yaml` (4 blocks): `canonical_retained_copy` (repository destination), `embedded_manifest_state: historical`, `external_provisional_copy: retained`, `supersession: none`. Historical embedded state (`canonical_report_plane: false` in the Stage 3 manifest) preserved verbatim — not edited, annotated, or contradicted in place (C09/C11).
+
+## 6. Anchor results A1–A6
+
+Match count exactly 1 for all six **before** writing ✓. Replacements applied and verified: A1, A2, A3, A5, A6 old anchors now occur 0 times; A4 append semantics — the 1.9.0 changelog row retained verbatim (count still 1) with row 1.10.0 appended after it, recording Stage 3 acceptance, erratum 2.1.2, the amendment, the two BLOCKED attempts, and this execution. `git diff` shows exactly the six intended changes (C24).
+
+## 7. Acceptance checks C01–C30
+
+**30/30 PASS** (final run on final state, exit 0): C01✓ C02✓ C03✓ C04✓ C05✓ C06✓ C07✓ C08✓ C09✓ C10✓ (4/4 canonical digests reproduce) C11✓ C12✓ C13✓ (entry 5 = `COMPLETE`, actual) C14✓ C15✓ C16✓ C17✓ C18✓ C19✓ C20✓ (manifest canonical `063d6967…`) C21✓ C22✓ C23✓ C24✓ C25✓ C26✓ C27✓ C28✓ C29✓ C30✓
+
+## 8. Library Read Receipt
+
+Path: `governance/reports/agent-runs/hx-bootstrap-implementer/20260818T171623Z-stage4-reporting-evidence-templates/library-read-receipt.yaml`. Canonical digest: `76c2854e84debdd986f087e4608e7699ebe07c6bca74f90eb553a2ba619842c9` (byte `28ec5779…`). `mode: full-gate`, `sequencing_exception: none`, validates against the corrected schema, distinct from every prior receipt. Libraries selected: **bash-ssh** (orchestration baseline for file/mode work), **claude-code** (session harness), **deepseek** (executing provider). Not applicable: ubuntu-server, nvidia-cuda, ollama, qwen (no host/GPU/runtime/model work), kimi (not this attempt's provider). All three selected libraries are metadata-only; retention boundaries verified.
+
+## 9. This attempt's report bundle
+
+- `…/20260818T171623Z-stage4-reporting-evidence-templates/report.md`
+- `…/manifest.yaml` — canonical digest `063d6967155936984c8979c8c363bde2c3ca04b4bfefbc944e38bd7c9921a656` (`manifest_sha256` excluded; round-trip verified)
+- `…/library-read-receipt.yaml` — canonical `76c2854e…` (above)
+
+## 10. All five `index.yaml` entries as written
+
+1. `20260818T101138Z-stage3-library-population` — stage `'3'`, contract 2.1.1, packet `65e4fb0d…`, `COMPLETE`, receipt present, erratum `689537ed…` recorded
+2. `20260818T124500Z-stage3-schema-generalization` — stage `'3 corrective'`, contract 1.0.1, no packet (approved contract), `COMPLETE`, receipt present, `schema-supersession.yaml` additive
+3. `…-templates-r2` — stage `'4'`, contract 1.0.2, packet `1f920f65…`, `BLOCKED`, receipt **absent — cause recorded**
+4. `…-templates-r3` — stage `'4'`, contract 1.1.0, packet `3de0d61f…`, `BLOCKED`, receipt **absent — cause recorded**
+5. `20260818T171623Z-stage4-reporting-evidence-templates` — stage `'4'`, contract 1.2.0, packet `7abe6806…`, **`COMPLETE` (actual terminal state)**, receipt present, canonical `76c2854e…`
+
+All entries: agent `hx-bootstrap-implementer`, `Tessa independent validation pending`. Packets r1 and r3 are recorded as prohibited non-entries. No entry claims independent validation or final acceptance.
+
+## 11. BLOCKED bundles
+
+- `…/20260818T115121Z-stage4-reporting-evidence-templates-r2/report.md` (`2033b74a…`) + `manifest.yaml` — cause (receipt schema pinned Stage 3 `const`s; BLOCKED at gate step 4), zero mutation, no rollback, corrected by the amendment. **No receipt exists and none can: the attempt blocked because it could not produce a valid receipt; the absence is the evidence** — stated in both files.
+- `…/20260818T115121Z-stage4-reporting-evidence-templates-r3/report.md` (`4142a229…`) + `manifest.yaml` — cause (BF-1–BF-6 internal packet defects), zero mutation, no rollback, findings accepted, 1.2.0 supersedes. **No receipt exists and none can: the attempt blocked at preflight before any receipt-producing step** — stated in both files.
+
+## 12. External evidence references (this attempt's manifest.yaml)
+
+Hashed, stable, `retention: external; pending Stage 6 bootstrap import`: `task-packet.md` `7abe6806…`, `task-packet.sha256` `77d0a6ec…`, `path-manifest.yaml` `9001ea70…`, `validate-packet.py` `9582cc40…`, `owner-authorization.yaml` `b62b7994…`, `owner-authorization.sha256` `e956d604…`. Session captures (`session-capture/20260818T171623Z-stage4-reporting-evidence-templates/{stdout,stderr,exit-code}.txt`): paths recorded, digests **deferred to Stage 6 import** with the stated reason (captures are still being written while this attempt runs; a digest recorded now would not reproduce).
+
+## 13. Exact git status
+
+`HEAD` = `5d16c0885300b28d0272310b5e605d43ddc9eea5`; **zero staged**; **zero new commits**; tracked modifications: 1 (`specs/repository-foundation/spec.md`); untracked: 57 files shown (all inside the manifest path set), plus 6 declared session `*.log` files invisible to plain `git status` because the Stage 1 `.gitignore` ignores `*.log` — recorded as a finding for the owner (checkpoint commit will need `git add -f` or a `.gitignore` decision; both outside this attempt's authority).
+
+## 14. External copies — existence and hash re-verification
+
+All 32 import sources re-hashed and matching; the 5 stable external artifacts of this attempt re-hashed and matching; provenance files for packets r1 and r3 exist. **Nothing deleted.**
+
+## 15. No predecessor packet read or followed as instruction
+
+Confirmed. Packets r1–r4 treated as historical provenance and import evidence only; the executed r2/r4 packets were read solely as source material to author the canonical BLOCKED reports mandated by section 5 (C28).
+
+## 16. Stage 3 receipt F1 staging paths
+
+Confirmed unmodified: the imported receipt is byte-identical to source and retains its `/tmp/hx3-acq/` staging paths verbatim (C29).
+
+## 17. Exceptions, blocked items, unresolved findings
+
+- Git-ignore finding for the six session `*.log` files (above).
+- No root cause asserted for the `claude-code:unrecognized_model` stderr lines (preserved verbatim; requires a separately authorized controlled test).
+- Blocked-attempt and amendment run timestamps not recorded in their artifacts; index entries state this explicitly (null + `time_source`).
+- Tessa independent validation remains pending throughout — not claimed anywhere.
+
+## 18. Confirmations
+
+No commit, push, merge, or remote change. No host contact (HXS-1–4). No installation or deployment. **No rollback performed** (packet section 11 was never executed; it requires separate owner authorization). No recursive self-import. No Stage 5 or Stage 6 work (`tests/` absent). Checkpoint commit not authorized and not performed.
+
+---
+
+**Terminal state: `COMPLETE`** — implementer-level structural result only; not independent validation, not final acceptance. Next action: owner review → separately authorized Tessa independent validation → Stage 5 approval.

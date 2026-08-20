@@ -1,0 +1,892 @@
+schema: document-registry@1
+created_by_attempt: 20260819T153922Z-stage6-local-closure
+created_utc: '2026-08-19T18:42:36Z'
+authority: 'owner decision D-10 (APPROVED 2026-08-19; Stage 6 contract 1.3.0 section 12): a complete, governed inventory of foundation
+  directives, policies, specifications, registries, reports, evidence, and operational exceptions'
+digest_policy: 'This registry carries paths, classes, owning planes, authorities, statuses, and supersession state. It carries no digests
+  of Stage 6 bundle artifacts — those digests live in the 6.7 frozen-baseline inventory, so this registry cannot become self-referential.
+  Repository-retained documents carry no digests at all: Git object identity at the frozen baseline is their integrity record. External-only
+  documents are inventoried with retention: external and their digests. The attempt''s live execution-state control is mutable during
+  execution and is deliberately not inventoried; its final state is pinned externally by phase 6.8.'
+documents:
+- path: governance/directives/README.md
+  class: plane-readme
+  owning_plane: governance/directives/
+  authority: owner direction recorded in FOUNDATION-0001 and the decisions file
+  status: active
+  supersession: none
+  retention: repository
+- path: governance/directives/hx-sd-001-ollama-default-runtime.md
+  class: directive
+  owning_plane: governance/directives/
+  authority: owner standing directive HX-SD-001 (Stage 2)
+  status: active
+  supersession: none
+  retention: repository
+- path: governance/directives/hx-sd-002-bash-ssh-orchestration-baseline.md
+  class: directive
+  owning_plane: governance/directives/
+  authority: owner standing directive HX-SD-002 (Stage 2)
+  status: active
+  supersession: none
+  retention: repository
+- path: governance/directives/hx-sd-003-universal-library-read-gate.md
+  class: directive
+  owning_plane: governance/directives/
+  authority: owner standing directive HX-SD-003 (Stage 2)
+  status: active
+  supersession: none
+  retention: repository
+- path: governance/directives/hx-sd-004-retained-evidence-and-report-out.md
+  class: directive
+  owning_plane: governance/directives/
+  authority: owner standing directive HX-SD-004 (Stage 2)
+  status: active
+  supersession: none
+  retention: repository
+- path: governance/directives/hx-sd-005-independent-validation.md
+  class: directive
+  owning_plane: governance/directives/
+  authority: owner standing directive HX-SD-005 (Stage 2)
+  status: active
+  supersession: none
+  retention: repository
+- path: governance/directives/hx-sd-006-agent-work-exchange-standard.md
+  class: directive
+  owning_plane: governance/directives/
+  authority: owner standing directive HX-SD-006 (Stage 2)
+  status: active
+  supersession: none
+  retention: repository
+- path: governance/directives/hx-sd-ci-001-cicd-process-standard.md
+  class: directive
+  owning_plane: governance/directives/
+  authority: HX-SD-CI-001 v2.4 adopted in Stage 5A with detached owner approval (spec change history 1.11.0)
+  status: active
+  supersession: none
+  retention: repository
+- path: governance/directives/hx-sd-ci-001-owner-approval.yaml
+  class: directive
+  owning_plane: governance/directives/
+  authority: detached owner approval of HX-SD-CI-001 v2.4 (Stage 5A)
+  status: active
+  supersession: none
+  retention: repository
+- path: governance/policy/agent-operating-model.md
+  class: policy
+  owning_plane: governance/policy/
+  authority: owner direction (Stage 1)
+  status: active
+  supersession: none
+  retention: repository
+- path: governance/policy/repository-identity.md
+  class: policy
+  owning_plane: governance/policy/
+  authority: owner direction (Stage 1); ADR-0001
+  status: active
+  supersession: none
+  retention: repository
+- path: governance/policy/agent-execution-and-reporting.md
+  class: policy
+  owning_plane: governance/policy/
+  authority: owner direction (Stage 2); HX-SD-003, HX-SD-004
+  status: active
+  supersession: none
+  retention: repository
+- path: governance/policy/tessa-independent-validation-methodology.md
+  class: policy
+  owning_plane: governance/policy/
+  authority: owner direction (Stage 2); ADR-0003, HX-SD-005
+  status: active
+  supersession: none
+  retention: repository
+- path: governance/policy/ghost-protocol-autonomous-execution-standard.md
+  class: policy
+  owning_plane: governance/policy/
+  authority: owner decision D-8 (DECIDED 2026-08-19); materialized Stage 6 phase 6.6
+  status: active; governs only work under the ratified operational exception, whose effectiveness conditions the exception record states
+  supersession: none
+  retention: repository
+- path: specs/repository-foundation/spec.md
+  class: specification
+  owning_plane: specs/repository-foundation/
+  authority: ratified specification FOUNDATION-0001; amended under owner-approved stage contracts
+  status: in execution — Stage 6 of 6 under contract 1.3.0; change history 1.12.0
+  supersession: none
+  retention: repository
+- path: specs/README.md
+  class: plane-readme
+  owning_plane: specs/
+  authority: owner direction recorded in FOUNDATION-0001 and the decisions file
+  status: active
+  supersession: none
+  retention: repository
+- path: specs/_template/spec.md
+  class: specification
+  owning_plane: specs/_template/
+  authority: owner direction (Stage 4); specification template set
+  status: active
+  supersession: none
+  retention: repository
+- path: specs/_template/tasks.md
+  class: specification
+  owning_plane: specs/_template/
+  authority: owner direction (Stage 4); specification template set
+  status: active
+  supersession: none
+  retention: repository
+- path: specs/_template/runbook.md
+  class: specification
+  owning_plane: specs/_template/
+  authority: owner direction (Stage 4); specification template set
+  status: active
+  supersession: none
+  retention: repository
+- path: specs/_template/acceptance.md
+  class: specification
+  owning_plane: specs/_template/
+  authority: owner direction (Stage 4); specification template set
+  status: active
+  supersession: none
+  retention: repository
+- path: specs/_template/evidence-handoff.md
+  class: specification
+  owning_plane: specs/_template/
+  authority: owner direction (Stage 4); specification template set
+  status: active
+  supersession: none
+  retention: repository
+- path: specs/_template/tech-library-entry.md
+  class: specification
+  owning_plane: specs/_template/
+  authority: owner direction (Stage 4); specification template set
+  status: active
+  supersession: none
+  retention: repository
+- path: governance/registries/agent-catalog.yaml
+  class: registry
+  owning_plane: governance/registries/
+  authority: owner direction recorded in FOUNDATION-0001 and the decisions file
+  status: active
+  supersession: none
+  retention: repository
+- path: governance/registries/agent-operating-model.json
+  class: registry
+  owning_plane: governance/registries/
+  authority: owner direction recorded in FOUNDATION-0001 and the decisions file
+  status: active
+  supersession: none
+  retention: repository
+- path: governance/registries/risk-register.yaml
+  class: registry
+  owning_plane: governance/registries/
+  authority: owner direction recorded in FOUNDATION-0001 and the decisions file
+  status: active
+  supersession: none
+  retention: repository
+- path: governance/registries/ci-control-registry.yaml
+  class: registry
+  owning_plane: governance/registries/
+  authority: HX-SD-CI-001 control registry (Stage 5A); carries the owner decision D-9 correction committed at the Stage 5B checkpoint
+    baseline
+  status: active; records observed public visibility as VERIFIED NONCONFORMING with publication_permitted false
+  supersession: none
+  retention: repository
+- path: governance/registries/document-registry.yaml
+  class: registry
+  owning_plane: governance/registries/
+  authority: owner decision D-10 (APPROVED 2026-08-19); created Stage 6 phase 6.3
+  status: active; self-inventory; carries no Stage 6 bundle digests by design
+  supersession: none
+  retention: repository
+- path: governance/reports/agent-runs/README.md
+  class: plane-readme
+  owning_plane: governance/reports/agent-runs/
+  authority: owner direction recorded in FOUNDATION-0001 and the decisions file
+  status: active
+  supersession: none
+  retention: repository
+- path: governance/reports/agent-runs/index.yaml
+  class: report
+  owning_plane: governance/reports/agent-runs/
+  authority: report-index contract (Stage 4, HX-SD-004); header contract_revision policy recorded per the Stage 5A D-B correction
+  status: active; nine attempt entries after Stage 6 closeout
+  supersession: none
+  retention: repository
+- path: governance/reports/agent-runs/hx-meta-agent/README.md
+  class: plane-readme
+  owning_plane: governance/reports/agent-runs/hx-meta-agent/
+  authority: report-plane identity directory readme (Stage 4)
+  status: active
+  supersession: none
+  retention: repository
+- path: governance/reports/agent-runs/owen-ubuntu-platform/README.md
+  class: plane-readme
+  owning_plane: governance/reports/agent-runs/owen-ubuntu-platform/
+  authority: report-plane identity directory readme (Stage 4)
+  status: active
+  supersession: none
+  retention: repository
+- path: governance/reports/agent-runs/craig-ollama/README.md
+  class: plane-readme
+  owning_plane: governance/reports/agent-runs/craig-ollama/
+  authority: report-plane identity directory readme (Stage 4)
+  status: active
+  supersession: none
+  retention: repository
+- path: governance/reports/agent-runs/quincy-model-portfolio/README.md
+  class: plane-readme
+  owning_plane: governance/reports/agent-runs/quincy-model-portfolio/
+  authority: report-plane identity directory readme (Stage 4)
+  status: active
+  supersession: none
+  retention: repository
+- path: governance/reports/agent-runs/tessa-independent-validation/README.md
+  class: plane-readme
+  owning_plane: governance/reports/agent-runs/tessa-independent-validation/
+  authority: report-plane identity directory readme (Stage 4)
+  status: active
+  supersession: none
+  retention: repository
+- path: governance/reports/agent-runs/hx-bootstrap-implementer/README.md
+  class: plane-readme
+  owning_plane: governance/reports/agent-runs/hx-bootstrap-implementer/
+  authority: report-plane identity directory readme (Stage 4)
+  status: active
+  supersession: none
+  retention: repository
+- path: governance/reports/agent-runs/hx-bootstrap-implementer/20260818T101138Z-stage3-library-population/
+  class: report
+  owning_plane: governance/reports/agent-runs/hx-bootstrap-implementer/
+  authority: attempt executed under its recorded contract (2.1.1); HX-SD-004 report-out
+  status: implementer_status COMPLETE; Tessa independent validation pending
+  supersession: none
+  retention: repository
+- path: governance/reports/agent-runs/hx-bootstrap-implementer/20260818T124500Z-stage3-schema-generalization/
+  class: report
+  owning_plane: governance/reports/agent-runs/hx-bootstrap-implementer/
+  authority: attempt executed under its recorded contract (1.0.1); HX-SD-004 report-out
+  status: implementer_status COMPLETE; Tessa independent validation pending
+  supersession: none
+  retention: repository
+- path: governance/reports/agent-runs/hx-bootstrap-implementer/20260818T115121Z-stage4-reporting-evidence-templates-r2/
+  class: report
+  owning_plane: governance/reports/agent-runs/hx-bootstrap-implementer/
+  authority: attempt executed under its recorded contract (1.0.2); HX-SD-004 report-out
+  status: implementer_status BLOCKED; Tessa independent validation pending
+  supersession: blocked-attempt record; the receipt-schema const defect that blocked it was corrected by 20260818T124500Z-stage3-schema-generalization;
+    the stage completed under 20260818T171623Z-stage4-reporting-evidence-templates
+  retention: repository
+- path: governance/reports/agent-runs/hx-bootstrap-implementer/20260818T115121Z-stage4-reporting-evidence-templates-r3/
+  class: report
+  owning_plane: governance/reports/agent-runs/hx-bootstrap-implementer/
+  authority: attempt executed under its recorded contract (1.1.0); HX-SD-004 report-out
+  status: implementer_status BLOCKED; Tessa independent validation pending
+  supersession: blocked-attempt record; its packet defects (BF-1 through BF-6) were superseded by contract 1.2.0; the stage completed
+    under 20260818T171623Z-stage4-reporting-evidence-templates
+  retention: repository
+- path: governance/reports/agent-runs/hx-bootstrap-implementer/20260818T171623Z-stage4-reporting-evidence-templates/
+  class: report
+  owning_plane: governance/reports/agent-runs/hx-bootstrap-implementer/
+  authority: attempt executed under its recorded contract (1.2.0); HX-SD-004 report-out
+  status: implementer_status COMPLETE; Tessa independent validation pending
+  supersession: none
+  retention: repository
+- path: governance/reports/agent-runs/hx-bootstrap-implementer/20260818T220522Z-stage5a-cicd-implementation/
+  class: report
+  owning_plane: governance/reports/agent-runs/hx-bootstrap-implementer/
+  authority: attempt executed under its recorded contract (1.1.0); HX-SD-004 report-out
+  status: implementer_status COMPLETE; Tessa independent validation pending
+  supersession: none
+  retention: repository
+- path: governance/reports/agent-runs/hx-bootstrap-implementer/20260819T005412Z-stage5b-github-control-plane/
+  class: report
+  owning_plane: governance/reports/agent-runs/hx-bootstrap-implementer/
+  authority: attempt executed under its recorded contract (1.3.0); HX-SD-004 report-out
+  status: implementer_status STOPPED; Tessa independent validation pending
+  supersession: superseded predecessor packet 20260819T001414Z-stage5b-github-control-plane retained unmodified in the evidence plane;
+    stage deferred outcome committed at the checkpoint baseline
+  retention: repository
+- path: governance/reports/agent-runs/hx-bootstrap-implementer/20260819T020910Z-stage5b-deferred-checkpoint/
+  class: report
+  owning_plane: governance/reports/agent-runs/hx-bootstrap-implementer/
+  authority: attempt executed under its recorded contract (1.3.0); HX-SD-004 report-out
+  status: implementer_status COMPLETE; Tessa independent validation pending - after the frozen Stage 6 commit only (D-4, D-6)
+  supersession: none
+  retention: repository
+- path: governance/reports/agent-runs/hx-bootstrap-implementer/20260819T153922Z-stage6-local-closure/
+  class: report
+  owning_plane: governance/reports/agent-runs/hx-bootstrap-implementer/
+  authority: Stage 6 contract 1.3.0 with countersigned owner authorization (2026-08-19)
+  status: Stage 6 closure attempt report bundle; Tessa independent validation pending (D-4, D-6, D-11)
+  supersession: none
+  retention: repository
+- path: evidence/README.md
+  class: plane-readme
+  owning_plane: evidence/
+  authority: owner direction recorded in FOUNDATION-0001 and the decisions file
+  status: active
+  supersession: none
+  retention: repository
+- path: evidence/hxs-cp/repository-foundation/20260818T101138Z-stage3-library-population/
+  class: evidence
+  owning_plane: evidence/hxs-cp/repository-foundation/
+  authority: HX-SD-004 retained evidence; attempt-shaped directories
+  status: retained; imported Stage 4; reconciled Stage 6 (byte-identical to pinned digests)
+  supersession: none
+  retention: repository
+- path: evidence/hxs-cp/repository-foundation/20260818T115121Z-stage4-reporting-evidence-templates-r2/
+  class: evidence
+  owning_plane: evidence/hxs-cp/repository-foundation/
+  authority: HX-SD-004 retained evidence; attempt-shaped directories
+  status: retained blocked-attempt evidence; reconciled Stage 6
+  supersession: none
+  retention: repository
+- path: evidence/hxs-cp/repository-foundation/20260818T115121Z-stage4-reporting-evidence-templates-r3/
+  class: evidence
+  owning_plane: evidence/hxs-cp/repository-foundation/
+  authority: HX-SD-004 retained evidence; attempt-shaped directories
+  status: retained blocked-attempt evidence; reconciled Stage 6
+  supersession: none
+  retention: repository
+- path: evidence/hxs-cp/repository-foundation/20260818T124500Z-stage3-schema-generalization/
+  class: evidence
+  owning_plane: evidence/hxs-cp/repository-foundation/
+  authority: HX-SD-004 retained evidence; attempt-shaped directories
+  status: retained corrective-amendment evidence; reconciled Stage 6
+  supersession: none
+  retention: repository
+- path: evidence/hxs-cp/repository-foundation/20260818T171623Z-stage4-reporting-evidence-templates/
+  class: evidence
+  owning_plane: evidence/hxs-cp/repository-foundation/
+  authority: HX-SD-004 retained evidence; attempt-shaped directories
+  status: retained; external packet, captures, and findings imported byte-identically Stage 6
+  supersession: none
+  retention: repository
+- path: evidence/hxs-cp/repository-foundation/20260818T220522Z-stage5a-cicd-implementation/
+  class: evidence
+  owning_plane: evidence/hxs-cp/repository-foundation/
+  authority: HX-SD-004 retained evidence; attempt-shaped directories
+  status: retained; external packet, erratum boundary, and captures imported byte-identically Stage 6
+  supersession: none
+  retention: repository
+- path: evidence/hxs-cp/repository-foundation/20260819T005412Z-stage5b-github-control-plane/
+  class: evidence
+  owning_plane: evidence/hxs-cp/repository-foundation/
+  authority: HX-SD-004 retained evidence; attempt-shaped directories
+  status: retained Stage 5B safe-stop evidence (committed at the checkpoint baseline) plus packet/contract bundles and the absence observation
+    imported and authored Stage 6
+  supersession: none
+  retention: repository
+- path: evidence/hxs-cp/repository-foundation/20260819T001414Z-stage5b-github-control-plane/
+  class: evidence
+  owning_plane: evidence/hxs-cp/repository-foundation/
+  authority: HX-SD-004 retained evidence; attempt-shaped directories
+  status: retained superseded Stage 5B contract 1.2.0 packet evidence with i01 invocation captures, imported byte-identically Stage
+    6; supersession recorded in its closure manifest
+  supersession: none
+  retention: repository
+- path: evidence/hxs-cp/repository-foundation/20260819T020910Z-stage5b-deferred-checkpoint/
+  class: evidence
+  owning_plane: evidence/hxs-cp/repository-foundation/
+  authority: HX-SD-004 retained evidence; attempt-shaped directories
+  status: retained Stage 5B deferred-checkpoint evidence (committed at the checkpoint baseline)
+  supersession: none
+  retention: repository
+- path: evidence/hxs-cp/repository-foundation/20260819T153922Z-stage6-local-closure/
+  class: evidence
+  owning_plane: evidence/hxs-cp/repository-foundation/
+  authority: HX-SD-004 retained evidence; attempt-shaped directories
+  status: Stage 6 attempt evidence; import, provenance, registry, controls, findings, inventory, and validation records
+  supersession: none
+  retention: repository
+- path: governance/operations/exceptions/ghost-protocol-operational-exception.yaml
+  class: operational-exception
+  owning_plane: governance/operations/exceptions/
+  authority: owner decision D-8; ratified 2026-08-19 (Stage 6 contract section 7); materialized Stage 6 phase 6.6
+  status: RATIFIED — EFFECTIVE ONLY AFTER TESSA'S SCOPED VALIDATION AND FINAL OWNER ACCEPTANCE
+  supersession: none
+  retention: repository
+- path: governance/decisions/repository-foundation-decisions.md
+  class: governance-record
+  owning_plane: governance/decisions/
+  authority: owner direction recorded in FOUNDATION-0001 and the decisions file
+  status: active; ADR-0001 through ADR-0004 and owner decisions D-6 through D-11
+  supersession: none
+  retention: repository
+- path: governance/backlog.md
+  class: governance-record
+  owning_plane: governance/
+  authority: owner direction recorded in FOUNDATION-0001 and the decisions file
+  status: active; Stage 5B deferral items and Stage 6 findings dispositions (phase 6.5)
+  supersession: none
+  retention: repository
+- path: governance/provenance/source-register.yaml
+  class: governance-record
+  owning_plane: governance/provenance/
+  authority: owner direction fixing the two owner-supplied artifact metadata (Stage 2)
+  status: active
+  supersession: none
+  retention: repository
+- path: governance/operations/ollama/hxs-4-audit-charter.md
+  class: operations-charter
+  owning_plane: governance/operations/ollama/
+  authority: owner addendum (spec change history 1.1.0)
+  status: accepted future mission; not authorized for execution
+  supersession: none
+  retention: repository
+- path: README.md
+  class: governance-record
+  owning_plane: repository root
+  authority: owner direction (Stage 1); asserts canonical identity HX-Ai-Platform
+  status: active
+  supersession: none
+  retention: repository
+- path: platform/README.md
+  class: plane-readme
+  owning_plane: platform/
+  authority: owner direction recorded in FOUNDATION-0001 and the decisions file
+  status: active
+  supersession: none
+  retention: repository
+- path: servers/README.md
+  class: plane-readme
+  owning_plane: servers/
+  authority: owner direction recorded in FOUNDATION-0001 and the decisions file
+  status: active
+  supersession: none
+  retention: repository
+- path: tests/README.md
+  class: plane-readme
+  owning_plane: tests/
+  authority: owner direction recorded in FOUNDATION-0001 and the decisions file
+  status: active
+  supersession: none
+  retention: repository
+- path: library/README.md
+  class: plane-readme
+  owning_plane: library/
+  authority: owner direction recorded in FOUNDATION-0001 and the decisions file
+  status: active
+  supersession: none
+  retention: repository
+- path: AGENTS.md
+  class: agent-instructions
+  owning_plane: repository root
+  authority: owner direction (Stages 1-2); Library Read Gate and report-out chain
+  status: active
+  supersession: none
+  retention: repository
+- path: CLAUDE.md
+  class: agent-instructions
+  owning_plane: repository root
+  authority: owner direction (Stages 1-2); Library Read Gate and report-out chain
+  status: active
+  supersession: none
+  retention: repository
+- path: .claude/AGENTS.md
+  class: agent-instructions
+  owning_plane: .claude/
+  authority: owner direction (Stages 1-2); Library Read Gate and report-out chain
+  status: active
+  supersession: none
+  retention: repository
+- path: governance/AGENTS.md
+  class: agent-instructions
+  owning_plane: governance/
+  authority: owner direction (Stages 1-2); Library Read Gate and report-out chain
+  status: active
+  supersession: none
+  retention: repository
+- path: knowledge/instructions.md
+  class: agent-instructions
+  owning_plane: knowledge/
+  authority: owner direction (Stages 1-2); Library Read Gate and report-out chain
+  status: active
+  supersession: none
+  retention: repository
+- path: .github/copilot-instructions.md
+  class: agent-instructions
+  owning_plane: .github/
+  authority: owner direction (Stages 1-2); Library Read Gate and report-out chain
+  status: active
+  supersession: none
+  retention: repository
+- path: .specify/memory/constitution.md
+  class: agent-instructions
+  owning_plane: .specify/memory/
+  authority: owner direction (Stages 1-2); Library Read Gate and report-out chain
+  status: active
+  supersession: none
+  retention: repository
+- path: .claude/agents/hx-meta-agent.md
+  class: agent-contract
+  owning_plane: .claude/agents/
+  authority: owner-approved permanent roster (Stage 2); ADR-0004
+  status: active
+  supersession: none
+  retention: repository
+- path: .claude/agents/owen-ubuntu-platform.md
+  class: agent-contract
+  owning_plane: .claude/agents/
+  authority: owner-approved permanent roster (Stage 2); ADR-0004
+  status: active
+  supersession: none
+  retention: repository
+- path: .claude/agents/craig-ollama.md
+  class: agent-contract
+  owning_plane: .claude/agents/
+  authority: owner-approved permanent roster (Stage 2); ADR-0004
+  status: active
+  supersession: none
+  retention: repository
+- path: .claude/agents/quincy-model-portfolio.md
+  class: agent-contract
+  owning_plane: .claude/agents/
+  authority: owner-approved permanent roster (Stage 2); ADR-0004
+  status: active
+  supersession: none
+  retention: repository
+- path: .claude/agents/tessa-independent-validation.md
+  class: agent-contract
+  owning_plane: .claude/agents/
+  authority: owner-approved permanent roster (Stage 2); ADR-0004
+  status: active
+  supersession: none
+  retention: repository
+- path: library/catalog/index.yaml
+  class: library-record
+  owning_plane: library/catalog/
+  authority: Stage 3 acquisition controls
+  status: active
+  supersession: none
+  retention: repository
+- path: library/_schemas/library-read-receipt.schema.yaml
+  class: library-record
+  owning_plane: library/_schemas/
+  authority: HX-SD-003 receipt schema; erratum 2.1.2 reading B governs its canonical digest
+  status: active
+  supersession: none
+  retention: repository
+- path: library/technologies/ubuntu-server/
+  class: library
+  owning_plane: library/technologies/
+  authority: Stage 3 acquisition controls; per-library source-lock.yaml pins the acquired content
+  status: populated; content files inventoried by the library source lock, not by this registry
+  supersession: none
+  retention: repository
+- path: library/technologies/nvidia-cuda/
+  class: library
+  owning_plane: library/technologies/
+  authority: Stage 3 acquisition controls; per-library source-lock.yaml pins the acquired content
+  status: populated; content files inventoried by the library source lock, not by this registry
+  supersession: none
+  retention: repository
+- path: library/technologies/ollama/
+  class: library
+  owning_plane: library/technologies/
+  authority: Stage 3 acquisition controls; per-library source-lock.yaml pins the acquired content
+  status: populated; content files inventoried by the library source lock, not by this registry
+  supersession: none
+  retention: repository
+- path: library/technologies/qwen/
+  class: library
+  owning_plane: library/technologies/
+  authority: Stage 3 acquisition controls; per-library source-lock.yaml pins the acquired content
+  status: populated; content files inventoried by the library source lock, not by this registry
+  supersession: none
+  retention: repository
+- path: library/technologies/claude-code/
+  class: library
+  owning_plane: library/technologies/
+  authority: Stage 3 acquisition controls; per-library source-lock.yaml pins the acquired content
+  status: populated; content files inventoried by the library source lock, not by this registry
+  supersession: none
+  retention: repository
+- path: library/technologies/kimi/
+  class: library
+  owning_plane: library/technologies/
+  authority: Stage 3 acquisition controls; per-library source-lock.yaml pins the acquired content
+  status: populated; content files inventoried by the library source lock, not by this registry
+  supersession: none
+  retention: repository
+- path: library/technologies/deepseek/
+  class: library
+  owning_plane: library/technologies/
+  authority: Stage 3 acquisition controls; per-library source-lock.yaml pins the acquired content
+  status: populated; content files inventoried by the library source lock, not by this registry
+  supersession: none
+  retention: repository
+external_documents:
+- path: task-packets/20260818T220522Z-stage5a-cicd-implementation/SHA256SUMS.tmp
+  class: external-provenance
+  owning_plane: external state root /home/hxsa/.local/state/hx-ai-platform
+  authority: owner direction; preserved unchanged externally
+  status: transient build artifact of the stage5a packet assembly; not evidence
+  supersession: see note
+  retention: external
+  sha256: c1164f60ac30f1847b51915ea23deaddb2f3e5999d280a2259134d8498468c00
+- path: task-packets/20260818T115121Z-stage4-reporting-evidence-templates
+  class: external-provenance
+  owning_plane: external state root /home/hxsa/.local/state/hx-ai-platform
+  authority: owner direction; preserved unchanged externally
+  status: stage4 r1 packet never executed; provenance-only per the report index prohibited_non_entries
+  supersession: see note
+  retention: external
+  sha256: 028d73e56e197a73acddf4f00d9575467a3d18b7a56f5ea021b9faac871a7b47
+  representative_file: task-packet.md
+- path: task-packets/20260818T115121Z-stage4-reporting-evidence-templates-r3
+  class: external-provenance
+  owning_plane: external state root /home/hxsa/.local/state/hx-ai-platform
+  authority: owner direction; preserved unchanged externally
+  status: stage4 r3 packet never executed (the r3 attempt executed under the r4 packet); provenance-only per the report index prohibited_non_entries
+  supersession: see note
+  retention: external
+  sha256: 3689cc08be3e026130ae695412890efebddd8ba601afbb3d784d74e33b7fb7c9
+  representative_file: task-packet.md
+- path: contracts/20260818T190000Z-stage5-cicd-implementation
+  class: external-provenance
+  owning_plane: external state root /home/hxsa/.local/state/hx-ai-platform
+  authority: owner direction; preserved unchanged externally
+  status: superseded stage5a contract 1.0.0; provenance-only
+  supersession: see note
+  retention: external
+  sha256: 34833120985aaf7595ea930399f23baa78a077d3f475035c15d0764013441968
+  representative_file: contract.md
+- path: contracts/20260818T191500Z-stage5-cicd-implementation-rev1.1.0
+  class: external-provenance
+  owning_plane: external state root /home/hxsa/.local/state/hx-ai-platform
+  authority: owner direction; preserved unchanged externally
+  status: governing stage5a contract 1.1.0; pinned by digest inside the imported executed packet; the bundle itself is provenance-only
+  supersession: see note
+  retention: external
+  sha256: 598d37757ae13ecb3087ab9197b6e8ce14be01110f449e6a56ff1b37900034b9
+  representative_file: contract.md
+- path: contracts/20260818T233000Z-stage5b-github-control-plane
+  class: external-provenance
+  owning_plane: external state root /home/hxsa/.local/state/hx-ai-platform
+  authority: owner direction; preserved unchanged externally
+  status: superseded stage5b contract 1.0.0; provenance-only
+  supersession: see note
+  retention: external
+  sha256: 0bbf530ac5f302a490640d3664c9cd200345d94e8019a56687171872e8e2c7e6
+  representative_file: contract.md
+- path: contracts/20260818T234500Z-stage5b-github-control-plane-rev1.1.0
+  class: external-provenance
+  owning_plane: external state root /home/hxsa/.local/state/hx-ai-platform
+  authority: owner direction; preserved unchanged externally
+  status: superseded stage5b contract 1.1.0; provenance-only
+  supersession: see note
+  retention: external
+  sha256: 1d9b57fd22977f218b8e3ae3d8f82cb8fe61fde201531241082bee96872a7edf
+  representative_file: contract.md
+- path: contracts/20260819T000000Z-stage5b-rev1.2.0
+  class: external-provenance
+  owning_plane: external state root /home/hxsa/.local/state/hx-ai-platform
+  authority: owner direction; preserved unchanged externally
+  status: superseded stage5b contract 1.2.0; its executed-attempt packet is imported; the contract draft is provenance-only
+  supersession: see note
+  retention: external
+  sha256: 98629ef50f08193a3d49fb8f794a9ab5e8759a32ae05d237cd885dd82cc16021
+  representative_file: contract.md
+- path: task-packets/20260818T235503Z-stage5b-github-control-plane
+  class: external-provenance
+  owning_plane: external state root /home/hxsa/.local/state/hx-ai-platform
+  authority: owner direction; preserved unchanged externally
+  status: superseded stage5b packet (contract 1.1.0 era), never executed; provenance-only
+  supersession: see note
+  retention: external
+  sha256: 03664756a846c1bb011b509b1e91fb4617a32e339fc9c4c85c0fc2c8832d8208
+  representative_file: task-packet.md
+- path: contracts/20260819T013500Z-stage6-local-closure
+  class: external-provenance
+  owning_plane: external state root /home/hxsa/.local/state/hx-ai-platform
+  authority: owner direction; preserved unchanged externally
+  status: Stage 6 draft 1.0.0; preserved unchanged externally; recursive self-import prohibited
+  supersession: see note
+  retention: external
+  sha256: c8c688279769286dd0c6b48a9af65c8fdce97fed1e478d9c7e29437d73eb96cf
+  representative_file: contract.md
+- path: contracts/20260819T025645Z-stage6-local-closure-rev1.1.0
+  class: external-provenance
+  owning_plane: external state root /home/hxsa/.local/state/hx-ai-platform
+  authority: owner direction; preserved unchanged externally
+  status: Stage 6 draft 1.1.0; preserved unchanged externally; recursive self-import prohibited
+  supersession: see note
+  retention: external
+  sha256: 8456dec705e3fbeda4cb51ce85aa86b5b56b7fc0357aea8b497aaffa4c68dd96
+  representative_file: contract.md
+- path: executions/20260819T001414Z-stage5b-github-control-plane
+  class: external-provenance
+  owning_plane: external state root /home/hxsa/.local/state/hx-ai-platform
+  authority: owner direction; preserved unchanged externally
+  status: empty directory; not a Git artifact and not importable; recorded by the absence-observation artifact instead
+  supersession: see note
+  retention: external
+  sha256: null
+- path: contracts/20260819T033000Z-stage6-local-closure-rev1.2.0
+  class: external-provenance
+  owning_plane: external state root /home/hxsa/.local/state/hx-ai-platform
+  authority: owner direction; preserved unchanged externally
+  status: Stage 6 draft 1.2.0; its executed attempt stopped BLOCKED on the findings-path boundary defect; preserved unchanged externally
+    per owner direction; recursive self-import prohibited
+  supersession: see note
+  retention: external
+  sha256: 59b7736dd255132e7447ec51f6de7799064957b84691eac58a0517ac864fbe45
+  representative_file: contract.md
+- path: task-packets/20260819T033000Z-stage6-local-closure
+  class: external-provenance
+  owning_plane: external state root /home/hxsa/.local/state/hx-ai-platform
+  authority: owner direction; preserved unchanged externally
+  status: Stage 6 1.2.0 packet with countersigned envelope; executed to preflight and stopped BLOCKED with zero repository mutations;
+    preserved unchanged externally per owner direction; not patched and not resumed; recursive self-import prohibited
+  supersession: see note
+  retention: external
+  sha256: 0e56a806e780223d6a66e360fad61e94f568649d7127eca8103418df484f9065
+  representative_file: task-packet.md
+- path: executions/20260819T033000Z-stage6-local-closure
+  class: external-provenance
+  owning_plane: external state root /home/hxsa/.local/state/hx-ai-platform
+  authority: owner direction; preserved unchanged externally
+  status: BLOCKED 1.2.0 execution state and blocked evidence; preserved unchanged externally per owner direction; not importable as
+    this attempt's execution truth
+  supersession: see note
+  retention: external
+  sha256: e9a6d8f43c576e8514896e36b4dbc11699bec1f64d852381698566ee01cb84cc
+  representative_file: execution-state.yaml
+- path: task-packets/20260819T153922Z-stage6-local-closure/task-packet.md
+  class: authority-record
+  owning_plane: external state root /home/hxsa/.local/state/hx-ai-platform
+  authority: owner direction; preserved unchanged externally
+  status: governing Stage 6 packet bundle (recursive self-import prohibited; remains external)
+  supersession: see note
+  retention: external
+  sha256: 177274a5aac2bffd1276a061e2c9199f5a1c785afbc325cd62277b26d30f98fe
+- path: task-packets/20260819T153922Z-stage6-local-closure/task-packet.sha256
+  class: authority-record
+  owning_plane: external state root /home/hxsa/.local/state/hx-ai-platform
+  authority: owner direction; preserved unchanged externally
+  status: governing Stage 6 packet bundle (recursive self-import prohibited; remains external)
+  supersession: see note
+  retention: external
+  sha256: 24e7a1179515dcb6577e70d7f5375b28895a686fd0b489fd7cf08d9f0180a207
+- path: task-packets/20260819T153922Z-stage6-local-closure/owner-authorization.yaml
+  class: authority-record
+  owning_plane: external state root /home/hxsa/.local/state/hx-ai-platform
+  authority: owner direction; preserved unchanged externally
+  status: governing Stage 6 packet bundle (recursive self-import prohibited; remains external)
+  supersession: see note
+  retention: external
+  sha256: d1f65fdfd3083f4462e7eb459e1e51616c5da0799831d56ff2de390acd5f71ae
+- path: task-packets/20260819T153922Z-stage6-local-closure/owner-authorization.sha256
+  class: authority-record
+  owning_plane: external state root /home/hxsa/.local/state/hx-ai-platform
+  authority: owner direction; preserved unchanged externally
+  status: governing Stage 6 packet bundle (recursive self-import prohibited; remains external)
+  supersession: see note
+  retention: external
+  sha256: 61e9cc6d0e0e6f6899ad27f6d0be32320e6eb637127f9821a0f70564c4b0000b
+- path: task-packets/20260819T153922Z-stage6-local-closure/path-manifest.yaml
+  class: authority-record
+  owning_plane: external state root /home/hxsa/.local/state/hx-ai-platform
+  authority: owner direction; preserved unchanged externally
+  status: governing Stage 6 packet bundle (recursive self-import prohibited; remains external)
+  supersession: see note
+  retention: external
+  sha256: 6b90981a01448127078a6afefc464d50b1d5527c55c2c724189b0c7c82650da5
+- path: task-packets/20260819T153922Z-stage6-local-closure/execution-state.schema.yaml
+  class: authority-record
+  owning_plane: external state root /home/hxsa/.local/state/hx-ai-platform
+  authority: owner direction; preserved unchanged externally
+  status: governing Stage 6 packet bundle (recursive self-import prohibited; remains external)
+  supersession: see note
+  retention: external
+  sha256: d7ec5b44ce64d40aae8fd8094798f54b62d880c7a8611ef6fed51629d4bf2348
+- path: task-packets/20260819T153922Z-stage6-local-closure/SHA256SUMS
+  class: authority-record
+  owning_plane: external state root /home/hxsa/.local/state/hx-ai-platform
+  authority: owner direction; preserved unchanged externally
+  status: governing Stage 6 packet bundle (recursive self-import prohibited; remains external)
+  supersession: see note
+  retention: external
+  sha256: 2a643d2159a3e64c9cf1392610d4963eb07dab3b10154498179755a1debf2977
+- path: task-packets/20260819T153922Z-stage6-local-closure/validate-packet.py
+  class: authority-record
+  owning_plane: external state root /home/hxsa/.local/state/hx-ai-platform
+  authority: owner direction; preserved unchanged externally
+  status: governing Stage 6 packet bundle (recursive self-import prohibited; remains external)
+  supersession: see note
+  retention: external
+  sha256: 74452d9f6f914160ecea5bd30f5b8221b50f23b423e401664a5fb36f7294861d
+- path: task-packets/20260819T153922Z-stage6-local-closure/validation-results.json
+  class: authority-record
+  owning_plane: external state root /home/hxsa/.local/state/hx-ai-platform
+  authority: owner direction; preserved unchanged externally
+  status: governing Stage 6 packet bundle (recursive self-import prohibited; remains external)
+  supersession: see note
+  retention: external
+  sha256: e75429067aa32d030cb88b02fb8f7ed18457ee1321b8cb761346a6fc135a4441
+- path: contracts/20260819T153922Z-stage6-local-closure-rev1.3.0/contract.md
+  class: authority-record
+  owning_plane: external state root /home/hxsa/.local/state/hx-ai-platform
+  authority: owner direction; preserved unchanged externally
+  status: ratified Stage 6 contract 1.3.0 bundle (remains external)
+  supersession: see note
+  retention: external
+  sha256: ff4f72e19bd334047b6f4c5128768fd50d91015bec039a3a42ac8503fd58de89
+- path: contracts/20260819T153922Z-stage6-local-closure-rev1.3.0/path-manifest.yaml
+  class: authority-record
+  owning_plane: external state root /home/hxsa/.local/state/hx-ai-platform
+  authority: owner direction; preserved unchanged externally
+  status: ratified Stage 6 contract 1.3.0 bundle (remains external)
+  supersession: see note
+  retention: external
+  sha256: 6b90981a01448127078a6afefc464d50b1d5527c55c2c724189b0c7c82650da5
+- path: contracts/20260819T153922Z-stage6-local-closure-rev1.3.0/execution-state.schema.yaml
+  class: authority-record
+  owning_plane: external state root /home/hxsa/.local/state/hx-ai-platform
+  authority: owner direction; preserved unchanged externally
+  status: ratified Stage 6 contract 1.3.0 bundle (remains external)
+  supersession: see note
+  retention: external
+  sha256: d7ec5b44ce64d40aae8fd8094798f54b62d880c7a8611ef6fed51629d4bf2348
+- path: contracts/20260819T153922Z-stage6-local-closure-rev1.3.0/SHA256SUMS
+  class: authority-record
+  owning_plane: external state root /home/hxsa/.local/state/hx-ai-platform
+  authority: owner direction; preserved unchanged externally
+  status: ratified Stage 6 contract 1.3.0 bundle (remains external)
+  supersession: see note
+  retention: external
+  sha256: 930f90c18185eabd88c5b78d67f501e2045b22f8575fe01e7adca5dfd29efbb0
+- path: contracts/20260819T153922Z-stage6-local-closure-rev1.3.0/test-results.json
+  class: authority-record
+  owning_plane: external state root /home/hxsa/.local/state/hx-ai-platform
+  authority: owner direction; preserved unchanged externally
+  status: ratified Stage 6 contract 1.3.0 bundle (remains external)
+  supersession: see note
+  retention: external
+  sha256: 5ab77de021cf66ceff8e5fdf3e0251d96df532759718b56aca94fbad45aaf5cb
+- path: contracts/20260819T153922Z-stage6-local-closure-rev1.3.0/test-validate-contract.py
+  class: authority-record
+  owning_plane: external state root /home/hxsa/.local/state/hx-ai-platform
+  authority: owner direction; preserved unchanged externally
+  status: ratified Stage 6 contract 1.3.0 bundle (remains external)
+  supersession: see note
+  retention: external
+  sha256: 79e9ccb5bfd01f1c4a0e98757984d6f3bad45d4b7237e80e6e9bf71a41e71576
+- path: contracts/20260819T153922Z-stage6-local-closure-rev1.3.0/validate-contract.py
+  class: authority-record
+  owning_plane: external state root /home/hxsa/.local/state/hx-ai-platform
+  authority: owner direction; preserved unchanged externally
+  status: ratified Stage 6 contract 1.3.0 bundle (remains external)
+  supersession: see note
+  retention: external
+  sha256: 927028dba78fd6afebc4ed6504e101c0ded4f3a06f7f4c20016af95c9aaf99cf
+- path: contracts/20260819T153922Z-stage6-local-closure-rev1.3.0/validation-results.json
+  class: authority-record
+  owning_plane: external state root /home/hxsa/.local/state/hx-ai-platform
+  authority: owner direction; preserved unchanged externally
+  status: ratified Stage 6 contract 1.3.0 bundle (remains external)
+  supersession: see note
+  retention: external
+  sha256: 1b6eb9dab66bfb68912997100a116822da143b6765cea2492373f4f4569544c4

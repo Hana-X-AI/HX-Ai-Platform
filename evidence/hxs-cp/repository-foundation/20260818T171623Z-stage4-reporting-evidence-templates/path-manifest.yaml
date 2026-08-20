@@ -1,0 +1,294 @@
+schema: stage4-path-manifest@1
+contract_revision: 1.2.0
+attempt_id: 20260818T171623Z-stage4-reporting-evidence-templates
+operational_baseline: 5d16c0885300b28d0272310b5e605d43ddc9eea5
+agent_id: hx-bootstrap-implementer
+authoritative: This manifest is the single canonical source for the Stage 4 path set and all derived counts. No other document
+  may restate a count; all reference this file.
+derived_counts:
+  new_repository_files: 63
+  new_repository_directories: 33
+  imported_external_artifacts: 32
+  tracked_modifications: 1
+tracked_modifications:
+- path: specs/repository-foundation/spec.md
+  anchors:
+  - A1
+  - A2
+  - A3
+  - A4
+  - A5
+  - A6
+provenance_only_not_imported:
+- path: /home/hxsa/.local/state/hx-ai-platform/task-packets/20260818T115121Z-stage4-reporting-evidence-templates/task-packet.md
+  sha256: 028d73e56e197a73acddf4f00d9575467a3d18b7a56f5ea021b9faac871a7b47
+  note: packet r1 - never executed; not an index entry
+- path: /home/hxsa/.local/state/hx-ai-platform/task-packets/20260818T115121Z-stage4-reporting-evidence-templates-r3/task-packet.md
+  sha256: 3689cc08be3e026130ae695412890efebddd8ba601afbb3d784d74e33b7fb7c9
+  note: packet r3 - never executed; not an index entry
+groups:
+  A_report_plane:
+    dirs:
+    - governance/reports
+    - governance/reports/agent-runs
+    - governance/reports/agent-runs/hx-meta-agent
+    - governance/reports/agent-runs/owen-ubuntu-platform
+    - governance/reports/agent-runs/craig-ollama
+    - governance/reports/agent-runs/quincy-model-portfolio
+    - governance/reports/agent-runs/tessa-independent-validation
+    - governance/reports/agent-runs/hx-bootstrap-implementer
+    files:
+    - governance/reports/agent-runs/README.md
+    - governance/reports/agent-runs/index.yaml
+    - governance/reports/agent-runs/hx-meta-agent/README.md
+    - governance/reports/agent-runs/owen-ubuntu-platform/README.md
+    - governance/reports/agent-runs/craig-ollama/README.md
+    - governance/reports/agent-runs/quincy-model-portfolio/README.md
+    - governance/reports/agent-runs/tessa-independent-validation/README.md
+    - governance/reports/agent-runs/hx-bootstrap-implementer/README.md
+  B_evidence_plane:
+    dirs:
+    - evidence
+    - evidence/hxs-cp
+    - evidence/hxs-1
+    - evidence/hxs-2
+    - evidence/hxs-3
+    - evidence/hxs-4
+    files:
+    - evidence/README.md
+    - evidence/hxs-cp/README.md
+    - evidence/hxs-1/README.md
+    - evidence/hxs-2/README.md
+    - evidence/hxs-3/README.md
+    - evidence/hxs-4/README.md
+  C_spec_templates:
+    dirs:
+    - specs/_template
+    files:
+    - specs/_template/spec.md
+    - specs/_template/tasks.md
+    - specs/_template/runbook.md
+    - specs/_template/acceptance.md
+    - specs/_template/evidence-handoff.md
+    - specs/_template/tech-library-entry.md
+  D_s3_report:
+    dirs:
+    - governance/reports/agent-runs/hx-bootstrap-implementer/20260818T101138Z-stage3-library-population
+    files:
+    - governance/reports/agent-runs/hx-bootstrap-implementer/20260818T101138Z-stage3-library-population/report.md
+    - governance/reports/agent-runs/hx-bootstrap-implementer/20260818T101138Z-stage3-library-population/manifest.yaml
+    - governance/reports/agent-runs/hx-bootstrap-implementer/20260818T101138Z-stage3-library-population/library-read-receipt.yaml
+  E_s3_evidence:
+    dirs:
+    - evidence/hxs-cp/repository-foundation
+    - evidence/hxs-cp/repository-foundation/20260818T101138Z-stage3-library-population
+    - evidence/hxs-cp/repository-foundation/20260818T101138Z-stage3-library-population/session
+    files:
+    - evidence/hxs-cp/repository-foundation/20260818T101138Z-stage3-library-population/task-packet.md
+    - evidence/hxs-cp/repository-foundation/20260818T101138Z-stage3-library-population/task-packet.sha256
+    - evidence/hxs-cp/repository-foundation/20260818T101138Z-stage3-library-population/erratum-2.1.2.md
+    - evidence/hxs-cp/repository-foundation/20260818T101138Z-stage3-library-population/erratum-2.1.2.sha256
+    - evidence/hxs-cp/repository-foundation/20260818T101138Z-stage3-library-population/session/stdout.log
+    - evidence/hxs-cp/repository-foundation/20260818T101138Z-stage3-library-population/session/stderr.log
+    - evidence/hxs-cp/repository-foundation/20260818T101138Z-stage3-library-population/session/exit-code.txt
+    - evidence/hxs-cp/repository-foundation/20260818T101138Z-stage3-library-population/import-manifest.yaml
+  F_s3a_report:
+    dirs:
+    - governance/reports/agent-runs/hx-bootstrap-implementer/20260818T124500Z-stage3-schema-generalization
+    files:
+    - governance/reports/agent-runs/hx-bootstrap-implementer/20260818T124500Z-stage3-schema-generalization/report.md
+    - governance/reports/agent-runs/hx-bootstrap-implementer/20260818T124500Z-stage3-schema-generalization/manifest.yaml
+    - governance/reports/agent-runs/hx-bootstrap-implementer/20260818T124500Z-stage3-schema-generalization/library-read-receipt.yaml
+    - governance/reports/agent-runs/hx-bootstrap-implementer/20260818T124500Z-stage3-schema-generalization/schema-supersession.yaml
+  G_s3a_evidence:
+    dirs:
+    - evidence/hxs-cp/repository-foundation/20260818T124500Z-stage3-schema-generalization
+    - evidence/hxs-cp/repository-foundation/20260818T124500Z-stage3-schema-generalization/verification
+    - evidence/hxs-cp/repository-foundation/20260818T124500Z-stage3-schema-generalization/verification/fixtures
+    - evidence/hxs-cp/repository-foundation/20260818T124500Z-stage3-schema-generalization/verification/fixtures/positive
+    - evidence/hxs-cp/repository-foundation/20260818T124500Z-stage3-schema-generalization/verification/fixtures/negative
+    - evidence/hxs-cp/repository-foundation/20260818T124500Z-stage3-schema-generalization/verification/results
+    files:
+    - evidence/hxs-cp/repository-foundation/20260818T124500Z-stage3-schema-generalization/verification/run_tests.py
+    - evidence/hxs-cp/repository-foundation/20260818T124500Z-stage3-schema-generalization/verification/semantic_catalog_check.py
+    - evidence/hxs-cp/repository-foundation/20260818T124500Z-stage3-schema-generalization/verification/fixtures/positive/receipt-known-libraries.yaml
+    - evidence/hxs-cp/repository-foundation/20260818T124500Z-stage3-schema-generalization/verification/fixtures/negative/receipt-unknown-library.yaml
+    - evidence/hxs-cp/repository-foundation/20260818T124500Z-stage3-schema-generalization/verification/results/test-results.json
+    - evidence/hxs-cp/repository-foundation/20260818T124500Z-stage3-schema-generalization/verification/results/verification-hashes.txt
+    - evidence/hxs-cp/repository-foundation/20260818T124500Z-stage3-schema-generalization/import-manifest.yaml
+  H_r2_report:
+    dirs:
+    - governance/reports/agent-runs/hx-bootstrap-implementer/20260818T115121Z-stage4-reporting-evidence-templates-r2
+    files:
+    - governance/reports/agent-runs/hx-bootstrap-implementer/20260818T115121Z-stage4-reporting-evidence-templates-r2/report.md
+    - governance/reports/agent-runs/hx-bootstrap-implementer/20260818T115121Z-stage4-reporting-evidence-templates-r2/manifest.yaml
+  I_r2_evidence:
+    dirs:
+    - evidence/hxs-cp/repository-foundation/20260818T115121Z-stage4-reporting-evidence-templates-r2
+    - evidence/hxs-cp/repository-foundation/20260818T115121Z-stage4-reporting-evidence-templates-r2/session
+    files:
+    - evidence/hxs-cp/repository-foundation/20260818T115121Z-stage4-reporting-evidence-templates-r2/task-packet.md
+    - evidence/hxs-cp/repository-foundation/20260818T115121Z-stage4-reporting-evidence-templates-r2/task-packet.sha256
+    - evidence/hxs-cp/repository-foundation/20260818T115121Z-stage4-reporting-evidence-templates-r2/SUPERSEDED.md
+    - evidence/hxs-cp/repository-foundation/20260818T115121Z-stage4-reporting-evidence-templates-r2/session/stdout.log
+    - evidence/hxs-cp/repository-foundation/20260818T115121Z-stage4-reporting-evidence-templates-r2/session/stderr.log
+    - evidence/hxs-cp/repository-foundation/20260818T115121Z-stage4-reporting-evidence-templates-r2/session/exit-code.txt
+    - evidence/hxs-cp/repository-foundation/20260818T115121Z-stage4-reporting-evidence-templates-r2/import-manifest.yaml
+  J_r3_report:
+    dirs:
+    - governance/reports/agent-runs/hx-bootstrap-implementer/20260818T115121Z-stage4-reporting-evidence-templates-r3
+    files:
+    - governance/reports/agent-runs/hx-bootstrap-implementer/20260818T115121Z-stage4-reporting-evidence-templates-r3/report.md
+    - governance/reports/agent-runs/hx-bootstrap-implementer/20260818T115121Z-stage4-reporting-evidence-templates-r3/manifest.yaml
+  K_r3_evidence:
+    dirs:
+    - evidence/hxs-cp/repository-foundation/20260818T115121Z-stage4-reporting-evidence-templates-r3
+    - evidence/hxs-cp/repository-foundation/20260818T115121Z-stage4-reporting-evidence-templates-r3/session
+    files:
+    - evidence/hxs-cp/repository-foundation/20260818T115121Z-stage4-reporting-evidence-templates-r3/task-packet.md
+    - evidence/hxs-cp/repository-foundation/20260818T115121Z-stage4-reporting-evidence-templates-r3/task-packet.sha256
+    - evidence/hxs-cp/repository-foundation/20260818T115121Z-stage4-reporting-evidence-templates-r3/SUPERSEDED.md
+    - evidence/hxs-cp/repository-foundation/20260818T115121Z-stage4-reporting-evidence-templates-r3/session/stdout.log
+    - evidence/hxs-cp/repository-foundation/20260818T115121Z-stage4-reporting-evidence-templates-r3/session/stderr.log
+    - evidence/hxs-cp/repository-foundation/20260818T115121Z-stage4-reporting-evidence-templates-r3/session/exit-code.txt
+    - evidence/hxs-cp/repository-foundation/20260818T115121Z-stage4-reporting-evidence-templates-r3/import-manifest.yaml
+  L_this_attempt:
+    dirs:
+    - governance/reports/agent-runs/hx-bootstrap-implementer/20260818T171623Z-stage4-reporting-evidence-templates
+    files:
+    - governance/reports/agent-runs/hx-bootstrap-implementer/20260818T171623Z-stage4-reporting-evidence-templates/report.md
+    - governance/reports/agent-runs/hx-bootstrap-implementer/20260818T171623Z-stage4-reporting-evidence-templates/manifest.yaml
+    - governance/reports/agent-runs/hx-bootstrap-implementer/20260818T171623Z-stage4-reporting-evidence-templates/library-read-receipt.yaml
+imports:
+- source: /home/hxsa/.local/state/hx-ai-platform/deferred-reports/20260818T101138Z-stage3-library-population/report.md
+  destination: governance/reports/agent-runs/hx-bootstrap-implementer/20260818T101138Z-stage3-library-population/report.md
+  kind: report
+  byte_sha256: de07367a8b0ae87670da4f0312fed40773b7ca2bd41d137fc2948a48aa784b58
+- source: /home/hxsa/.local/state/hx-ai-platform/deferred-reports/20260818T101138Z-stage3-library-population/manifest.yaml
+  destination: governance/reports/agent-runs/hx-bootstrap-implementer/20260818T101138Z-stage3-library-population/manifest.yaml
+  kind: manifest
+  byte_sha256: 0557b373d58584ccb4c665701a7ab03b1b3f98731e5412e7b7b4cfa0445a026f
+  canonical_sha256: 9a4a7b0bdb43b69c325ad7f7806a68720aad56b1e88a518d746418cf1e62bbc3
+- source: /home/hxsa/.local/state/hx-ai-platform/deferred-reports/20260818T101138Z-stage3-library-population/library-read-receipt.yaml
+  destination: governance/reports/agent-runs/hx-bootstrap-implementer/20260818T101138Z-stage3-library-population/library-read-receipt.yaml
+  kind: receipt
+  byte_sha256: 7eddc6ec8df8cfa0901623a5b178f9f640808d119fde1e29e1cf653df3094e7c
+  canonical_sha256: 30e2bf9aacddb94ee0df29f13513ec5c21d4a6c8f72ca351d44111f5606c288d
+- source: /home/hxsa/.local/state/hx-ai-platform/task-packets/20260818T101138Z-stage3-library-population/task-packet.md
+  destination: evidence/hxs-cp/repository-foundation/20260818T101138Z-stage3-library-population/task-packet.md
+  kind: packet
+  byte_sha256: 65e4fb0d36a5e83a036194b3cad8f13e588ec2230ddf383a6cdd499ec08d5f10
+- source: /home/hxsa/.local/state/hx-ai-platform/task-packets/20260818T101138Z-stage3-library-population/task-packet.sha256
+  destination: evidence/hxs-cp/repository-foundation/20260818T101138Z-stage3-library-population/task-packet.sha256
+  kind: sidecar
+  byte_sha256: 38c38feadbf5e24c5c692500a3aa5774b1c6459fd9efce3aaaba680345b86a64
+- source: /home/hxsa/.local/state/hx-ai-platform/task-packets/20260818T101138Z-stage3-library-population/erratum-2.1.2.md
+  destination: evidence/hxs-cp/repository-foundation/20260818T101138Z-stage3-library-population/erratum-2.1.2.md
+  kind: erratum
+  byte_sha256: 689537ed50f3ebfc9b5e7f945647ed3b6eb13bb190733b67b68da55090e105ad
+- source: /home/hxsa/.local/state/hx-ai-platform/task-packets/20260818T101138Z-stage3-library-population/erratum-2.1.2.sha256
+  destination: evidence/hxs-cp/repository-foundation/20260818T101138Z-stage3-library-population/erratum-2.1.2.sha256
+  kind: sidecar
+  byte_sha256: 6de344f3182a0288e3bedbb01e0a31fe136e9f6c33df9807d940a2d2b48f7e41
+- source: /home/hxsa/.local/state/hx-ai-platform/session-capture/20260818T101138Z-stage3-library-population/stdout.log
+  destination: evidence/hxs-cp/repository-foundation/20260818T101138Z-stage3-library-population/session/stdout.log
+  kind: capture
+  byte_sha256: 6549235e19e0f28ca17831d5f3e5146f4f6cb02ab0d317324d2129818e5d096c
+- source: /home/hxsa/.local/state/hx-ai-platform/session-capture/20260818T101138Z-stage3-library-population/stderr.log
+  destination: evidence/hxs-cp/repository-foundation/20260818T101138Z-stage3-library-population/session/stderr.log
+  kind: capture
+  byte_sha256: 158b5519a79e6e40c47ae929f87a6c1de9e290b82aa6c147731a5ac17c51a7bb
+- source: /home/hxsa/.local/state/hx-ai-platform/session-capture/20260818T101138Z-stage3-library-population/exit-code.txt
+  destination: evidence/hxs-cp/repository-foundation/20260818T101138Z-stage3-library-population/session/exit-code.txt
+  kind: capture
+  byte_sha256: 418a5c17f33c70e99b0cc0a07fce69191489cfedc94164bfa903785777c5bd4b
+- source: /home/hxsa/.local/state/hx-ai-platform/deferred-reports/20260818T124500Z-stage3-schema-generalization/report.md
+  destination: governance/reports/agent-runs/hx-bootstrap-implementer/20260818T124500Z-stage3-schema-generalization/report.md
+  kind: report
+  byte_sha256: 05e9c323bc75c695dcbee2ea9d84af1ce8f6ef096076bb29229b2a5e59eeacb0
+- source: /home/hxsa/.local/state/hx-ai-platform/deferred-reports/20260818T124500Z-stage3-schema-generalization/manifest.yaml
+  destination: governance/reports/agent-runs/hx-bootstrap-implementer/20260818T124500Z-stage3-schema-generalization/manifest.yaml
+  kind: manifest
+  byte_sha256: 1e8612342623f9fde4534a64f3bbf0f8d427a12bd77e638c3f7eefaa8a4571aa
+  canonical_sha256: 15a5b8119c671ae836c201e4eea7cf1e37d8e0f7787c6823c3d075b5f1534df2
+- source: /home/hxsa/.local/state/hx-ai-platform/deferred-reports/20260818T124500Z-stage3-schema-generalization/library-read-receipt.yaml
+  destination: governance/reports/agent-runs/hx-bootstrap-implementer/20260818T124500Z-stage3-schema-generalization/library-read-receipt.yaml
+  kind: receipt
+  byte_sha256: 35300d17752d625f02bd7fbe68770b4eab49d3f7951a539a4df6f993f4de69f5
+  canonical_sha256: 7f7e254701fcc313e6b4d46fd34d0f308682ff5c676cb44a0b0e1cf600af9a21
+- source: /home/hxsa/.local/state/hx-ai-platform/deferred-reports/20260818T124500Z-stage3-schema-generalization/schema-supersession.yaml
+  destination: governance/reports/agent-runs/hx-bootstrap-implementer/20260818T124500Z-stage3-schema-generalization/schema-supersession.yaml
+  kind: supersession
+  byte_sha256: 67263742786c32dc5b91cddf5d4c2e4393cd981ef01fec71501e3bf4f7ff80c1
+- source: /home/hxsa/.local/state/hx-ai-platform/deferred-reports/20260818T124500Z-stage3-schema-generalization/verification/run_tests.py
+  destination: evidence/hxs-cp/repository-foundation/20260818T124500Z-stage3-schema-generalization/verification/run_tests.py
+  kind: harness
+  byte_sha256: 221fbd1203209423f7457348a7a8750942302ec1e92f9a1f4cf732dd24d3f94a
+- source: /home/hxsa/.local/state/hx-ai-platform/deferred-reports/20260818T124500Z-stage3-schema-generalization/verification/semantic_catalog_check.py
+  destination: evidence/hxs-cp/repository-foundation/20260818T124500Z-stage3-schema-generalization/verification/semantic_catalog_check.py
+  kind: semantic-checker
+  byte_sha256: 1a7211182566236d9ce13aec9b8ffe49d501770d16b05c29c85d8fba666c2060
+- source: /home/hxsa/.local/state/hx-ai-platform/deferred-reports/20260818T124500Z-stage3-schema-generalization/verification/fixtures/positive/receipt-known-libraries.yaml
+  destination: evidence/hxs-cp/repository-foundation/20260818T124500Z-stage3-schema-generalization/verification/fixtures/positive/receipt-known-libraries.yaml
+  kind: fixture-positive
+  byte_sha256: 1bd9acc1946d0c87759303636576ce23c661e78aac48aa0094853c50fc02eb8f
+- source: /home/hxsa/.local/state/hx-ai-platform/deferred-reports/20260818T124500Z-stage3-schema-generalization/verification/fixtures/negative/receipt-unknown-library.yaml
+  destination: evidence/hxs-cp/repository-foundation/20260818T124500Z-stage3-schema-generalization/verification/fixtures/negative/receipt-unknown-library.yaml
+  kind: fixture-negative
+  byte_sha256: 5db7bb4a3b7937d5e93d8f1ee30063418c9da02d741036c74314f05f68dcf249
+- source: /home/hxsa/.local/state/hx-ai-platform/deferred-reports/20260818T124500Z-stage3-schema-generalization/verification/results/test-results.json
+  destination: evidence/hxs-cp/repository-foundation/20260818T124500Z-stage3-schema-generalization/verification/results/test-results.json
+  kind: results
+  byte_sha256: 0d96f43921418d2d555b8fbbab3b5061961b386a7d8f42f18034d02360af7072
+- source: /home/hxsa/.local/state/hx-ai-platform/deferred-reports/20260818T124500Z-stage3-schema-generalization/verification/results/verification-hashes.txt
+  destination: evidence/hxs-cp/repository-foundation/20260818T124500Z-stage3-schema-generalization/verification/results/verification-hashes.txt
+  kind: results-hashes
+  byte_sha256: 905012aaba5b881aba83874f22341f619305c496dbd61579ebdf7d1f55b4e307
+- source: /home/hxsa/.local/state/hx-ai-platform/task-packets/20260818T115121Z-stage4-reporting-evidence-templates-r2/task-packet.md
+  destination: evidence/hxs-cp/repository-foundation/20260818T115121Z-stage4-reporting-evidence-templates-r2/task-packet.md
+  kind: packet
+  byte_sha256: 1f920f65fda9459450f18486d4ad57d4d5fb63a1b3ba1c8274d472a5608a31ce
+- source: /home/hxsa/.local/state/hx-ai-platform/task-packets/20260818T115121Z-stage4-reporting-evidence-templates-r2/task-packet.sha256
+  destination: evidence/hxs-cp/repository-foundation/20260818T115121Z-stage4-reporting-evidence-templates-r2/task-packet.sha256
+  kind: sidecar
+  byte_sha256: 4aa403af9746b10fee24ff53898bd98d48817e0fc35346733b3e9e210ce8db3a
+- source: /home/hxsa/.local/state/hx-ai-platform/task-packets/20260818T115121Z-stage4-reporting-evidence-templates-r2/SUPERSEDED.md
+  destination: evidence/hxs-cp/repository-foundation/20260818T115121Z-stage4-reporting-evidence-templates-r2/SUPERSEDED.md
+  kind: supersession-record
+  byte_sha256: 22d3b6cacbc43f6a5f89df6788fe7d7e15968272359ddde5791fa93a68c94b99
+- source: /home/hxsa/.local/state/hx-ai-platform/session-capture/20260818T115121Z-stage4-reporting-evidence-templates/stdout.log
+  destination: evidence/hxs-cp/repository-foundation/20260818T115121Z-stage4-reporting-evidence-templates-r2/session/stdout.log
+  kind: capture
+  byte_sha256: 540c9a98c3e614cdc1284be2990e4a27ac737083b2178bb3b0a4194276bfc5fd
+- source: /home/hxsa/.local/state/hx-ai-platform/session-capture/20260818T115121Z-stage4-reporting-evidence-templates/stderr.log
+  destination: evidence/hxs-cp/repository-foundation/20260818T115121Z-stage4-reporting-evidence-templates-r2/session/stderr.log
+  kind: capture
+  byte_sha256: 158b5519a79e6e40c47ae929f87a6c1de9e290b82aa6c147731a5ac17c51a7bb
+- source: /home/hxsa/.local/state/hx-ai-platform/session-capture/20260818T115121Z-stage4-reporting-evidence-templates/exit-code.txt
+  destination: evidence/hxs-cp/repository-foundation/20260818T115121Z-stage4-reporting-evidence-templates-r2/session/exit-code.txt
+  kind: capture
+  byte_sha256: 418a5c17f33c70e99b0cc0a07fce69191489cfedc94164bfa903785777c5bd4b
+- source: /home/hxsa/.local/state/hx-ai-platform/task-packets/20260818T115121Z-stage4-reporting-evidence-templates-r4/task-packet.md
+  destination: evidence/hxs-cp/repository-foundation/20260818T115121Z-stage4-reporting-evidence-templates-r3/task-packet.md
+  kind: packet-executed
+  byte_sha256: 3de0d61f70fb024d73fa9e90d627f5e12a550918867b6300b950cb9ea1abb4bd
+- source: /home/hxsa/.local/state/hx-ai-platform/task-packets/20260818T115121Z-stage4-reporting-evidence-templates-r4/task-packet.sha256
+  destination: evidence/hxs-cp/repository-foundation/20260818T115121Z-stage4-reporting-evidence-templates-r3/task-packet.sha256
+  kind: sidecar
+  byte_sha256: 96e7c824fa6b6ea75958425047649d50bdd024bbf7e46e35d0a6bb354b8f92c1
+- source: /home/hxsa/.local/state/hx-ai-platform/task-packets/20260818T115121Z-stage4-reporting-evidence-templates-r3/SUPERSEDED.md
+  destination: evidence/hxs-cp/repository-foundation/20260818T115121Z-stage4-reporting-evidence-templates-r3/SUPERSEDED.md
+  kind: supersession-record
+  byte_sha256: e837f048827e2814e02465671f68dac7c1c616d9c29853ac05943aaf36abcdea
+- source: /home/hxsa/.local/state/hx-ai-platform/session-capture/20260818T115121Z-stage4-reporting-evidence-templates-r3/stdout.log
+  destination: evidence/hxs-cp/repository-foundation/20260818T115121Z-stage4-reporting-evidence-templates-r3/session/stdout.log
+  kind: capture
+  byte_sha256: 8ce7d3727504f543c0aead6ea9ed86fc444ab794a58d689d3b24c3a9226bf555
+- source: /home/hxsa/.local/state/hx-ai-platform/session-capture/20260818T115121Z-stage4-reporting-evidence-templates-r3/stderr.log
+  destination: evidence/hxs-cp/repository-foundation/20260818T115121Z-stage4-reporting-evidence-templates-r3/session/stderr.log
+  kind: capture
+  byte_sha256: 158b5519a79e6e40c47ae929f87a6c1de9e290b82aa6c147731a5ac17c51a7bb
+- source: /home/hxsa/.local/state/hx-ai-platform/session-capture/20260818T115121Z-stage4-reporting-evidence-templates-r3/exit-code.txt
+  destination: evidence/hxs-cp/repository-foundation/20260818T115121Z-stage4-reporting-evidence-templates-r3/session/exit-code.txt
+  kind: capture
+  byte_sha256: 418a5c17f33c70e99b0cc0a07fce69191489cfedc94164bfa903785777c5bd4b

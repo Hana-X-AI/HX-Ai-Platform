@@ -1,0 +1,129 @@
+schema: hx-owner-authorization@1
+envelope_role: >-
+  Permission gate only. Carries no execution instructions. The approved task-packet.md is the
+  sole source of instructions. Execution requires both artifacts to verify AND this envelope
+  to be countersigned. Every invocation, initial and resume, revalidates both.
+
+status: AUTHORIZED
+countersigned_by: Jarvis Richardson, Chief AI Officer, Hana-X AI
+countersigned_utc: '2026-08-19T00:25:47Z'
+authorized_packet_sha256: 5de3d6f541db8c49d978f8829b0ca3e82a6cd48dd4f47768a4fd052ad442d305
+authorized_baseline: 6bba6f2aab48aa6bd397a6d9f5ef9ef7c2bf3ad8
+status_note: >-
+  Countersigned by the owner on 2026-08-19. Effective. Authorizes execution of the exact
+  task_packet_sha256 below against the recorded baseline, in INITIAL or RESUME mode, within the
+  authorized scope and subject to the prohibited scope.
+
+owner: Hana-X Chief AI Officer (Jarvis Richardson)
+authorization_envelope_created_utc: '2026-08-19T00:14:14Z'
+
+contract_revision: 1.2.0
+canonical_attempt_id: 20260819T001414Z-stage5b-github-control-plane
+operational_baseline: 6bba6f2aab48aa6bd397a6d9f5ef9ef7c2bf3ad8
+task_packet_sha256: 5de3d6f541db8c49d978f8829b0ca3e82a6cd48dd4f47768a4fd052ad442d305
+permission_mode: auto
+
+accepted_contract_artifacts:
+  contract_md_sha256: 98629ef50f08193a3d49fb8f794a9ab5e8759a32ae05d237cd885dd82cc16021
+  path_manifest_sha256: fbe0280036e78d40ad2e19354a8189f11096c58934a3678898905a66ee2aaa63
+  execution_state_schema_sha256: fc8f7b7ee24f57ef8b3655dcca079a7d5c68f72b2d5519566a6a439d234db72d
+  validate_contract_sha256: a8dc24290d8a63a84837613732f4b790df3d6763033f04617dd73cecf624e68d
+
+governing_standard:
+  id: HX-SD-CI-001
+  version: '2.4'
+  status: ADOPTED
+  sha256: 512238163a1a3b2fa2d403dc187c303d294b993615424fe30f7e7a0c8811d67e
+
+rejected_predecessor:
+  task_packet_sha256: 03664756a846c1bb011b509b1e91fb4617a32e339fc9c4c85c0fc2c8832d8208
+  reason: no resumption model; rejected for execution; retained unmodified as a never-executed record
+
+authorized_scope:
+  statement: Execute Stage 5B only, as defined by the approved packet, its canonical path manifest, and the execution-state schema.
+  execution_modes: [INITIAL, RESUME]
+  resume_authorized: true
+  resume_may_not_restart_from_5B_0: true
+  phases: 9
+  remote_mutations: 8
+  mandatory_owner_action_gates: 2
+  conditional_owner_action_gates: 3
+  total_owner_action_gates: 5
+  fixed_repository_files_total: 29
+  new_repository_directories: 8
+  tracked_modifications: 2
+  fixed_staging_total: 31
+  dynamic_child_invocation_captures: derived at completion from execution-state.yaml
+  must_remain_present:
+    - remote branch bootstrap/repository-foundation
+    - the PRIMARY Stage 5B draft pull request
+
+prohibited_scope:
+  - direct push to main
+  - force-push
+  - PR merge
+  - release or deployment
+  - Stage 6
+  - Tessa validation
+  - Ghost Protocol
+  - infrastructure or model-server contact
+  - gh auth setup-git
+  - rewriting origin
+  - HTTPS token transport
+  - speculative workflow or organization-wide scopes
+  - creating a replacement ruleset without a new owner decision
+  - making CodeRabbit a required check during this stage
+  - closing the primary draft pull request
+  - deleting bootstrap/repository-foundation
+  - any remote operation outside RM1-RM8
+  - manufacturing, bypassing, simulating, or answering an owner interaction
+  - retaining any token or credential
+  - implementer-initiated rollback
+  - automatic restart from 5B.0 on a resumed invocation
+  - cleaning up negative-test assets before GitHub enforcement is proven
+  - executing the rejected predecessor packet
+
+gate_m1_identity_requirements:
+  rule: >-
+    Do not assume that the Git commit author name is the GitHub login. The local git identity
+    hanax-ai <jarvisr@hana-x.ai> is NOT evidence of the authenticated GitHub account.
+  must_report_without_credentials:
+    - authenticated GitHub login
+    - account identity
+    - repository role on Hana-X-AI/HX-Ai-Platform
+    - effective access
+    - relevant scopes
+  resume_condition: >-
+    Resume only after the owner confirms the observed account is authorized. A gate-clearance
+    flag is an assertion to verify, not permission to assume success.
+  on_unconfirmed_or_mismatched_identity: stop BLOCKED
+
+pre_mutation_gates:
+  - owner countersignature present and countersigned_utc non-null
+  - task-packet.md matches task_packet_sha256
+  - task-packet.sha256 verifies
+  - owner-authorization.yaml verifies against owner-authorization.sha256
+  - contract revision, canonical attempt ID, baseline, permission mode, and packet digest agree across packet and envelope
+  - shipped path-manifest and execution-state schema digests equal the accepted values
+  - repository HEAD equals the operational baseline
+  - packet-consistency validator passes all assertions
+  - origin is unchanged and remains SSH
+  - INITIAL mode - working tree clean and no declared Stage 5B target path exists
+  - RESUME mode - valid execution state, all existing Stage 5B paths authorized by completed or active phases, completed mutations reverified, next phase is the first incomplete phase
+  - execution state and observed reality agree, else stop BLOCKED
+
+on_gate_failure: stop BLOCKED before mutation
+
+post_execution:
+  required_report: [execution mode and child invocation ID, per-phase results, per-mutation records,
+    owner-gate dispositions, invocation registry, exact repository status, evidence digests,
+    deviations, unresolved findings]
+  checkpoint_commit: not authorized; requires separate owner authorization
+
+owner_approval_statement: >-
+  PENDING. To authorize, the owner countersigns by approving task-packet SHA-256
+  5de3d6f541db8c49d978f8829b0ca3e82a6cd48dd4f47768a4fd052ad442d305 for execution against baseline
+  6bba6f2aab48aa6bd397a6d9f5ef9ef7c2bf3ad8 under permission mode auto, in INITIAL or RESUME mode,
+  within the authorized scope and subject to the prohibited scope recorded above.
+
+independent_validation: PENDING - after Stage 6 only; not claimed by any implementer

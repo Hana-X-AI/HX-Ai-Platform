@@ -1,0 +1,281 @@
+schema: library-read-receipt@1
+receipt:
+  agent_id: hx-bootstrap-implementer
+  task_id: 20260819T153922Z-stage6-local-closure
+  specification_id: FOUNDATION-0001
+  contract_revision: 1.4.1
+  mode: full-gate
+  sequencing_exception: none
+  review_utc: '2026-08-20T00:39:40Z'
+  operational_baseline: bb671470989452eca26920b831dd395ba0cea6af
+  reviewed_libraries:
+  - bash-ssh
+  - claude-code
+  - kimi
+pre_creation_reads:
+- path: CLAUDE.md
+  sha256: 2df4e475483ce0afbab58b29444c0443ab6ebbef8d240f456b7e0244a78de191
+  role: agent-instructions (auto-loaded harness context; digest-verified 2026-08-20T00:37:36Z)
+- path: AGENTS.md
+  sha256: de897c1b0b461f50dcda3c00a71206625a4b3175b61fa29fe3d98c16fc44c559
+  role: agent-instructions
+- path: .specify/memory/constitution.md
+  sha256: 4356a0d01bd4fe7ba8e7d01512f104a16c925a31282e35ac33ee144c63b236fb
+  role: constitution
+- path: knowledge/instructions.md
+  sha256: 83ebe67c6d63444c1c52c787a1e9d34b7bceb2051c59135f33d78021f138d30b
+  role: routing-and-instructions
+- path: governance/AGENTS.md
+  sha256: 356227a6598791034697c68ef5e75467d12b42496c80671d408ad7f39981e7ce
+  role: governance-plane-instructions
+- path: governance/policy/agent-execution-and-reporting.md
+  sha256: d4e72e4a65b717f4c531d6321e8fed6d139df76d34a427e6c57d98eddb75059b
+  role: governance-policy
+- path: governance/policy/repository-identity.md
+  sha256: dc1c44d7c5c46c4958460f19201b17ad20c67ae4c5a48847aff1ea23cf7b314b
+  role: governance-policy
+- path: governance/policy/tessa-independent-validation-methodology.md
+  sha256: 6be1b999f504af4597923cc52ee126b12ace3c1442d52e55d05de04adcb8a277
+  role: governance-policy
+- path: governance/directives/hx-sd-001-ollama-default-runtime.md
+  sha256: 85422e9c7b4b128460c66ff243b346f52a87b0bf41946ea3846216450c77bd4f
+  role: standing-directive
+- path: governance/directives/hx-sd-002-bash-ssh-orchestration-baseline.md
+  sha256: d9f7621ec6c3a6f3d72e4b5b8f92d539f971cf1f4b46a459b302ee3b151147d7
+  role: standing-directive
+- path: governance/directives/hx-sd-003-universal-library-read-gate.md
+  sha256: 5dc805543df699311e63eff4daaca002281b96206aef98e6f28671282bb37848
+  role: standing-directive
+- path: governance/directives/hx-sd-004-retained-evidence-and-report-out.md
+  sha256: 1de884edb5ccf58f062ca823369ac5dc9ca7105d3248c7b4f1177877e8196f9a
+  role: standing-directive
+- path: governance/directives/hx-sd-005-independent-validation.md
+  sha256: 6ddcdba44da82c5196bb1fce119696cd793c3221e1c0d376e40da72353d0da23
+  role: standing-directive
+- path: governance/directives/hx-sd-006-agent-work-exchange-standard.md
+  sha256: 475a32598c249a683905b3554c3bec8ce0620b99fc6d809823d70cefdd87be91
+  role: standing-directive
+- path: governance/directives/hx-sd-ci-001-cicd-process-standard.md
+  sha256: 512238163a1a3b2fa2d403dc187c303d294b993615424fe30f7e7a0c8811d67e
+  role: governing-standard-ci (ADOPTED v2.4)
+- path: governance/directives/hx-sd-ci-001-owner-approval.yaml
+  sha256: ad19691358a2c9fa08b6d9b7944bbaffa80b14f62e0ad944cc283a19baf95041
+  role: detached-owner-approval (HX-SD-CI-001)
+- path: specs/repository-foundation/spec.md
+  sha256: ec0ef9966f9710c5c1411364f8877b06a7adbbb21a775b65c024a8a9f2fe8e9a
+  role: active-specification (baseline digest; amended content carried from invocation -i01 phase 6.0, gate-read at worktree
+    state 2026-08-20T00:37:50Z and verified byte-exact against the phase-aware-boundary pin by gate G5)
+- path: governance/decisions/repository-foundation-decisions.md
+  sha256: 64a06c21800f5316acd9d468ec6b5510d1b55bbb5deaf90763ae558fd98dc031
+  role: decision-records (baseline digest; D-6 through D-11 amended content carried from -i01 phase 6.0, gate-read at worktree
+    state 2026-08-20T00:37:58Z and verified byte-exact against the boundary pin by gate G5)
+- path: governance/backlog.md
+  sha256: f8e0f83cf3b4e418a90f06ae52df749ba40f4ef0505b363fd0c4d103d50b15b7
+  role: backlog-baseline-state (baseline digest; findings-disposition amendment carried from -i01 phase 6.5, gate-read at
+    worktree state 2026-08-20T00:38:07Z and verified byte-exact against the boundary pin by gate G5)
+- path: governance/reports/agent-runs/index.yaml
+  sha256: aa70317f5adc25c6c66efaa25adaea2c23e2617d75630b4229d2045ad90f37da
+  role: report-index-baseline-state (baseline digest; ninth-entry amendment carried from -i01 phase 6.7, digest-verified 2026-08-20T00:36:12Z;
+    finalization is a phase 6.7.2 target of this invocation)
+- path: library/README.md
+  sha256: b451878d4935786f8ec6d7bc7104b429c26bbb3120bed7c4701a474d31ec0c6e
+  role: library-index-readme
+- path: library/catalog/index.yaml
+  sha256: 88d533c1833b0d8320dd1b062a2f2a4610ddc14142706c952332bebb22e76639
+  role: library-catalog
+- path: library/_schemas/library-read-receipt.schema.yaml
+  sha256: 70ffdeab6d1ae93780cd24287bda8ae5c5ed73d63a00b4594c6f519161f3dec4
+  role: receipt-schema
+- path: library/technologies/kimi/README.md
+  sha256: 46a9c0bd7c89965fd3fe89407de0336a184b2392cf3b92f098f763ce0cf66e51
+  role: library-readme
+- path: library/technologies/kimi/library.yaml
+  sha256: 7e330e62b010911cbd4ba702a0d8103d36ad635dbfedab78c804914a11e5b547
+  role: library-manifest
+- path: library/technologies/kimi/source-lock.yaml
+  sha256: b9b8df9c9f4a8d5b93d2d0e87d3dfbbfd79adc52440b9c7ddba4a00fcbc436b7
+  role: source-lock
+- path: library/technologies/kimi/references/README.md
+  sha256: ba858a63d00d45e8cc5e4c332cd6f86de0408ff5d9b1b9aa27b93bab2d845a9f
+  role: library-reference
+- path: library/technologies/kimi/references/operational-notes.md
+  sha256: dbe03519458a22d7703aeaea200f736342cbd55645ffaf68537aea1386aa366a
+  role: library-reference
+- path: library/technologies/claude-code/README.md
+  sha256: 1e6b11f6f25399c28f7ec6ea85e95e4431d0e70ecebd09e4a25b07eb4ad51b5c
+  role: library-readme
+- path: library/technologies/claude-code/library.yaml
+  sha256: d23f301823133dad1fb417eb81ec19a55105ba2ada90cea3b814821a292003c7
+  role: library-manifest
+- path: library/technologies/claude-code/source-lock.yaml
+  sha256: fcb0afb2633d6ad926634eb059db2aeebbaf278bea2a30473b0862ee2114e3cf
+  role: source-lock
+- path: library/technologies/claude-code/references/README.md
+  sha256: daf052503c2ef1091b37e92eac82bbe74b82d1f27ca07687cd14d60f037a6bcb
+  role: library-reference
+- path: library/technologies/claude-code/references/operational-notes.md
+  sha256: 98f6db58fe29ac39c00f73bb38ce554e3e6add8c9bac24803c9ab887828a27d9
+  role: library-reference
+- path: library/_shared/bash-ssh/README.md
+  sha256: 794d45ecc717412d39f98b9bee8512254550b93500692df3016dbf1ff9146ced
+  role: library-readme
+- path: library/_shared/bash-ssh/library.yaml
+  sha256: be11c763e3cf3539f586a3e1436df4727469bd2cb168939b95c073b79b35a665
+  role: library-manifest
+- path: library/_shared/bash-ssh/source-lock.yaml
+  sha256: 74081a29a78c39c2aaef728b449baae3e9e51643330cb4171edf5610741d4536
+  role: source-lock
+- path: library/_shared/bash-ssh/references/README.md
+  sha256: 169b4113aa60aedf4cba2528ec79a867fd07343bc37888aff127c94eec737d2e
+  role: library-reference
+- path: library/_shared/bash-ssh/references/operational-notes.md
+  sha256: c32398419fc82585c2effbd5ebe5a9dd5f5736b9a452b4f07d610a5ff687d77f
+  role: library-reference
+- path: tests/repository/lib/common.py
+  sha256: 231f8d1f843423f0e32a628e3b47e7c09502da9c4ed16934f1e463fecced8f55
+  role: validator-source
+- path: /home/hxsa/.local/state/hx-ai-platform/task-packets/20260819T153922Z-stage6-local-closure-rev1.4.1/task-packet.md
+  sha256: 8b813608d864d714cfa08a0749e317373e74a1e8042d187dee2b08ac4054ae8f
+  role: task-packet rev1.4.1 (authorized execution instruction; digest-verified against its sidecar 2026-08-20T00:29:29Z;
+    content attached at invocation)
+- path: /home/hxsa/.local/state/hx-ai-platform/task-packets/20260819T153922Z-stage6-local-closure-rev1.4.1/task-packet.sha256
+  sha256: d8c0f826f14f436010943413b509a2381c3569b326a3b3b1a8be99a183e36ec2
+  role: task-packet sidecar
+- path: /home/hxsa/.local/state/hx-ai-platform/task-packets/20260819T153922Z-stage6-local-closure-rev1.4.1/SHA256SUMS
+  sha256: d4208cf86b297cdcd7e148c8fcfa2e1f13f304ff784a8ae07ddd7f938a88d5a7
+  role: packet digest ledger (sha256sum -c over all nine entries passed 2026-08-20T00:29:29Z)
+- path: /home/hxsa/.local/state/hx-ai-platform/task-packets/20260819T153922Z-stage6-local-closure-rev1.4.1/owner-authorization.yaml
+  sha256: f6ba6cf3ec7fbb433b04c82fc6d20fcba8a33326a8a6f2ad63a3a1af77d4f102
+  role: owner-authorization envelope rev1.4.1 (sidecar-verified 2026-08-20T00:30:00Z; read 2026-08-20T00:30:01Z)
+- path: /home/hxsa/.local/state/hx-ai-platform/task-packets/20260819T153922Z-stage6-local-closure-rev1.4.1/owner-authorization.sha256
+  sha256: baa9d84b611883ba1d3aaf92d19c8d38cea91a29f21c0dd6e3dc594560b97ccb
+  role: envelope sidecar
+- path: /home/hxsa/.local/state/hx-ai-platform/task-packets/20260819T153922Z-stage6-local-closure-rev1.4.1/path-manifest.yaml
+  sha256: 650624c22982c7e822a7bdcbbe841a0d48ccd64070e01a4ab86c9dfe6fe5666a
+  role: packet path manifest rev1.4.1 (SHA256SUMS-verified 2026-08-20T00:29:29Z)
+- path: /home/hxsa/.local/state/hx-ai-platform/task-packets/20260819T153922Z-stage6-local-closure-rev1.4.1/execution-state.schema.yaml
+  sha256: d2d656ced7ae400c4350e758f02385ccb0aeaca6b4417af61a4a318b532ac000
+  role: execution-state schema (SHA256SUMS-verified 2026-08-20T00:29:29Z)
+- path: /home/hxsa/.local/state/hx-ai-platform/task-packets/20260819T153922Z-stage6-local-closure-rev1.4.1/phase-aware-boundary.yaml
+  sha256: 676ae51cc1702fe0d1b48e9e01917fe399b172af296773be8075abea06ce9d95
+  role: phase-aware boundary (SHA256SUMS-verified 2026-08-20T00:29:29Z)
+- path: /home/hxsa/.local/state/hx-ai-platform/task-packets/20260819T153922Z-stage6-local-closure-rev1.4.1/recovery-authority.yaml
+  sha256: 0c4ffc23521b13ca45a592085e6cef0bd1042bb4f556060eaf97a86465d7d243
+  role: recovery authority (SHA256SUMS-verified 2026-08-20T00:29:29Z)
+- path: /home/hxsa/.local/state/hx-ai-platform/task-packets/20260819T153922Z-stage6-local-closure-rev1.4.1/evaluate-boundary.py
+  sha256: 8c4a9a9e472679c2c48c5177bbc7d46cb29275daa5eaacf68425de0118db0d66
+  role: boundary evaluator (SHA256SUMS-verified 2026-08-20T00:29:29Z)
+- path: /home/hxsa/.local/state/hx-ai-platform/task-packets/20260819T153922Z-stage6-local-closure-rev1.4.1/test-evaluate-boundary.py
+  sha256: 7239cab9a37af74fe2ea018aa28ac36dd21e1637eb1a9c57ae492f6fc4618247
+  role: 'boundary evaluator test suite (SHA256SUMS-verified 2026-08-20T00:29:29Z; executed 2026-08-20T00:33:09Z: PASS)'
+- path: /home/hxsa/.local/state/hx-ai-platform/task-packets/20260819T153922Z-stage6-local-closure-rev1.4.1/validate-packet.py
+  sha256: cebc0a1247eddcab3a20adcf8fae9beed92628902bd11a5a0c10404f41511ffc
+  role: 'packet validator (executed 2026-08-20T00:30:15Z: all checks PASS)'
+- path: /home/hxsa/.local/state/hx-ai-platform/contracts/20260819T153922Z-stage6-local-closure-rev1.4.1/contract.md
+  sha256: e01ae657fa939b9d2ba2aca3858731bc3d98a9976728881828bc7c96698c2198
+  role: governing contract rev1.4.1 (digest-verified 2026-08-20T00:29:26Z; read 2026-08-20T00:30:57Z)
+- path: /home/hxsa/.local/state/hx-ai-platform/contracts/20260819T153922Z-stage6-local-closure-rev1.4.1/path-manifest.yaml
+  sha256: 650624c22982c7e822a7bdcbbe841a0d48ccd64070e01a4ab86c9dfe6fe5666a
+  role: contract path manifest (digest-verified 2026-08-20T00:29:26Z; read 2026-08-20T00:31:03Z; byte-identical to packet
+    copy)
+- path: /home/hxsa/.local/state/hx-ai-platform/contracts/20260819T153922Z-stage6-local-closure-rev1.4.1/execution-state.schema.yaml
+  sha256: d2d656ced7ae400c4350e758f02385ccb0aeaca6b4417af61a4a318b532ac000
+  role: execution-state schema (digest-verified 2026-08-20T00:29:26Z; read 2026-08-20T00:31:23Z)
+- path: /home/hxsa/.local/state/hx-ai-platform/contracts/20260819T153922Z-stage6-local-closure-rev1.4.1/phase-aware-boundary.yaml
+  sha256: 676ae51cc1702fe0d1b48e9e01917fe399b172af296773be8075abea06ce9d95
+  role: phase-aware boundary (digest-verified 2026-08-20T00:29:26Z; read 2026-08-20T00:31:13Z)
+- path: /home/hxsa/.local/state/hx-ai-platform/contracts/20260819T153922Z-stage6-local-closure-rev1.4.1/recovery-authority.yaml
+  sha256: 0c4ffc23521b13ca45a592085e6cef0bd1042bb4f556060eaf97a86465d7d243
+  role: recovery authority (digest-verified 2026-08-20T00:29:26Z; read 2026-08-20T00:31:14Z)
+- path: /home/hxsa/.local/state/hx-ai-platform/contracts/20260819T153922Z-stage6-local-closure-rev1.4.1/evaluate-boundary.py
+  sha256: 8c4a9a9e472679c2c48c5177bbc7d46cb29275daa5eaacf68425de0118db0d66
+  role: 'boundary evaluator (digest-verified 2026-08-20T00:29:26Z; read 2026-08-20T00:31:46Z; executed for gate G5 2026-08-20T00:33:23Z:
+    BLOCKED as expected pre-recovery, and 2026-08-20T01:10:05Z: PASS)'
+- path: /home/hxsa/.local/state/hx-ai-platform/executions/20260819T153922Z-stage6-local-closure/execution-state.yaml
+  sha256: fccd1a7b32cbd72434a36f13c6c5c8facaeadd2cb70c862b4a718ca36747894f
+  role: execution state at gate time (read 2026-08-20T00:31:23Z, pre-Step-A digest; the live state is amended by Steps A/B
+    and the phase 6.7.2 lifecycle ledger, current digest pinned in its own execution-state.sha256 sidecar)
+- path: /opt/HX-Ai-Platform/governance/reports/agent-runs/hx-bootstrap-implementer/20260819T153922Z-stage6-local-closure/library-read-receipt.yaml
+  sha256: ed6c9d6542d08f55e3a40586925329d398f5b1517ae0ea6d0efa6f4040880a62
+  role: prior-attempt (-i01) receipt of this same attempt, read 2026-08-20T00:36:05Z as the receipt-construction precedent;
+    untracked at the operational baseline (a new file of this attempt), recorded by absolute path as external provenance at
+    its actual byte digest (its canonical digest is 7e0f8e7e71cf2417cdb74a4480d985318ef17bf02897484c6ec1d0ca862588b4)
+post_creation_reads:
+- path: evidence/hxs-cp/repository-foundation/20260818T101138Z-stage3-library-population/erratum-2.1.2.md
+  sha256: 689537ed50f3ebfc9b5e7f945647ed3b6eb13bb190733b67b68da55090e105ad
+  role: governance-erratum (receipt canonical-digest rule, reading B; supplementary gate-completion read)
+- path: evidence/hxs-cp/repository-foundation/20260818T101138Z-stage3-library-population/import-manifest.yaml
+  sha256: fc5668af3e0c001847b8eddac03bd11c5936bc0360484fe875d3444ec4d14706
+  role: stage3-import-manifest (import closure record precedent; supplementary gate-completion read)
+- path: governance/reports/agent-runs/hx-bootstrap-implementer/20260819T020910Z-stage5b-deferred-checkpoint/library-read-receipt.yaml
+  sha256: 9151e7ad602be6ae996099cb9584cf53cd35c757004570f8bd50fdd9af9aac1d
+  role: prior-receipt (canonical-digest precedent, erratum 2.1.2 reading B; supplementary gate-completion read)
+- path: tests/repository/validate.sh
+  sha256: 8b5dfcbde4eacfed64ed1955473e4a447a7184b1fe7b541dc0d7bcba57566eee
+  role: validator-entry-point (read 2026-08-20T00:53:49Z)
+- path: /home/hxsa/.local/state/hx-ai-platform/contracts/20260819T153922Z-stage6-local-closure-rev1.4.1/contract.md
+  sha256: e01ae657fa939b9d2ba2aca3858731bc3d98a9976728881828bc7c96698c2198
+  role: contract re-read (AC-01..AC-20 finalization analysis, 2026-08-20T01:18Z)
+- path: /home/hxsa/.local/state/hx-ai-platform/task-packets/20260819T153922Z-stage6-local-closure-rev1.4.1/task-packet.md
+  sha256: 8b813608d864d714cfa08a0749e317373e74a1e8042d187dee2b08ac4054ae8f
+  role: task-packet re-read (phase 6.7.2 finalization instruction, 2026-08-20T01:18Z)
+source_revisions:
+- source_id: bash-ssh.gnu-bash-manual
+  revision: metadata-only@2026-08-18T10:33:34Z
+- source_id: bash-ssh.openssh-man-pages
+  revision: metadata-only@2026-08-18T10:33:39Z
+- source_id: claude-code.docs-settings
+  revision: metadata-only@2026-08-18T10:33:03Z
+- source_id: claude-code.docs-model-config
+  revision: metadata-only@2026-08-18T10:33:04Z
+- source_id: claude-code.docs-headless
+  revision: metadata-only@2026-08-18T10:33:05Z
+- source_id: claude-code.docs-hooks
+  revision: metadata-only@2026-08-18T10:33:07Z
+- source_id: claude-code.docs-agent-sdk
+  revision: metadata-only@2026-08-18T10:33:08Z
+- source_id: claude-code.docs-remote-control
+  revision: metadata-only@2026-08-18T10:33:09Z
+- source_id: claude-code.docs-github-actions
+  revision: metadata-only@2026-08-18T10:33:10Z
+- source_id: kimi.docs-claude-code-kimi
+  revision: metadata-only@2026-08-18T10:35:17Z
+- source_id: kimi.docs-model-reference
+  revision: metadata-only@2026-08-18T10:36:20Z
+verification:
+  status: completed
+  conflicts: []
+  stale_sources: []
+  missing_sources: []
+  unresolved_questions:
+  - 'Library selection: kimi selected because this attempt executes on the harness-reported kimi-k3 provider route per owner
+    decision D-11; claude-code selected because the executing harness is the Claude Code-compatible hx-claude harness whose
+    configuration surface the claude-code library governs; bash-ssh selected because the execution surface is shell and local
+    Git operations under HX-SD-002. The remaining technology libraries were judged not applicable: ubuntu-server and nvidia-cuda
+    govern host and GPU configuration (Owen''s plane); ollama governs the runtime (Craig''s plane); qwen and deepseek govern
+    model portfolio and provider surfaces not exercised by this attempt. Catalog membership of all three reviewed libraries
+    was verified by direct reading of library/catalog/index.yaml.'
+  - 'Receipt reconstruction disclosure: this receipt is authored in phase 6.7.2 by invocation -i03 as a report-bundle artifact
+    of the same attempt, reconstructing the -i03 phase-0 Library Read Gate from the retained session transcript (cde08951-0c1b-4d5b-b1af-4c119d90d1f5.jsonl).
+    The gate ran before any mutation: invocation start 2026-08-20T00:29:05Z; last gate read 2026-08-20T00:39:40Z (execution-state
+    sidecar verification); first mutation of any kind 2026-08-20T00:41:29Z (Step A external execution-state write); first
+    repository mutation 2026-08-20T00:55:23Z (Step B transcript-anchored recovery write). Every repo-relative read is recorded
+    at its operational-baseline blob digest (bb67147). The four Stage-6-amended governance files (spec.md, repository-foundation-decisions.md,
+    backlog.md, index.yaml) were gate-read at their amended worktree content — carried from -i01 and verified byte-exact against
+    the phase-aware-boundary pins by gate G5 (2026-08-20T01:10:05Z) — and are recorded at baseline blob digests per the receipts-check
+    baseline-verification rule; their current amended digests, all pinned in phase-aware-boundary.yaml, are disclosed here:
+    spec.md 8cf031c4d81945e875db1cb68c031bf32b774c4ee2caccdf13d00a991f161f97; decisions 9c4b07ad7473a5a83f4baa8d539ad338bb5439daa57110e4dfca0b815e851161;
+    backlog.md 412ef5011c9f42d478ac9e7607945e4368c1eb7060725c554c0c5c75a15fe301; index.yaml 64fe65d750c75a647a4afe13b8f38983a4a92507b81df0ac297ef09b0c8c8e1d.
+    The -i01 receipt of this same attempt is untracked at the baseline and is recorded by absolute path as external provenance.
+    External packet and contract bundle reads are recorded at their actual digests; the packet digest reproduces the execution-state
+    task_packet_sha256 pin.'
+  - 'Contract 1.3.0 pre-commit record fixed point: resolved by amendment, not by implementer convention. Contract 1.4.1 applies
+    the record-finality split: the frozen commit SHA, the staged tree object ID, the covering inventory digest, and the content
+    digests of the two in-tree record files are externally attested (closure-attestation.yaml outside the repository); the
+    in-tree pre-commit record carries only the five satisfiable element classes (parent commit SHA; the exact 76-path staged
+    set; per-file digests of the 74 non-record files; validator and unit results run against the staged content; the expected
+    commit subject and body) plus an explicit self-exclusion declaration. The -i01 NOT-COMPLETED gate record and fixed-point
+    demonstration are retained as history in frozen-baseline-inventory.yaml and report section 15.'
+  - Independent Tessa validation remains pending and is not claimed by this implementer (HX-SD-005, ADR-0003). Implementer
+    verification is never independent validation.
+receipt_sha256: 3ccd94cbd164db037d2b802f36fc4c9ffa1c46ab3ffeb3124d431ed2c72f39bc

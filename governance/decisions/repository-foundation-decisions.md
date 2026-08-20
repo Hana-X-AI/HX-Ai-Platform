@@ -91,3 +91,57 @@ owner decision and a new or superseding ADR.
 
 Implementation status: roster fixed; contracts and catalog materialize in
 Stage 2; the temporary identity's records materialize in Stages 4 and 6.
+
+## Stage 5B / Stage 6 owner decisions (D-6 through D-11)
+
+Owner decisions D-6 through D-11, decided or approved 2026-08-19 and
+recorded durably under Stage 6 contract 1.3.0 phase 6.0, mirroring the
+Stage 5A.0 incorporation of D-1 through D-5 (specification change history
+1.11.0). Disposition texts per the ratified Stage 6 contract section 12.
+
+### D-6 — Checkpoint sequencing
+
+DECIDED 2026-08-19. A separate Stage 5B deferred-outcome checkpoint commit
+precedes Stage 6; Stage 6 then executes against it, creates the final frozen
+Stage 6 commit, and Tessa validates that frozen commit. The two commits are
+never combined.
+
+### D-7 — Stage 6 baseline
+
+APPROVED 2026-08-19. The Stage 5B deferred outcome is committed before
+Stage 6; the resulting commit
+`bb671470989452eca26920b831dd395ba0cea6af` is the only authorized baseline
+for the Stage 6 contract.
+
+### D-8 — Ghost Protocol definition
+
+DECIDED 2026-08-19. Ghost Protocol definition supplied verbatim by the
+owner (Stage 6 contract section 7; recorded verbatim in the
+deferred-checkpoint report section 15 and materialized under 6.6).
+
+### D-9 — CI control registry visibility conflict
+
+DECIDED 2026-08-19. The desired profile remains Internal/Private; the
+registry distinguishes desired from observed visibility and records the
+conflict as VERIFIED NONCONFORMING with `publication_permitted: false`; the
+public repository is an implementation-state conflict, not a change in
+owner intent. Committed at the baseline; Stage 6 verifies only.
+
+### D-10 — Document registry
+
+APPROVED 2026-08-19. The document registry remains in Stage 6 scope as a
+complete, governed inventory of foundation directives, policies,
+specifications, registries, reports, evidence, and operational exceptions.
+
+### D-11 — Provider routes
+
+APPROVED 2026-08-19. Stage 6 implementation route: Kimi K3, current
+isolated Stage 6 implementation session or a new Kimi K3 session, full
+Library Read Gate. Tessa route: native Anthropic Opus 5 with 1M context,
+entirely new session, no resumed implementer session, no shared
+conversational state, validating only the final frozen Stage 6 commit,
+performing her own Library Read Gate and producing her own receipt, with no
+remediation, file editing, commit, push, or self-acceptance;
+remote-dependent Stage 5B controls explicitly outside the accepted
+validation scope; the Stage 5B deferral and the operational exception
+remain findings/constraints, not hidden passes.

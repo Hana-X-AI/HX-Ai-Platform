@@ -1,0 +1,82 @@
+schema: operational-exception@1
+id: ghost-protocol-operational-exception
+title: Ghost Protocol operational exception
+status: RATIFIED — EFFECTIVE ONLY AFTER TESSA'S SCOPED VALIDATION AND FINAL OWNER ACCEPTANCE
+ratified_by_owner_utc: '2026-08-19'
+ratification_record: >-
+  Stage 6 contract 1.3.0 section 7.1; ratified by the owner on 2026-08-19
+  when authorizing contract revision 1.3.0; owner authorization envelope
+  countersigned 2026-08-19T17:24:18Z.
+materialized_by:
+  attempt: 20260819T153922Z-stage6-local-closure
+  phase: '6.6'
+  routine_approval_stop: false
+ghost_protocol_definition_verbatim: |-
+  Ghost Protocol is the focused infrastructure-delivery phase beginning
+  after the local repository foundation is frozen, independently reviewed to
+  the authorized scope, and accepted by the owner under any documented
+  operational exceptions.
+
+  Ghost Protocol ends when the initial Hana-X AI infrastructure and
+  model-delivery objectives are operationally delivered and accepted.
+
+  During Ghost Protocol:
+
+  - infrastructure implementation is the primary mission;
+  - HXS-1 is delivered first, followed by the repeatable HXS-2 through
+    HXS-4 pattern;
+  - governance operates as guardrails rather than the primary work product;
+  - evidence and agent report-out remain mandatory;
+  - scope drift is prohibited;
+  - unresolved GitHub control-plane work remains governed backlog;
+  - no claim of remote CI enforcement is permitted until Stage 5B completes.
+definition_source: >-
+  Owner decision D-8 (decided 2026-08-19), recorded verbatim in
+  governance/reports/agent-runs/hx-bootstrap-implementer/20260819T020910Z-stage5b-deferred-checkpoint/report.md
+  section 15 and in Stage 6 contract 1.3.0 section 7.
+accepted_temporary_limitations:
+- no GitHub CI enforcement
+- no CodeRabbit production review
+- no protected-branch enforcement
+- no required-check binding
+- no remote repository acceptance
+- repository currently public, with publication prohibited
+- Stage 5B remains deferred
+permitted_activity:
+- local infrastructure implementation from hxs-cp
+- HXS-1 delivery followed by the approved repeatable HXS-2 through HXS-4 pattern
+- local evidence, reporting, testing, optimization and rollback
+- no GitHub publication
+hard_guard: >-
+  No branch, foundation artifact, infrastructure configuration, evidence
+  bundle or implementation result may be pushed while Hana-X-AI/HX-Ai-Platform
+  remains public.
+expiration_earliest_of:
+- '2026-09-18T01:26:03Z'
+- completion of the initial Ghost Protocol delivery
+- any material expansion of mission scope
+- any proposed repository publication
+- owner revocation
+renewal: >-
+  Renewal requires an explicit owner decision, but routine work inside the
+  unexpired exception does not.
+does_not_waive:
+- Library Read Gates
+- agent report-out
+- evidence retention
+- deterministic validation
+- storage-identity controls
+- credential protections
+- Tessa's scoped independent validation
+- final owner acceptance
+effectiveness_conditions:
+- Tessa's scoped independent validation of the frozen Stage 6 commit
+- final owner acceptance
+companion_standard: governance/policy/ghost-protocol-autonomous-execution-standard.md
+notes: >-
+  Neither this record nor its companion standard enters Ghost Protocol. This
+  exception is effective only after Tessa's scoped validation and final owner
+  acceptance; until both effectiveness conditions are met, no agent may act
+  on this exception. The deferred Stage 5B GitHub control-plane work remains
+  governed backlog under the four HX-BL-STAGE5B items and is not closed,
+  waived, or hidden by this record.

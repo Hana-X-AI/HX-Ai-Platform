@@ -1,0 +1,148 @@
+schema: hx-owner-authorization@1
+envelope_role: >-
+  Permission gate only. Carries no execution instructions. The approved task-packet.md is the sole
+  source of instructions. Execution requires both artifacts to verify AND this envelope to be
+  countersigned. Every invocation, initial and resume, revalidates both.
+
+status: PENDING OWNER COUNTERSIGNATURE
+countersigned_by: null
+countersigned_utc: null
+authorized_packet_sha256: null
+authorized_baseline: null
+status_note: >-
+  NOT an authorization to execute. Becomes effective only when the owner countersigns the exact
+  task_packet_sha256 below AND replaces owner_approval_statement with an affirmative statement.
+  Until both are done, preflight MUST treat the packet as NOT AUTHORIZED and stop BLOCKED.
+
+countersignature_completeness_rule: >-
+  A countersignature is complete only when status is AUTHORIZED, countersigned_by and
+  countersigned_utc are non-null, authorized_packet_sha256 equals the packet digest,
+  authorized_baseline equals the operational baseline, AND owner_approval_statement is affirmative
+  rather than the PENDING template. An envelope that satisfies some but not all of these is
+  internally inconsistent and MUST stop BLOCKED. This rule exists because contract 1.2.0's envelope
+  was countersigned with status AUTHORIZED while its approval statement remained PENDING, and
+  invocation i01 correctly refused to execute.
+
+owner: Hana-X Chief AI Officer (Jarvis Richardson)
+authorization_envelope_created_utc: '2026-08-19T00:54:12Z'
+
+contract_revision: 1.3.0
+canonical_attempt_id: 20260819T005412Z-stage5b-github-control-plane
+operational_baseline: 6bba6f2aab48aa6bd397a6d9f5ef9ef7c2bf3ad8
+task_packet_sha256: 82c7fbbe018769e52ad06b95c21665120be58bd459c2c807b3301a936a6f4f72
+permission_mode: auto
+
+accepted_contract_artifacts:
+  contract_md_sha256: f33f7ecdd9c298776a471a0605bd126a660b4c4f47b7410a92b7fed02920c92d
+  path_manifest_sha256: 2bbf980980e2b1662e37486abf294ff264ff6d206556813061d3950c8ef1c5c4
+  execution_state_schema_sha256: 28546dd7cb83e484dee1e43270977274ed91759546b02e7f1e0881c659ddf799
+  validate_contract_sha256: 841180e03f7f5087abfb8f8153e5d9e5550367fa969ae669875ed98bf238de6e
+
+superseded_predecessor:
+  task_packet_sha256: 5de3d6f541db8c49d978f8829b0ca3e82a6cd48dd4f47768a4fd052ad442d305
+  contract_revision: 1.2.0
+  reason: authentication method changed from SSH deploy key to fine-grained repository-scoped PAT
+  disposition: retained unmodified; invocation i01 returned BLOCKED with zero mutation
+
+authentication_method:
+  type: fine-grained repository-scoped GitHub PAT
+  entry: gh auth login --with-token with hidden terminal input
+  token_never: [arguments, URLs, logs, evidence, chat, shell history, Git configuration, remote URLs, environment dumps]
+  scope: HX-Ai-Platform only; no organization-wide access
+  verify: [authenticated GitHub login, Hana-X-AI ownership, repository-admin role, token expiration, effective permissions]
+  stop_blocked_if: [token pending organization approval, required permission absent, login not an approved owner identity,
+    repository not owned by Hana-X-AI, role not repository admin, token expired]
+  lifecycle: retain through Stage 6, Tessa, and merge; then gh auth logout AND owner revokes the token
+
+reversed_prohibitions_authorized_here_only:
+  - gh auth setup-git
+  - rewriting origin
+  - HTTPS token transport
+
+authorized_local_mutations:
+  - id: LM1
+    action: rewrite origin SSH -> HTTPS
+    to: https://github.com/Hana-X-AI/HX-Ai-Platform.git
+    former: git@github-hx-ai-platform:Hana-X-AI/HX-Ai-Platform.git
+    rollback: git remote set-url origin git@github-hx-ai-platform:Hana-X-AI/HX-Ai-Platform.git
+  - id: LM2
+    action: gh auth setup-git credential helper
+    rollback: remove the gh credential helper entry
+
+authorized_scope:
+  statement: Execute Stage 5B only, as defined by the approved packet, its canonical path manifest, and the execution-state schema.
+  execution_modes: [INITIAL, RESUME]
+  resume_authorized: true
+  resume_may_not_restart_from_5B_0: true
+  phases: 9
+  remote_mutations: 8
+  local_mutations: 2
+  mandatory_owner_action_gates: 2
+  conditional_owner_action_gates: 3
+  total_owner_action_gates: 5
+  fixed_repository_files_total: 31
+  new_repository_directories: 8
+  tracked_modifications: 2
+  fixed_staging_total: 33
+  dynamic_child_invocation_captures: derived at completion from execution-state.yaml
+  must_remain_present:
+    - remote branch bootstrap/repository-foundation
+    - the PRIMARY Stage 5B draft pull request
+    - the existing SSH deploy key and ~/.ssh/config
+
+prohibited_scope:
+  - embedding the PAT in Git configuration
+  - embedding the PAT in any remote URL
+  - displaying, logging, or retaining the PAT anywhere
+  - organization-wide or non-repository-scoped token access
+  - proceeding while the token is pending organization approval
+  - deleting or modifying the existing SSH deploy key or ~/.ssh/config
+  - clearing GATE-M1 under the superseded 1.2.0 packet
+  - direct push to main
+  - force-push
+  - PR merge
+  - release or deployment
+  - Stage 6
+  - Tessa validation
+  - Ghost Protocol
+  - infrastructure or model-server contact
+  - making CodeRabbit a required check during this stage
+  - closing the primary draft pull request
+  - deleting bootstrap/repository-foundation
+  - any remote operation outside RM1-RM8
+  - manufacturing, bypassing, simulating, or answering an owner interaction
+  - implementer-initiated rollback
+  - automatic restart from 5B.0 on a resumed invocation
+  - cleaning up negative-test assets before GitHub enforcement is proven
+
+pre_mutation_gates:
+  - owner countersignature complete per countersignature_completeness_rule
+  - task-packet.md matches task_packet_sha256
+  - task-packet.sha256 verifies
+  - owner-authorization.yaml verifies against owner-authorization.sha256
+  - contract revision, canonical attempt ID, baseline, permission mode, and packet digest agree across packet and envelope
+  - shipped path-manifest and execution-state schema digests equal the accepted values
+  - repository HEAD equals the operational baseline
+  - packet-consistency validator passes all assertions
+  - INITIAL mode - working tree clean, no declared Stage 5B target path exists, origin still the former SSH URL
+  - RESUME mode - valid execution state, all existing Stage 5B paths authorized by completed or active phases,
+    completed mutations reverified, next phase is the first incomplete phase
+  - execution state and observed reality agree, else stop BLOCKED
+  - no token material present in any artifact
+
+on_gate_failure: stop BLOCKED before mutation
+
+post_execution:
+  required_report: [execution mode and child invocation ID, per-phase results, RM1-RM8 and LM1-LM2 records,
+    owner-gate dispositions, authentication verification without credential content, invocation registry,
+    exact git status including origin, evidence digests, deviations, unresolved findings]
+  checkpoint_commit: not authorized; requires separate owner authorization
+
+owner_approval_statement: >-
+  PENDING. To authorize, the owner must set status to AUTHORIZED, record countersigned_by and
+  countersigned_utc, set authorized_packet_sha256 to
+  82c7fbbe018769e52ad06b95c21665120be58bd459c2c807b3301a936a6f4f72 and authorized_baseline to
+  6bba6f2aab48aa6bd397a6d9f5ef9ef7c2bf3ad8, AND replace this statement with an affirmative
+  first-person approval. All five are required; a partial countersignature stops BLOCKED.
+
+independent_validation: PENDING - after Stage 6 only; not claimed by any implementer

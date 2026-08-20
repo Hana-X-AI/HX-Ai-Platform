@@ -1,0 +1,110 @@
+schema: import-manifest@1
+contract_revision: 1.3.0
+importing_attempt: 20260819T153922Z-stage6-local-closure
+imported_attempt: 20260819T005412Z-stage5b-github-control-plane
+scope: Stage 5B canonical attempt — external packet bundle under packet/ and contract 1.3.0 bundle under contract/; subdirectories
+  because both bundles carry same-named files at identical digests and a flat import would collide
+import_timestamp_utc: '2026-08-19T18:19:16Z'
+artifacts:
+- source: /home/hxsa/.local/state/hx-ai-platform/task-packets/20260819T005412Z-stage5b-github-control-plane/task-packet.md
+  destination: evidence/hxs-cp/repository-foundation/20260819T005412Z-stage5b-github-control-plane/packet/task-packet.md
+  kind: packet
+  byte_sha256: 82c7fbbe018769e52ad06b95c21665120be58bd459c2c807b3301a936a6f4f72
+  byte_count: 19456
+- source: /home/hxsa/.local/state/hx-ai-platform/task-packets/20260819T005412Z-stage5b-github-control-plane/task-packet.sha256
+  destination: evidence/hxs-cp/repository-foundation/20260819T005412Z-stage5b-github-control-plane/packet/task-packet.sha256
+  kind: sidecar
+  byte_sha256: d42f16a9dcb4b71716bdf0561f8d148b0275c82018601300171407e7d6feb051
+  byte_count: 81
+- source: /home/hxsa/.local/state/hx-ai-platform/task-packets/20260819T005412Z-stage5b-github-control-plane/owner-authorization.yaml
+  destination: evidence/hxs-cp/repository-foundation/20260819T005412Z-stage5b-github-control-plane/packet/owner-authorization.yaml
+  kind: envelope
+  byte_sha256: 1e460061d9bc171bd017a2923c3cad1c45317b403f5e5350052a65d20095a730
+  byte_count: 7522
+- source: /home/hxsa/.local/state/hx-ai-platform/task-packets/20260819T005412Z-stage5b-github-control-plane/owner-authorization.sha256
+  destination: evidence/hxs-cp/repository-foundation/20260819T005412Z-stage5b-github-control-plane/packet/owner-authorization.sha256
+  kind: sidecar
+  byte_sha256: 08a1ad0a740af7a3fb3e434f568f66fdeaf5531ccc913d02feb5226439e559ad
+  byte_count: 91
+- source: /home/hxsa/.local/state/hx-ai-platform/task-packets/20260819T005412Z-stage5b-github-control-plane/path-manifest.yaml
+  destination: evidence/hxs-cp/repository-foundation/20260819T005412Z-stage5b-github-control-plane/packet/path-manifest.yaml
+  kind: manifest
+  byte_sha256: 2bbf980980e2b1662e37486abf294ff264ff6d206556813061d3950c8ef1c5c4
+  byte_count: 16783
+- source: /home/hxsa/.local/state/hx-ai-platform/task-packets/20260819T005412Z-stage5b-github-control-plane/execution-state.schema.yaml
+  destination: evidence/hxs-cp/repository-foundation/20260819T005412Z-stage5b-github-control-plane/packet/execution-state.schema.yaml
+  kind: schema
+  byte_sha256: 28546dd7cb83e484dee1e43270977274ed91759546b02e7f1e0881c659ddf799
+  byte_count: 4276
+- source: /home/hxsa/.local/state/hx-ai-platform/task-packets/20260819T005412Z-stage5b-github-control-plane/validate-packet.py
+  destination: evidence/hxs-cp/repository-foundation/20260819T005412Z-stage5b-github-control-plane/packet/validate-packet.py
+  kind: validator
+  byte_sha256: f53fb2c5791dc8310c1d936b43eda09f68a2649e34ae72e943ee8dcf7c530c98
+  byte_count: 14534
+- source: /home/hxsa/.local/state/hx-ai-platform/task-packets/20260819T005412Z-stage5b-github-control-plane/validation-results.json
+  destination: evidence/hxs-cp/repository-foundation/20260819T005412Z-stage5b-github-control-plane/packet/validation-results.json
+  kind: validation-record
+  byte_sha256: c0a7e7f92a7e5cd2ace8f6b92fbfb7f7275f18d03e041f4559b380f4365fea9a
+  byte_count: 8586
+- source: /home/hxsa/.local/state/hx-ai-platform/task-packets/20260819T005412Z-stage5b-github-control-plane/SHA256SUMS
+  destination: evidence/hxs-cp/repository-foundation/20260819T005412Z-stage5b-github-control-plane/packet/SHA256SUMS
+  kind: sidecar
+  byte_sha256: d036aa5a21dab7abf303d89c2f07510d36557487c758ba6c43749a017c84963f
+  byte_count: 436
+- source: /home/hxsa/.local/state/hx-ai-platform/contracts/20260819T010000Z-stage5b-rev1.3.0/contract.md
+  destination: evidence/hxs-cp/repository-foundation/20260819T005412Z-stage5b-github-control-plane/contract/contract.md
+  kind: contract
+  byte_sha256: f33f7ecdd9c298776a471a0605bd126a660b4c4f47b7410a92b7fed02920c92d
+  byte_count: 5356
+- source: /home/hxsa/.local/state/hx-ai-platform/contracts/20260819T010000Z-stage5b-rev1.3.0/path-manifest.yaml
+  destination: evidence/hxs-cp/repository-foundation/20260819T005412Z-stage5b-github-control-plane/contract/path-manifest.yaml
+  kind: manifest
+  byte_sha256: 2bbf980980e2b1662e37486abf294ff264ff6d206556813061d3950c8ef1c5c4
+  byte_count: 16783
+- source: /home/hxsa/.local/state/hx-ai-platform/contracts/20260819T010000Z-stage5b-rev1.3.0/execution-state.schema.yaml
+  destination: evidence/hxs-cp/repository-foundation/20260819T005412Z-stage5b-github-control-plane/contract/execution-state.schema.yaml
+  kind: schema
+  byte_sha256: 28546dd7cb83e484dee1e43270977274ed91759546b02e7f1e0881c659ddf799
+  byte_count: 4276
+- source: /home/hxsa/.local/state/hx-ai-platform/contracts/20260819T010000Z-stage5b-rev1.3.0/validate-contract.py
+  destination: evidence/hxs-cp/repository-foundation/20260819T005412Z-stage5b-github-control-plane/contract/validate-contract.py
+  kind: validator
+  byte_sha256: 841180e03f7f5087abfb8f8153e5d9e5550367fa969ae669875ed98bf238de6e
+  byte_count: 8729
+- source: /home/hxsa/.local/state/hx-ai-platform/contracts/20260819T010000Z-stage5b-rev1.3.0/SHA256SUMS
+  destination: evidence/hxs-cp/repository-foundation/20260819T005412Z-stage5b-github-control-plane/contract/SHA256SUMS
+  kind: sidecar
+  byte_sha256: e9fb757c8cbcaacbf2a29d2384e5544f749aa3803f3474e2e1e5e3aa3f86bd89
+  byte_count: 344
+- source: /home/hxsa/.local/state/hx-ai-platform/contracts/20260819T010000Z-stage5b-rev1.3.0/validation-results.json
+  destination: evidence/hxs-cp/repository-foundation/20260819T005412Z-stage5b-github-control-plane/contract/validation-results.json
+  kind: validation-record
+  byte_sha256: 6bce9c5e92e97ed4b42836011f245ea89c898366882ea8232032705bcd1bf1da
+  byte_count: 4514
+post_import_canonical_state:
+  canonical_retained_copy: evidence/hxs-cp/repository-foundation/20260819T005412Z-stage5b-github-control-plane/
+  embedded_manifest_state: historical
+  external_provisional_copy: retained
+  supersession: none
+  note: the imported Stage 5B contract bundle's own revision 1.3.0 is distinct from the Stage 6 contract revision 1.3.0 under
+    which this import runs
+notes:
+- All fifteen artifacts imported byte-identically; post-copy SHA-256 equals the pinned digest for every artifact.
+- 'packet/ and contract/ subdirectory layout per the path manifest layout_note: path-manifest.yaml and execution-state.schema.yaml
+  appear in both bundles at identical digests; a flat import would collide.'
+- The Stage 5B safe-stop evidence files (github-readonly-observations.json, local-control-plane-state.txt, manifest.yaml)
+  were committed by the Stage 5B checkpoint and are not re-imported.
+- Historical embedded state in every imported artifact is retained verbatim; nothing is rewritten in place.
+provenance_only_not_imported:
+- path: contracts/20260818T233000Z-stage5b-github-control-plane
+  kind: directory
+  sha256: 0bbf530ac5f302a490640d3664c9cd200345d94e8019a56687171872e8e2c7e6
+  reason: superseded stage5b contract 1.0.0; provenance-only
+- path: contracts/20260818T234500Z-stage5b-github-control-plane-rev1.1.0
+  kind: directory
+  sha256: 1d9b57fd22977f218b8e3ae3d8f82cb8fe61fde201531241082bee96872a7edf
+  reason: superseded stage5b contract 1.1.0; provenance-only
+- path: task-packets/20260818T235503Z-stage5b-github-control-plane
+  kind: directory
+  sha256: 03664756a846c1bb011b509b1e91fb4617a32e339fc9c4c85c0fc2c8832d8208
+  reason: superseded stage5b packet (contract 1.1.0 era), never executed; provenance-only

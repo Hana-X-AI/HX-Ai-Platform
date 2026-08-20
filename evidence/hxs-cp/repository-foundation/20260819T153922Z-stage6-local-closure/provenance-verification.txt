@@ -1,0 +1,34 @@
+Stage 6 phase 6.2 — crash and recovery provenance verification
+attempt: 20260819T153922Z-stage6-local-closure
+operational_baseline: bb671470989452eca26920b831dd395ba0cea6af
+scope: verifies that the committed provenance records reproduce at their recorded digests; adds no new provenance claim
+
+PASS committed record unchanged at baseline bb67147: governance/reports/agent-runs/hx-bootstrap-implementer/20260819T020910Z-stage5b-deferred-checkpoint/report.md
+PASS committed record unchanged at baseline bb67147: governance/reports/agent-runs/hx-bootstrap-implementer/20260819T020910Z-stage5b-deferred-checkpoint/manifest.yaml
+PASS committed record unchanged at baseline bb67147: governance/reports/agent-runs/hx-bootstrap-implementer/20260819T020910Z-stage5b-deferred-checkpoint/library-read-receipt.yaml
+PASS committed record unchanged at baseline bb67147: governance/reports/agent-runs/hx-bootstrap-implementer/20260819T005412Z-stage5b-github-control-plane/report.md
+PASS committed record unchanged at baseline bb67147: governance/reports/agent-runs/hx-bootstrap-implementer/20260819T005412Z-stage5b-github-control-plane/manifest.yaml
+PASS committed record unchanged at baseline bb67147: governance/reports/agent-runs/hx-bootstrap-implementer/20260819T005412Z-stage5b-github-control-plane/library-read-receipt.yaml
+PASS committed record unchanged at baseline bb67147: governance/reports/agent-runs/index.yaml
+PASS report section 4 carries provider Anthropic
+PASS report section 4 carries model claude-opus-5[1m]
+PASS report section 4 carries Claude Code 2.1.235
+PASS report section 4 carries Claude Max login
+PASS report section 4 carries session a841a310-93ab-4677-908c-547c4f122f7d
+PASS report section 4 carries session kind interactive
+PASS report section 4 carries explicit Kimi/DeepSeek negation
+PASS report section 4 carries checkpoint-preparation route harness-reported kimi-k3
+PASS manifest provider.crash_recovery_implementer carries the owner attestation
+PASS manifest provider block carries the explicit Kimi/DeepSeek negation
+PASS manifest provider.checkpoint_preparation_actual records harness-reported kimi-k3
+PASS manifest provider.packet_designated_uninvoked records DeepSeek never invoked
+PASS index entry 7 receipt_canonical_sha256 reproduces: 2ae00f195d3c09ab5ad5cb3bb69cf55aa1d9c968fa31a1d095d7406d65e17ffa
+PASS index entry 8 receipt_canonical_sha256 reproduces: d893c12e8682292ac5e9fb3959e2d9b615eaba985b37555d3bee5ebaa8730385
+PASS safe-stop receipt self-digest equals canonical digest: 2ae00f195d3c09ab5ad5cb3bb69cf55aa1d9c968fa31a1d095d7406d65e17ffa
+PASS deferred-checkpoint receipt self-digest equals canonical digest: d893c12e8682292ac5e9fb3959e2d9b615eaba985b37555d3bee5ebaa8730385
+PASS index entry 7 provider records Anthropic claude-opus-5[1m] safe-stop finalization after a crash
+PASS index entry 8 provider records the full recovery provenance and the kimi-k3 preparation route
+PASS index entry 7 records STOPPED - DEFERRED BY OWNER WITH VERIFIED BLOCKERS
+PASS index entry 8 records COMPLETE with related_attempt the canonical Stage 5B attempt
+
+result: PASS — all committed crash/recovery provenance records reproduce at their recorded digests; no new provenance claim added

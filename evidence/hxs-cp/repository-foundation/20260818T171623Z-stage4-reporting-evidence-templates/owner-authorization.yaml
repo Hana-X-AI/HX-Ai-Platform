@@ -1,0 +1,75 @@
+schema: hx-owner-authorization@1
+envelope_role: >-
+  Permission gate only. This envelope grants authority; it carries no execution
+  instructions. The approved task-packet.md is the sole source of instructions.
+  Execution requires both artifacts to verify independently.
+
+owner: Hana-X Chief AI Officer (Jarvis Richardson)
+authorization_envelope_created_utc: '2026-08-18T17:26:34Z'
+
+contract_revision: 1.2.0
+task_id: 20260818T171623Z-stage4-reporting-evidence-templates
+operational_baseline: 5d16c0885300b28d0272310b5e605d43ddc9eea5
+task_packet_sha256: 7abe68067a80e743a9666c075eaa91e175b435cb7984000c8a63e414728bad06
+permission_mode: auto
+
+authorized_scope:
+  statement: >-
+    Execute Stage 4 exactly as defined by the approved packet and its canonical
+    path manifest.
+  mutation_boundary_source: path-manifest.yaml derived_counts
+  new_repository_files: 63
+  new_repository_directories: 33
+  imported_external_artifacts: 32
+  tracked_modifications: 1
+  tracked_modification_paths:
+    - specs/repository-foundation/spec.md
+
+prohibited_scope:
+  - no Stage 5 work
+  - no software installation
+  - no host contact
+  - no deployment
+  - no additional repository paths
+  - no commit, push, or merge
+  - no execution of predecessor packets
+  - no fabricated receipts
+  - no mutation of retained historical evidence
+
+pre_mutation_gates:
+  - task-packet.md matches the approved SHA-256
+  - task-packet.sha256 verifies
+  - owner-authorization.yaml verifies against owner-authorization.sha256
+  - contract revision, task ID, baseline, permission mode, and packet digest agree
+    across the packet bundle and this envelope
+  - repository HEAD equals the approved baseline
+  - working tree is clean
+  - all 32 external source paths and digests still match
+  - the packet-consistency validator passes all 16 assertions
+  - all four corrected schema digests match
+  - no Stage 4, Stage 5, or Stage 6 target path already exists
+
+on_gate_failure: stop BLOCKED before mutation
+
+post_execution:
+  required_report:
+    - terminal state
+    - C01-C30 results
+    - exact repository status
+    - affected-file hashes
+    - canonical report-index entries
+    - deviations
+    - unresolved findings
+  checkpoint_commit: not authorized; requires separate owner authorization
+
+owner_approval_statement: >-
+  I approve contract revision 1.2.0 and the immutable task packet identified by
+  SHA-256 7abe68067a80e743a9666c075eaa91e175b435cb7984000c8a63e414728bad06 for
+  execution against operational baseline
+  5d16c0885300b28d0272310b5e605d43ddc9eea5 under permission mode auto, within
+  the authorized scope and subject to the prohibited scope recorded above. If
+  every pre-mutation gate passes, execution proceeds immediately and no further
+  owner approval is required. If any value differs, execution stops BLOCKED
+  before mutation. A checkpoint commit remains separately authorized only.
+
+independent_validation: PENDING - not claimed by any implementer

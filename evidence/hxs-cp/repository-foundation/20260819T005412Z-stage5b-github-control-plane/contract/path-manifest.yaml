@@ -1,0 +1,309 @@
+schema: stage5b-path-manifest@3
+contract_revision: 1.3.0
+canonical_attempt_id: 20260819T005412Z-stage5b-github-control-plane
+phase: 5B
+operational_baseline: 6bba6f2aab48aa6bd397a6d9f5ef9ef7c2bf3ad8
+branch: bootstrap/repository-foundation
+agent_id: hx-bootstrap-implementer
+governing_standard:
+  id: HX-SD-CI-001
+  version: '2.4'
+  status: ADOPTED
+  sha256: 512238163a1a3b2fa2d403dc187c303d294b993615424fe30f7e7a0c8811d67e
+canonical_identity_binding:
+  rule: The canonical attempt ID appears identically in contract, path manifest, task packet, authorization envelope, execution-state
+    path, report-bundle paths, evidence paths, and invocation-capture parent path.
+  child_invocation_pattern: ^20260819T005412Z-stage5b-github-control-plane-i(0[1-9]|[1-9][0-9])$
+  child_ids_replace_canonical: false
+execution_state:
+  path: /home/hxsa/.local/state/hx-ai-platform/executions/20260819T005412Z-stage5b-github-control-plane/execution-state.yaml
+  sidecar: /home/hxsa/.local/state/hx-ai-platform/executions/20260819T005412Z-stage5b-github-control-plane/execution-state.sha256
+  dir_mode: '0700'
+  file_mode: '0600'
+  atomic_updates: true
+  role: routing and recovery control - NOT independent truth; every resume reconciles it against Git, GitHub, App, PR, and
+    ruleset evidence
+  on_disagreement: stop BLOCKED
+  on_missing_state_with_existing_mutation: stop BLOCKED for explicit recovery review; never silently adopt or repeat
+capture_model:
+  parent: /home/hxsa/.local/state/hx-ai-platform/session-capture/20260819T005412Z-stage5b-github-control-plane/
+  child: /home/hxsa/.local/state/hx-ai-platform/session-capture/20260819T005412Z-stage5b-github-control-plane/<child-invocation-id>/
+  per_child_files:
+  - stdout.log
+  - stderr.log
+  - invocation-metadata.yaml
+  never_overwrite: true
+attempt_statuses:
+- READY
+- RUNNING
+- AWAITING_OWNER_ACTION
+- BLOCKED
+- FAILED
+- COMPLETE
+awaiting_owner_action_is_not_failure: true
+sets:
+  implementation_files: []
+  report_bundle_files:
+  - governance/reports/agent-runs/hx-bootstrap-implementer/20260819T005412Z-stage5b-github-control-plane/report.md
+  - governance/reports/agent-runs/hx-bootstrap-implementer/20260819T005412Z-stage5b-github-control-plane/manifest.yaml
+  - governance/reports/agent-runs/hx-bootstrap-implementer/20260819T005412Z-stage5b-github-control-plane/library-read-receipt.yaml
+  evidence_files:
+  - evidence/hxs-cp/repository-foundation/20260819T005412Z-stage5b-github-control-plane/import-manifest.yaml
+  - evidence/hxs-cp/repository-foundation/20260819T005412Z-stage5b-github-control-plane/invocation-registry.yaml
+  - evidence/hxs-cp/repository-foundation/20260819T005412Z-stage5b-github-control-plane/remote-state/repository-metadata.json
+  - evidence/hxs-cp/repository-foundation/20260819T005412Z-stage5b-github-control-plane/remote-state/account-type.json
+  - evidence/hxs-cp/repository-foundation/20260819T005412Z-stage5b-github-control-plane/remote-state/installed-apps.json
+  - evidence/hxs-cp/repository-foundation/20260819T005412Z-stage5b-github-control-plane/remote-state/rulesets-before.json
+  - evidence/hxs-cp/repository-foundation/20260819T005412Z-stage5b-github-control-plane/remote-state/rulesets-after.json
+  - evidence/hxs-cp/repository-foundation/20260819T005412Z-stage5b-github-control-plane/remote-state/branch-protection-before.json
+  - evidence/hxs-cp/repository-foundation/20260819T005412Z-stage5b-github-control-plane/remote-state/branch-protection-after.json
+  - evidence/hxs-cp/repository-foundation/20260819T005412Z-stage5b-github-control-plane/remote-state/remote-refs-before.txt
+  - evidence/hxs-cp/repository-foundation/20260819T005412Z-stage5b-github-control-plane/remote-state/remote-refs-after.txt
+  - evidence/hxs-cp/repository-foundation/20260819T005412Z-stage5b-github-control-plane/provisioning/gh-version.txt
+  - evidence/hxs-cp/repository-foundation/20260819T005412Z-stage5b-github-control-plane/provisioning/gh-package-source.txt
+  - evidence/hxs-cp/repository-foundation/20260819T005412Z-stage5b-github-control-plane/provisioning/gh-auth-status-redacted.txt
+  - evidence/hxs-cp/repository-foundation/20260819T005412Z-stage5b-github-control-plane/owner-gates/gate-m1-verification.json
+  - evidence/hxs-cp/repository-foundation/20260819T005412Z-stage5b-github-control-plane/owner-gates/gate-m2-verification.json
+  - evidence/hxs-cp/repository-foundation/20260819T005412Z-stage5b-github-control-plane/owner-gates/conditional-gate-dispositions.json
+  - evidence/hxs-cp/repository-foundation/20260819T005412Z-stage5b-github-control-plane/pull-request/primary-pull-request.json
+  - evidence/hxs-cp/repository-foundation/20260819T005412Z-stage5b-github-control-plane/pull-request/check-runs.json
+  - evidence/hxs-cp/repository-foundation/20260819T005412Z-stage5b-github-control-plane/pull-request/coderabbit-check-identity.json
+  - evidence/hxs-cp/repository-foundation/20260819T005412Z-stage5b-github-control-plane/negative-tests/aggregate-gate-failure-run.json
+  - evidence/hxs-cp/repository-foundation/20260819T005412Z-stage5b-github-control-plane/negative-tests/mergeability-blocked-evidence.json
+  - evidence/hxs-cp/repository-foundation/20260819T005412Z-stage5b-github-control-plane/negative-tests/results.md
+  - evidence/hxs-cp/repository-foundation/20260819T005412Z-stage5b-github-control-plane/negative-tests/cleanup-evidence.json
+  - evidence/hxs-cp/repository-foundation/20260819T005412Z-stage5b-github-control-plane/mutations/rm-ledger.yaml
+  - evidence/hxs-cp/repository-foundation/20260819T005412Z-stage5b-github-control-plane/provisioning/token-scope-verification.json
+  - evidence/hxs-cp/repository-foundation/20260819T005412Z-stage5b-github-control-plane/provisioning/origin-rewrite-record.json
+  - evidence/hxs-cp/repository-foundation/20260819T005412Z-stage5b-github-control-plane/provisioning/git-credential-config-redacted.txt
+directories:
+- governance/reports/agent-runs/hx-bootstrap-implementer/20260819T005412Z-stage5b-github-control-plane
+- evidence/hxs-cp/repository-foundation/20260819T005412Z-stage5b-github-control-plane
+- evidence/hxs-cp/repository-foundation/20260819T005412Z-stage5b-github-control-plane/remote-state
+- evidence/hxs-cp/repository-foundation/20260819T005412Z-stage5b-github-control-plane/provisioning
+- evidence/hxs-cp/repository-foundation/20260819T005412Z-stage5b-github-control-plane/owner-gates
+- evidence/hxs-cp/repository-foundation/20260819T005412Z-stage5b-github-control-plane/pull-request
+- evidence/hxs-cp/repository-foundation/20260819T005412Z-stage5b-github-control-plane/negative-tests
+- evidence/hxs-cp/repository-foundation/20260819T005412Z-stage5b-github-control-plane/mutations
+tracked_modifications:
+- path: governance/registries/ci-control-registry.yaml
+  reason: record verified as-built ruleset, required-check binding, expected App source, account type, verification_status
+    (5B.7)
+- path: governance/reports/agent-runs/index.yaml
+  reason: governed report indexing - declared per the D-A forward correction
+remote_mutations:
+- id: RM1
+  phase: 5B.3
+  action: publish branch bootstrap/repository-foundation
+  detect: query remote ref refs/heads/bootstrap/repository-foundation
+  compare: expected SHA equals the authorized baseline
+  act: publish only if absent
+  verify: remote ref resolves to the expected SHA
+  already_complete_if: present at the exact expected SHA - record verified completion without repushing
+  stop_blocked_if: present at any other SHA
+  must_remain_present: true
+- id: RM2
+  phase: 5B.4
+  action: install/authorize the CodeRabbit GitHub App
+  detect: query installed Apps and repository access
+  compare: exact repository-scoped access
+  act: invoke GATE-M2 only if absent
+  verify: installation and repository authorization observed
+  already_complete_if: exact access already exists - verify and record
+  stop_blocked_if: broader or conflicting access exists
+  owner_gate: GATE-M2
+- id: RM3
+  phase: 5B.5
+  action: open the PRIMARY draft pull request head->main
+  detect: search PRs by repository, head branch, base main, head SHA
+  compare: exact match including draft state
+  act: create only if no exact match
+  verify: PR number, head SHA, base SHA, draft state
+  already_complete_if: an exact matching draft PR exists - reuse
+  stop_blocked_if: a non-matching or non-draft PR exists for the same head
+  never: create a duplicate
+  must_remain_open: true
+- id: RM4
+  phase: 5B.6
+  action: create and publish the negative-test scratch branch
+  detect: query scratch branch and expected test commit
+  compare: branch present at expected test commit
+  act: create only if absent
+  verify: branch resolves to the expected test commit
+  already_complete_if: present at the expected commit
+  stop_blocked_if: mismatched branch or commit
+- id: RM5
+  phase: 5B.6
+  action: open the negative-test draft pull request
+  detect: search PRs by head=scratch branch, base=main
+  compare: exact match including draft state
+  act: create only if no exact match
+  verify: PR number and draft state
+  already_complete_if: the matching draft PR exists - reuse
+  never: create a duplicate
+- id: RM6
+  phase: 5B.7
+  action: reconcile ruleset 20167729 in place
+  detect: read ruleset 20167729 immediately before mutation
+  compare: approved identity and compatibility rules; target control set
+  act: reconcile in place only if it passes
+  verify: re-read after mutation and compare to target
+  already_complete_if: state already equals target - record verified completion without rewriting
+  stop_blocked_if: absent, belongs elsewhere, targets another branch, conflicts, differs unexpectedly, or cannot be safely
+    reconciled
+  never: create a replacement ruleset without a new owner decision
+- id: RM7
+  phase: 5B.8
+  action: close the negative-test draft pull request
+  precondition: 'ruleset enforcement proven: the failing negative-test PR is blocked from merge specifically because required
+    hx-aggregate-gate is failing, with evidence captured'
+  detect: resolve the exact negative-test PR
+  act: close only that PR
+  verify: closed state recorded
+  already_complete_if: already closed with matching identity
+  never: close the primary PR
+  class: authorized-lifecycle-cleanup
+  is_rollback: false
+- id: RM8
+  phase: 5B.8
+  action: delete the negative-test scratch branch
+  precondition: RM7 verified complete
+  detect: resolve the exact scratch branch
+  act: delete only that branch
+  verify: ref absent
+  already_complete_if: already absent after verified RM7
+  never: delete bootstrap/repository-foundation
+  class: authorized-lifecycle-cleanup
+  is_rollback: false
+dynamic_paths:
+  class: child_invocation_captures
+  location: external - not repository paths
+  pattern: /home/hxsa/.local/state/hx-ai-platform/session-capture/20260819T005412Z-stage5b-github-control-plane/20260819T005412Z-stage5b-github-control-plane-iNN/(stdout.log|stderr.log|invocation-metadata.yaml)
+  counted_statically: false
+  final_count_source: derived from execution-state.yaml invocation registry at completion
+  validator_rejects:
+  - capture absent from the execution registry
+  - registry entry without its required capture
+  - duplicate child IDs
+  - gaps in invocation numbering
+  - paths outside the permitted pattern
+  - hand-entered totals that do not reproduce
+derived_counts:
+  phases: 9
+  remote_mutations: 8
+  mandatory_owner_action_gates: 2
+  conditional_owner_action_gates: 3
+  total_owner_action_gates: 5
+  implementation_files: 0
+  report_bundle_files: 3
+  evidence_files: 28
+  fixed_repository_files_total: 31
+  new_repository_directories: 8
+  tracked_modifications: 2
+  fixed_staging_total: 33
+  dynamic_child_invocation_captures: derived at completion from execution-state.yaml
+  local_mutations: 2
+must_remain_present:
+- remote branch bootstrap/repository-foundation
+- the PRIMARY Stage 5B draft pull request
+prohibited:
+- direct push to main
+- force-push
+- PR merge
+- release or deployment
+- Stage 6
+- Tessa validation
+- Ghost Protocol
+- infrastructure or model-server contact
+- speculative workflow or organization-wide scopes
+- creating a replacement ruleset without a new owner decision
+- making CodeRabbit a required check during this stage
+- closing the primary draft pull request
+- deleting bootstrap/repository-foundation
+- any remote operation outside RM1-RM8
+- manufacturing, bypassing, simulating, or answering an owner interaction
+- retaining any token or credential
+- implementer-initiated rollback
+- automatic restart from 5B.0 on a resumed invocation
+- cleaning up negative-test assets before GitHub enforcement is proven
+- embedding the PAT in Git configuration
+- embedding the PAT in any remote URL
+- displaying, logging, or retaining the PAT in any artifact, argument, or transcript
+- organization-wide or non-repository-scoped token access
+- proceeding while the token is pending organization approval
+- deleting or modifying the existing SSH deploy key or ~/.ssh/config
+- clearing GATE-M1 under the superseded 1.2.0 packet
+supersedes:
+  revision: 1.2.0
+  packet_sha256: 5de3d6f541db8c49d978f8829b0ca3e82a6cd48dd4f47768a4fd052ad442d305
+  reason: authentication method changed from SSH deploy key to a fine-grained repository-scoped GitHub PAT
+  disposition: 1.2.0 and its packet retained unmodified; never executed to completion; invocation i01 returned BLOCKED
+authentication_planes:
+  method: fine-grained, repository-scoped GitHub Personal Access Token (PAT)
+  supersedes_method: SSH deploy key via alias github-hx-ai-platform
+  supersession_reason: The deploy public key is registered and accepted by GitHub, but the private key on hxs-cp is passphrase-protected
+    and cannot be unlocked non-interactively, so SSH authentication fails at the signature step (finding F3 revised).
+  token_entry:
+    command: gh auth login --with-token
+    input: hidden terminal input only (read -rs or equivalent); token piped on stdin
+    prohibited:
+    - token in command arguments
+    - token in URLs
+    - token in logs
+    - token in evidence
+    - token in chat
+    - token in shell history
+    - token in Git configuration
+    - token in remote URLs
+    - token in environment dumps
+  git_transport:
+    mechanism: HTTPS via the gh credential helper
+    gh_auth_setup_git: AUTHORIZED UNDER THIS REVISION ONLY - installs the gh credential helper; it does NOT embed the token
+      in Git configuration
+    origin_rewrite: AUTHORIZED UNDER THIS REVISION ONLY
+    origin_new: https://github.com/Hana-X-AI/HX-Ai-Platform.git
+    origin_former: git@github-hx-ai-platform:Hana-X-AI/HX-Ai-Platform.git
+    rollback: git remote set-url origin git@github-hx-ai-platform:Hana-X-AI/HX-Ai-Platform.git
+    ssh_alias_disposition: leave ~/.ssh/config and the deploy key untouched; do not delete or modify
+  verification_required:
+  - authenticated GitHub login
+  - Hana-X-AI ownership of HX-Ai-Platform
+  - repository-admin role
+  - token expiration
+  - effective permissions
+  scope_requirement: repository-scoped access to HX-Ai-Platform only; no organization-wide scope
+  stop_blocked_if:
+  - token pending organization approval
+  - any required permission absent
+  - login is not an approved owner identity
+  - repository not owned by Hana-X-AI
+  - role is not repository admin
+  - token already expired
+  token_lifecycle:
+    retain_through: Stage 6, Tessa validation, and merge
+    on_completion: gh auth logout AND revoke the token at GitHub
+    revocation_is_owner_action: true
+reversed_prohibitions_note: Contract 1.2.0 prohibited 'gh auth setup-git', 'rewriting origin', and 'HTTPS token transport'.
+  Owner direction of 2026-08-19 reverses all three FOR THIS REVISION ONLY, as a deliberate scoped authorization. They remain
+  prohibited outside a packet built from contract 1.3.0.
+local_mutations:
+- id: LM1
+  phase: 5B.2
+  action: rewrite origin from SSH to HTTPS
+  from: git@github-hx-ai-platform:Hana-X-AI/HX-Ai-Platform.git
+  to: https://github.com/Hana-X-AI/HX-Ai-Platform.git
+  record_former_for_rollback: true
+  rollback: git remote set-url origin git@github-hx-ai-platform:Hana-X-AI/HX-Ai-Platform.git
+  verify: git remote get-url origin equals the new HTTPS URL and contains no credential
+- id: LM2
+  phase: 5B.2
+  action: gh auth setup-git (install credential helper)
+  verify: git config --get-regexp credential shows the gh helper and no token material
+  rollback: remove the gh credential helper entry
+gate_m1_revision:
+  was: browser/device authentication via gh auth login --web
+  now: owner supplies a fine-grained repository-scoped PAT via hidden terminal input to gh auth login --with-token
+  still_a_mandatory_owner_gate: true
+  owner_supplies: the token, entered directly and never through chat
+  implementer_must_not: request, display, echo, log, or retain the token
+gate_m2_unchanged: CodeRabbit App installation remains a separate browser owner gate

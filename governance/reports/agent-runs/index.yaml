@@ -1,276 +1,317 @@
 schema: agent-run-index@1
 contract_revision: 1.2.0
+header_contract_revision_policy: 'The header contract_revision records the contract revision under which
+  the report-index plane was established (Stage 4, contract 1.2.0). A later stage never overwrites it
+  with its own revision: the contract revision governing each attempt is carried by that entry''s historical_contract_revision
+  field. Stage 5A deviation D-B (unrequested overwrite of this committed Stage 4 value, reverted) is the
+  recorded precedent. This header value changes only by explicit owner direction; index updates append
+  attempt entries and apply owner-directed corrections only.'
 attempts:
-  - attempt_id: 20260818T101138Z-stage3-library-population
-    agent_id: hx-bootstrap-implementer
-    task_id: 20260818T101138Z-stage3-library-population
-    specification_id: FOUNDATION-0001
-    provider: DeepSeek via hx-claude-deepseek
-    stage: '3'
-    historical_contract_revision: 2.1.1
-    executed_packet_sha256: 65e4fb0d36a5e83a036194b3cad8f13e588ec2230ddf383a6cdd499ec08d5f10
-    erratum_sha256: 689537ed50f3ebfc9b5e7f945647ed3b6eb13bb190733b67b68da55090e105ad
-    implementer_status: COMPLETE
-    receipt: present
-    receipt_canonical_sha256: 30e2bf9aacddb94ee0df29f13513ec5c21d4a6c8f72ca351d44111f5606c288d
-    report_path: governance/reports/agent-runs/hx-bootstrap-implementer/20260818T101138Z-stage3-library-population/
-    evidence_path: evidence/hxs-cp/repository-foundation/20260818T101138Z-stage3-library-population/
-    started_at: '2026-08-18T10:26:27Z'
-    completed_at: '2026-08-18T10:58:38Z'
-    time_source: imported Stage 3 report section 6
-    validation_status: Tessa independent validation pending
-    notes: >-
-      Implementer-level structural result only. The imported manifest retains
-      its historical embedded state (canonical_report_plane: false) verbatim;
-      post-import canonical state is recorded additively below. The imported
-      receipt retains its /tmp/hx3-acq/ staging paths byte-unchanged
-      (historical defect F1, recorded and uncorrected).
-  - attempt_id: 20260818T124500Z-stage3-schema-generalization
-    agent_id: hx-bootstrap-implementer
-    task_id: 20260818T124500Z-stage3-schema-generalization
-    specification_id: FOUNDATION-0001
-    provider: DeepSeek via hx-claude-deepseek
-    stage: '3 corrective'
-    historical_contract_revision: 1.0.1
-    executed_packet_sha256: none — executed from an approved contract without a packet
-    implementer_status: COMPLETE
-    receipt: present
-    receipt_canonical_sha256: 7f7e254701fcc313e6b4d46fd34d0f308682ff5c676cb44a0b0e1cf600af9a21
-    schema_supersession: additive — schema-supersession.yaml
-    report_path: governance/reports/agent-runs/hx-bootstrap-implementer/20260818T124500Z-stage3-schema-generalization/
-    evidence_path: evidence/hxs-cp/repository-foundation/20260818T124500Z-stage3-schema-generalization/
-    started_at: null
-    completed_at: null
-    time_source: >-
-      No explicit start/completion times in the attempt's retained artifacts.
-      Attempt-id creation timestamp 2026-08-18T12:45:00Z; receipt review_utc
-      2026-08-18T16:11:23Z.
-    validation_status: Tessa independent validation pending
-    notes: >-
-      Corrective maintenance, not Stage 4 advancement. Verification harness
-      and semantic checker imported as the record of a transient run —
-      evidence, not repository tooling.
-  - attempt_id: 20260818T115121Z-stage4-reporting-evidence-templates-r2
-    agent_id: hx-bootstrap-implementer
-    task_id: 20260818T115121Z-stage4-reporting-evidence-templates
-    specification_id: FOUNDATION-0001
-    provider: DeepSeek via hx-claude-deepseek
-    stage: '4'
-    historical_contract_revision: 1.0.2
-    executed_packet_sha256: 1f920f65fda9459450f18486d4ad57d4d5fb63a1b3ba1c8274d472a5608a31ce
-    implementer_status: BLOCKED
-    receipt: absent — cause recorded
-    report_path: governance/reports/agent-runs/hx-bootstrap-implementer/20260818T115121Z-stage4-reporting-evidence-templates-r2/
-    evidence_path: evidence/hxs-cp/repository-foundation/20260818T115121Z-stage4-reporting-evidence-templates-r2/
-    started_at: null
-    completed_at: null
-    time_source: >-
-      Run window recorded as 12:26–12:34 UTC in retained evidence
-      (session-capture timestamps cited by the superseded r4 packet).
-    validation_status: Tessa independent validation pending
-    notes: >-
-      BLOCKED at Library Read Gate step 4: the receipt schema pinned Stage 3
-      values as const, so no valid Stage 4 receipt could exist. Zero
-      repository mutation; no rollback. Defect corrected by
-      20260818T124500Z-stage3-schema-generalization. No receipt exists in the
-      bundle; the absence is the evidence.
-  - attempt_id: 20260818T115121Z-stage4-reporting-evidence-templates-r3
-    agent_id: hx-bootstrap-implementer
-    task_id: 20260818T115121Z-stage4-reporting-evidence-templates
-    specification_id: FOUNDATION-0001
-    provider: DeepSeek via hx-claude-deepseek
-    stage: '4'
-    historical_contract_revision: 1.1.0
-    executed_packet_sha256: 3de0d61f70fb024d73fa9e90d627f5e12a550918867b6300b950cb9ea1abb4bd
-    implementer_status: BLOCKED
-    receipt: absent — cause recorded
-    report_path: governance/reports/agent-runs/hx-bootstrap-implementer/20260818T115121Z-stage4-reporting-evidence-templates-r3/
-    evidence_path: evidence/hxs-cp/repository-foundation/20260818T115121Z-stage4-reporting-evidence-templates-r3/
-    started_at: null
-    completed_at: null
-    time_source: >-
-      No run timestamps in the attempt's retained artifacts; capture
-      directory created 2026-08-18T16:45Z.
-    validation_status: Tessa independent validation pending
-    notes: >-
-      BLOCKED at preflight on internal packet defects (recorded as BF-1
-      through BF-6 in the attempt's own completion response): the packet
-      declared itself unapproved and named the wrong approval target; its
-      attempt identity and contract revision were self-contradictory; counts
-      and check totals disagreed; a placeholder was undefined. Zero
-      repository mutation; zero external mutation; no rollback. Findings
-      accepted as correct; contract 1.2.0 supersedes that packet. No receipt
-      exists in the bundle; the absence is the evidence.
-  - attempt_id: 20260818T171623Z-stage4-reporting-evidence-templates
-    agent_id: hx-bootstrap-implementer
-    task_id: 20260818T171623Z-stage4-reporting-evidence-templates
-    specification_id: FOUNDATION-0001
-    provider: DeepSeek via hx-claude-deepseek
-    stage: '4'
-    historical_contract_revision: 1.2.0
-    executed_packet_sha256: 7abe68067a80e743a9666c075eaa91e175b435cb7984000c8a63e414728bad06
-    implementer_status: COMPLETE
-    receipt: present
-    receipt_canonical_sha256: 76c2854e84debdd986f087e4608e7699ebe07c6bca74f90eb553a2ba619842c9
-    report_path: governance/reports/agent-runs/hx-bootstrap-implementer/20260818T171623Z-stage4-reporting-evidence-templates/
-    evidence_path: external — this attempt's evidence is referenced, not imported (recursive self-import prohibited); pending Stage 6 bootstrap import
-    started_at: '2026-08-18T17:27:44Z'
-    completed_at: '2026-08-18T17:54:59Z'
-    time_source: earliest session-capture mtime (start); final C01-C30 verification closeout (completion)
-    validation_status: Tessa independent validation pending
-    notes: >-
-      Implementer-level structural result only; not independent validation and
-      not final acceptance. The attempt's own packet, sidecar, path manifest,
-      validator, envelope, and session captures remain external.
-  - attempt_id: 20260818T220522Z-stage5a-cicd-implementation
-    agent_id: hx-bootstrap-implementer
-    task_id: 20260818T220522Z-stage5a-cicd-implementation
-    specification_id: FOUNDATION-0001
-    provider: DeepSeek via hx-claude-deepseek
-    stage: '5A'
-    historical_contract_revision: 1.1.0
-    executed_packet_sha256: 05f418d1468ad889348aa1c9261e9dfa4fc6563c14ee400653b7a883d8873eae
-    implementer_status: COMPLETE
-    receipt: present
-    receipt_canonical_sha256: 0206d93c056fbf45ebe957c2660b757d5d99a255e489ec7901e91867a1e2e66f
-    report_path: governance/reports/agent-runs/hx-bootstrap-implementer/20260818T220522Z-stage5a-cicd-implementation/
-    evidence_path: external — this attempt's packet, sidecars, path manifest, validator, envelope, and session captures are referenced, not imported (recursive self-import prohibited); pending Stage 6 bootstrap import
-    started_at: '2026-08-18T22:18:00Z'
-    completed_at: '2026-08-18T22:44:00Z'
-    time_source: >-
-      session-capture directory mtime (start); final closeout verification of
-      this bundle and its index entry (completion)
-    validation_status: Tessa independent validation pending
-    notes: >-
-      Implementer-level structural result only; not independent validation and
-      not owner acceptance (ADR-0003). Covers the Phase 5A.0 specification
-      amendment (spec change history 1.11.0) and the Phase 5A.1
-      repository-local CI/CD implementation. Contract 1.1.0 and the shipped
-      path-manifest carry the draft attempt ID
-      20260818T205047Z-stage5a-cicd-implementation in their headers while the
-      executing packet and envelope carry
-      20260818T220522Z-stage5a-cicd-implementation; recorded as an
-      observation, not a blocker.
-  - attempt_id: 20260819T005412Z-stage5b-github-control-plane
-    agent_id: hx-bootstrap-implementer
-    task_id: 20260819T005412Z-stage5b-github-control-plane
-    specification_id: FOUNDATION-0001
-    provider: >-
-      Packet-designated DeepSeek via hx-claude-deepseek; this safe-stop
-      finalization authored on Anthropic claude-opus-5[1m] via Claude Code
-      after a crash, under direct owner direction. Divergence recorded.
-    stage: 5B
-    historical_contract_revision: 1.3.0
-    executed_packet_sha256: >-
-      none - the canonical attempt was never invoked. Authorized packet digest
-      82c7fbbe018769e52ad06b95c21665120be58bd459c2c807b3301a936a6f4f72; its
-      authorization envelope remains PENDING OWNER COUNTERSIGNATURE.
-    implementer_status: STOPPED
-    stage_disposition: STOPPED - DEFERRED BY OWNER WITH VERIFIED BLOCKERS
-    receipt: present
-    receipt_canonical_sha256: 2ae00f195d3c09ab5ad5cb3bb69cf55aa1d9c968fa31a1d095d7406d65e17ffa
-    report_path: governance/reports/agent-runs/hx-bootstrap-implementer/20260819T005412Z-stage5b-github-control-plane/
-    evidence_path: evidence/hxs-cp/repository-foundation/20260819T005412Z-stage5b-github-control-plane/
-    started_at: null
-    completed_at: '2026-08-19T01:31:10Z'
-    time_source: >-
-      No start time exists - the canonical attempt was never invoked. Completion
-      is the final read-only observation of the recovery finalization. The
-      superseded predecessor invocation i01 ran 2026-08-19T00:25:47Z to
-      2026-08-19T00:31:00Z and returned BLOCKED with zero mutation.
-    verified_blockers:
-      - VB-1 repository visibility is public, conflicting with the approved Internal/Private profile
-      - VB-2 ruleset 20167729 does not exist and no ruleset exists; creation is new design work, not reconciliation
-      - VB-3 the retained fine-grained token has no expiration
-    backlog_items:
-      - HX-BL-STAGE5B-VISIBILITY
-      - HX-BL-STAGE5B-RULESET
-      - HX-BL-STAGE5B-CREDENTIAL
-      - HX-BL-STAGE5B-REMOTE
-    validation_status: Tessa independent validation pending
-    notes: >-
-      Implementer-level structural and observational result only; not
-      independent validation and not owner acceptance (ADR-0003).
-      Authentication to GitHub succeeded, but GATE-M1 did not authorize
-      continuation because repository-policy preconditions failed. Zero remote
-      mutation: RM1 through RM8 all unperformed. Zero authorized local
-      mutation: LM1 and LM2 never applied. Nothing pushed, no branch published,
-      no pull request, CodeRabbit not installed, no ruleset changed. Every
-      owner-supplied fact was independently corroborated by read-only
-      observation; the earlier reported HTTP 403 and 366-day organization
-      policy state is recorded as superseded by that observation, with the
-      cause of the change not determined. Hard guard in force: no repository
-      publication while visibility remains public.
-  - attempt_id: 20260819T020910Z-stage5b-deferred-checkpoint
-    agent_id: hx-bootstrap-implementer
-    task_id: 20260819T020910Z-stage5b-deferred-checkpoint
-    specification_id: FOUNDATION-0001
-    provider: >-
-      Crash-recovery implementer owner-attested Anthropic claude-opus-5[1m]
-      (Opus 5 with 1M context) via Claude Code 2.1.235, Claude Max login,
-      session a841a310-93ab-4677-908c-547c4f122f7d, interactive; Kimi and
-      DeepSeek did not perform the crash-recovery work. This checkpoint
-      preparation authored on the hx-claude harness, harness-reported kimi-k3,
-      interactive, under direct owner direction; recording, read-only
-      observation, and one owner-directed local chmod only. Divergence
-      recorded.
-    stage: 5B deferred checkpoint
-    historical_contract_revision: 1.3.0
-    task_authority: owner review directive 2026-08-19 - no execution contract
-    implementer_status: COMPLETE
-    receipt: present
-    receipt_canonical_sha256: d893c12e8682292ac5e9fb3959e2d9b615eaba985b37555d3bee5ebaa8730385
-    report_path: governance/reports/agent-runs/hx-bootstrap-implementer/20260819T020910Z-stage5b-deferred-checkpoint/
-    evidence_path: evidence/hxs-cp/repository-foundation/20260819T020910Z-stage5b-deferred-checkpoint/
-    started_at: '2026-08-19T01:51:36Z'
-    completed_at: '2026-08-19T02:30:26Z'
-    time_source: >-
-      Start: first read-only orientation observation. Completion: the
-      post-mutation validator closeout (report sections 6 and 13c).
-    owner_decisions_recorded:
-      - D-6 checkpoint sequencing
-      - D-8 Ghost Protocol definition (verbatim in report section 15)
-      - D-9 CI control registry correction (ci-control-registry.yaml)
-    decisions_pending_owner:
-      - D-7
-      - D-10
-      - D-11
-    related_attempt: 20260819T005412Z-stage5b-github-control-plane
-    incident_recorded: HX-BL-AGENT-REPORT-01
-    validation_status: Tessa independent validation pending - after the frozen Stage 6 commit only (D-4, D-6)
-    notes: >-
-      Implementer-level recording and verification only; not independent
-      validation and not owner acceptance (ADR-0003). Packages the Stage 5B
-      deferred outcome for the D-6 checkpoint commit: provider provenance;
-      prior-report reconciliation classified UNVERIFIED AND SUPERSEDED BY
-      DIRECT FILESYSTEM EVIDENCE; token-lifetime fact (expiration 2026-09-18
-      01:26:03 UTC verified via response header; token value never read);
-      credential-directory correction 0771 to 0700 (local, non-repository);
-      and the D-9 registry correction. Zero commits; nothing pushed or
-      merged; Stage 6 not executed. Hard guard in force: no repository
-      publication while visibility remains public.
-prohibited_non_entries: >-
-  Stage 4 packets r1 (028d73e56e197a73acddf4f00d9575467a3d18b7a56f5ea021b9faac871a7b47,
-  never executed) and r3 (3689cc08be3e026130ae695412890efebddd8ba601afbb3d784d74e33b7fb7c9,
-  never executed) are provenance only: not imported, not index entries.
+- attempt_id: 20260818T101138Z-stage3-library-population
+  agent_id: hx-bootstrap-implementer
+  task_id: 20260818T101138Z-stage3-library-population
+  specification_id: FOUNDATION-0001
+  provider: DeepSeek via hx-claude-deepseek
+  stage: '3'
+  historical_contract_revision: 2.1.1
+  executed_packet_sha256: 65e4fb0d36a5e83a036194b3cad8f13e588ec2230ddf383a6cdd499ec08d5f10
+  erratum_sha256: 689537ed50f3ebfc9b5e7f945647ed3b6eb13bb190733b67b68da55090e105ad
+  implementer_status: COMPLETE
+  receipt: present
+  receipt_canonical_sha256: 30e2bf9aacddb94ee0df29f13513ec5c21d4a6c8f72ca351d44111f5606c288d
+  report_path: governance/reports/agent-runs/hx-bootstrap-implementer/20260818T101138Z-stage3-library-population/
+  evidence_path: evidence/hxs-cp/repository-foundation/20260818T101138Z-stage3-library-population/
+  started_at: '2026-08-18T10:26:27Z'
+  completed_at: '2026-08-18T10:58:38Z'
+  time_source: imported Stage 3 report section 6
+  validation_status: Tessa independent validation pending
+  notes: 'Implementer-level structural result only. The imported manifest retains its historical embedded
+    state (canonical_report_plane: false) verbatim; post-import canonical state is recorded additively
+    below. The imported receipt retains its /tmp/hx3-acq/ staging paths byte-unchanged (historical defect
+    F1, recorded and uncorrected).'
+- attempt_id: 20260818T124500Z-stage3-schema-generalization
+  agent_id: hx-bootstrap-implementer
+  task_id: 20260818T124500Z-stage3-schema-generalization
+  specification_id: FOUNDATION-0001
+  provider: DeepSeek via hx-claude-deepseek
+  stage: 3 corrective
+  historical_contract_revision: 1.0.1
+  executed_packet_sha256: none — executed from an approved contract without a packet
+  implementer_status: COMPLETE
+  receipt: present
+  receipt_canonical_sha256: 7f7e254701fcc313e6b4d46fd34d0f308682ff5c676cb44a0b0e1cf600af9a21
+  schema_supersession: additive — schema-supersession.yaml
+  report_path: governance/reports/agent-runs/hx-bootstrap-implementer/20260818T124500Z-stage3-schema-generalization/
+  evidence_path: evidence/hxs-cp/repository-foundation/20260818T124500Z-stage3-schema-generalization/
+  started_at: null
+  completed_at: null
+  time_source: No explicit start/completion times in the attempt's retained artifacts. Attempt-id creation
+    timestamp 2026-08-18T12:45:00Z; receipt review_utc 2026-08-18T16:11:23Z.
+  validation_status: Tessa independent validation pending
+  notes: Corrective maintenance, not Stage 4 advancement. Verification harness and semantic checker imported
+    as the record of a transient run — evidence, not repository tooling.
+- attempt_id: 20260818T115121Z-stage4-reporting-evidence-templates-r2
+  agent_id: hx-bootstrap-implementer
+  task_id: 20260818T115121Z-stage4-reporting-evidence-templates
+  specification_id: FOUNDATION-0001
+  provider: DeepSeek via hx-claude-deepseek
+  stage: '4'
+  historical_contract_revision: 1.0.2
+  executed_packet_sha256: 1f920f65fda9459450f18486d4ad57d4d5fb63a1b3ba1c8274d472a5608a31ce
+  implementer_status: BLOCKED
+  receipt: absent — cause recorded
+  report_path: governance/reports/agent-runs/hx-bootstrap-implementer/20260818T115121Z-stage4-reporting-evidence-templates-r2/
+  evidence_path: evidence/hxs-cp/repository-foundation/20260818T115121Z-stage4-reporting-evidence-templates-r2/
+  started_at: null
+  completed_at: null
+  time_source: Run window recorded as 12:26–12:34 UTC in retained evidence (session-capture timestamps
+    cited by the superseded r4 packet).
+  validation_status: Tessa independent validation pending
+  notes: 'BLOCKED at Library Read Gate step 4: the receipt schema pinned Stage 3 values as const, so no
+    valid Stage 4 receipt could exist. Zero repository mutation; no rollback. Defect corrected by 20260818T124500Z-stage3-schema-generalization.
+    No receipt exists in the bundle; the absence is the evidence.'
+- attempt_id: 20260818T115121Z-stage4-reporting-evidence-templates-r3
+  agent_id: hx-bootstrap-implementer
+  task_id: 20260818T115121Z-stage4-reporting-evidence-templates
+  specification_id: FOUNDATION-0001
+  provider: DeepSeek via hx-claude-deepseek
+  stage: '4'
+  historical_contract_revision: 1.1.0
+  executed_packet_sha256: 3de0d61f70fb024d73fa9e90d627f5e12a550918867b6300b950cb9ea1abb4bd
+  implementer_status: BLOCKED
+  receipt: absent — cause recorded
+  report_path: governance/reports/agent-runs/hx-bootstrap-implementer/20260818T115121Z-stage4-reporting-evidence-templates-r3/
+  evidence_path: evidence/hxs-cp/repository-foundation/20260818T115121Z-stage4-reporting-evidence-templates-r3/
+  started_at: null
+  completed_at: null
+  time_source: No run timestamps in the attempt's retained artifacts; capture directory created 2026-08-18T16:45Z.
+  validation_status: Tessa independent validation pending
+  notes: 'BLOCKED at preflight on internal packet defects (recorded as BF-1 through BF-6 in the attempt''s
+    own completion response): the packet declared itself unapproved and named the wrong approval target;
+    its attempt identity and contract revision were self-contradictory; counts and check totals disagreed;
+    a placeholder was undefined. Zero repository mutation; zero external mutation; no rollback. Findings
+    accepted as correct; contract 1.2.0 supersedes that packet. No receipt exists in the bundle; the absence
+    is the evidence.'
+- attempt_id: 20260818T171623Z-stage4-reporting-evidence-templates
+  agent_id: hx-bootstrap-implementer
+  task_id: 20260818T171623Z-stage4-reporting-evidence-templates
+  specification_id: FOUNDATION-0001
+  provider: DeepSeek via hx-claude-deepseek
+  stage: '4'
+  historical_contract_revision: 1.2.0
+  executed_packet_sha256: 7abe68067a80e743a9666c075eaa91e175b435cb7984000c8a63e414728bad06
+  implementer_status: COMPLETE
+  receipt: present
+  receipt_canonical_sha256: 76c2854e84debdd986f087e4608e7699ebe07c6bca74f90eb553a2ba619842c9
+  report_path: governance/reports/agent-runs/hx-bootstrap-implementer/20260818T171623Z-stage4-reporting-evidence-templates/
+  evidence_path: evidence/hxs-cp/repository-foundation/20260818T171623Z-stage4-reporting-evidence-templates/
+  started_at: '2026-08-18T17:27:44Z'
+  completed_at: '2026-08-18T17:54:59Z'
+  time_source: earliest session-capture mtime (start); final C01-C30 verification closeout (completion)
+  validation_status: Tessa independent validation pending
+  notes: 'Implementer-level structural result only; not independent validation and not final acceptance.
+    The attempt''s own packet, sidecar, path manifest, validator, envelope, and session captures remained
+    external at Stage 4 closeout (recursive self-import prohibited). Resolved 2026-08-19 under Stage 6
+    contract 1.3.0 phase 6.1: the external packet bundle, session captures, and the findings register
+    with its F1 addendum are imported byte-identically beneath the evidence path above; the per-attempt
+    import-manifest closure record covers the findings/ subdirectory.'
+- attempt_id: 20260818T220522Z-stage5a-cicd-implementation
+  agent_id: hx-bootstrap-implementer
+  task_id: 20260818T220522Z-stage5a-cicd-implementation
+  specification_id: FOUNDATION-0001
+  provider: DeepSeek via hx-claude-deepseek
+  stage: 5A
+  historical_contract_revision: 1.1.0
+  executed_packet_sha256: 05f418d1468ad889348aa1c9261e9dfa4fc6563c14ee400653b7a883d8873eae
+  implementer_status: COMPLETE
+  receipt: present
+  receipt_canonical_sha256: 0206d93c056fbf45ebe957c2660b757d5d99a255e489ec7901e91867a1e2e66f
+  report_path: governance/reports/agent-runs/hx-bootstrap-implementer/20260818T220522Z-stage5a-cicd-implementation/
+  evidence_path: evidence/hxs-cp/repository-foundation/20260818T220522Z-stage5a-cicd-implementation/
+  started_at: '2026-08-18T22:18:00Z'
+  completed_at: '2026-08-18T22:44:00Z'
+  time_source: session-capture directory mtime (start); final closeout verification of this bundle and
+    its index entry (completion)
+  validation_status: Tessa independent validation pending
+  notes: 'Implementer-level structural result only; not independent validation and not owner acceptance
+    (ADR-0003). Covers the Phase 5A.0 specification amendment (spec change history 1.11.0) and the Phase
+    5A.1 repository-local CI/CD implementation. Contract 1.1.0 and the shipped path-manifest carry the
+    draft attempt ID 20260818T205047Z-stage5a-cicd-implementation in their headers while the executing
+    packet and envelope carry 20260818T220522Z-stage5a-cicd-implementation; recorded as an observation,
+    not a blocker. This attempt''s packet, sidecars, path manifest, validator, envelope, and session captures
+    remained external at Stage 5A closeout (recursive self-import prohibited). Resolved 2026-08-19 under
+    Stage 6 contract 1.3.0 phase 6.1: imported byte-identically beneath the evidence path above, including
+    the erratum-1 boundary pair; the transient SHA256SUMS.tmp is a declared exclusion, recorded with its
+    digest in the import manifest and never imported.'
+- attempt_id: 20260819T005412Z-stage5b-github-control-plane
+  agent_id: hx-bootstrap-implementer
+  task_id: 20260819T005412Z-stage5b-github-control-plane
+  specification_id: FOUNDATION-0001
+  provider: Packet-designated DeepSeek via hx-claude-deepseek; this safe-stop finalization authored on
+    Anthropic claude-opus-5[1m] via Claude Code after a crash, under direct owner direction. Divergence
+    recorded.
+  stage: 5B
+  historical_contract_revision: 1.3.0
+  executed_packet_sha256: none - the canonical attempt was never invoked. Authorized packet digest 82c7fbbe018769e52ad06b95c21665120be58bd459c2c807b3301a936a6f4f72;
+    its authorization envelope remains PENDING OWNER COUNTERSIGNATURE.
+  implementer_status: STOPPED
+  stage_disposition: STOPPED - DEFERRED BY OWNER WITH VERIFIED BLOCKERS
+  receipt: present
+  receipt_canonical_sha256: 2ae00f195d3c09ab5ad5cb3bb69cf55aa1d9c968fa31a1d095d7406d65e17ffa
+  report_path: governance/reports/agent-runs/hx-bootstrap-implementer/20260819T005412Z-stage5b-github-control-plane/
+  evidence_path: evidence/hxs-cp/repository-foundation/20260819T005412Z-stage5b-github-control-plane/
+  started_at: null
+  completed_at: '2026-08-19T01:31:10Z'
+  time_source: No start time exists - the canonical attempt was never invoked. Completion is the final
+    read-only observation of the recovery finalization. The superseded predecessor invocation i01 ran
+    2026-08-19T00:25:47Z to 2026-08-19T00:31:00Z and returned BLOCKED with zero mutation.
+  verified_blockers:
+  - VB-1 repository visibility is public, conflicting with the approved Internal/Private profile
+  - VB-2 ruleset 20167729 does not exist and no ruleset exists; creation is new design work, not reconciliation
+  - VB-3 the retained fine-grained token has no expiration
+  backlog_items:
+  - HX-BL-STAGE5B-VISIBILITY
+  - HX-BL-STAGE5B-RULESET
+  - HX-BL-STAGE5B-CREDENTIAL
+  - HX-BL-STAGE5B-REMOTE
+  validation_status: Tessa independent validation pending
+  notes: 'Implementer-level structural and observational result only; not independent validation and not
+    owner acceptance (ADR-0003). Authentication to GitHub succeeded, but GATE-M1 did not authorize continuation
+    because repository-policy preconditions failed. Zero remote mutation: RM1 through RM8 all unperformed.
+    Zero authorized local mutation: LM1 and LM2 never applied. Nothing pushed, no branch published, no
+    pull request, CodeRabbit not installed, no ruleset changed. Every owner-supplied fact was independently
+    corroborated by read-only observation; the earlier reported HTTP 403 and 366-day organization policy
+    state is recorded as superseded by that observation, with the cause of the change not determined.
+    Hard guard in force: no repository publication while visibility remains public.'
+- attempt_id: 20260819T020910Z-stage5b-deferred-checkpoint
+  agent_id: hx-bootstrap-implementer
+  task_id: 20260819T020910Z-stage5b-deferred-checkpoint
+  specification_id: FOUNDATION-0001
+  provider: Crash-recovery implementer owner-attested Anthropic claude-opus-5[1m] (Opus 5 with 1M context)
+    via Claude Code 2.1.235, Claude Max login, session a841a310-93ab-4677-908c-547c4f122f7d, interactive;
+    Kimi and DeepSeek did not perform the crash-recovery work. This checkpoint preparation authored on
+    the hx-claude harness, harness-reported kimi-k3, interactive, under direct owner direction; recording,
+    read-only observation, and one owner-directed local chmod only. Divergence recorded.
+  stage: 5B deferred checkpoint
+  historical_contract_revision: 1.3.0
+  task_authority: owner review directive 2026-08-19 - no execution contract
+  implementer_status: COMPLETE
+  receipt: present
+  receipt_canonical_sha256: d893c12e8682292ac5e9fb3959e2d9b615eaba985b37555d3bee5ebaa8730385
+  report_path: governance/reports/agent-runs/hx-bootstrap-implementer/20260819T020910Z-stage5b-deferred-checkpoint/
+  evidence_path: evidence/hxs-cp/repository-foundation/20260819T020910Z-stage5b-deferred-checkpoint/
+  started_at: '2026-08-19T01:51:36Z'
+  completed_at: '2026-08-19T02:30:26Z'
+  time_source: 'Start: first read-only orientation observation. Completion: the post-mutation validator
+    closeout (report sections 6 and 13c).'
+  owner_decisions_recorded:
+  - D-6 checkpoint sequencing
+  - D-8 Ghost Protocol definition (verbatim in report section 15)
+  - D-9 CI control registry correction (ci-control-registry.yaml)
+  decisions_pending_owner:
+  - D-7
+  - D-10
+  - D-11
+  related_attempt: 20260819T005412Z-stage5b-github-control-plane
+  incident_recorded: HX-BL-AGENT-REPORT-01
+  validation_status: Tessa independent validation pending - after the frozen Stage 6 commit only (D-4,
+    D-6)
+  notes: 'Implementer-level recording and verification only; not independent validation and not owner
+    acceptance (ADR-0003). Packages the Stage 5B deferred outcome for the D-6 checkpoint commit: provider
+    provenance; prior-report reconciliation classified UNVERIFIED AND SUPERSEDED BY DIRECT FILESYSTEM
+    EVIDENCE; token-lifetime fact (expiration 2026-09-18 01:26:03 UTC verified via response header; token
+    value never read); credential-directory correction 0771 to 0700 (local, non-repository); and the D-9
+    registry correction. Zero commits; nothing pushed or merged; Stage 6 not executed. Hard guard in force:
+    no repository publication while visibility remains public.'
+- attempt_id: 20260819T153922Z-stage6-local-closure
+  agent_id: hx-bootstrap-implementer
+  task_id: 20260819T153922Z-stage6-local-closure
+  specification_id: FOUNDATION-0001
+  provider: 'hx-claude harness (Claude Code-compatible), harness-reported model kimi-k3 via the hx-claude-kimi
+    provider route (owner decision D-11), three sequential interactive invocations of one attempt: 20260819T153922Z-stage6-local-closure-i01
+    (INITIAL, contract 1.3.0), -i02 (RESUME, contract 1.4.0), and -i03 (RESUME, contract 1.4.1). No other
+    provider performed any part of this attempt.'
+  stage: 6 local closure
+  historical_contract_revision: 1.4.1
+  contract_supersession: '1.3.0 executed through phase 6.6 (-i01; phase 6.7 BLOCKED on the pre-commit
+    record fixed point, zero mutation); 1.4.0 executed through step 6.7.1 (-i02; interrupted during 6.7.2
+    by a permission-classifier outage, zero commits, zero staging); 1.4.1 recovery amendment executed
+    by -i03. Supersession is additive: no historical record was edited.'
+  task_authority: 'Authorized task packet revision 1.4.1 (task-packet.md SHA-256 8b813608d864d714cfa08a0749e317373e74a1e8042d187dee2b08ac4054ae8f)
+    under contract 1.4.1 (contract.md SHA-256 e01ae657fa939b9d2ba2aca3858731bc3d98a9976728881828bc7c96698c2198);
+    owner-authorization envelope countersigned 2026-08-20T00:28:39Z before the -i03 invocation (envelope
+    SHA-256 f6ba6cf3ec7fbb433b04c82fc6d20fcba8a33326a8a6f2ad63a3a1af77d4f102). Superseded authorities
+    retained externally: 1.3.0 packet 177274a5aac2bffd1276a061e2c9199f5a1c785afbc325cd62277b26d30f98fe
+    (envelope countersigned 2026-08-19T17:24:18Z); 1.4.0 packet 120218c7239fe0bd773efac25c03f4e83dd235ffc7fe30a283db5846e8822a46
+    (envelope countersigned 2026-08-19T22:01:06Z).'
+  implementer_status: COMPLETE
+  receipt: present
+  receipt_canonical_sha256: 3ccd94cbd164db037d2b802f36fc4c9ffa1c46ab3ffeb3124d431ed2c72f39bc
+  report_path: governance/reports/agent-runs/hx-bootstrap-implementer/20260819T153922Z-stage6-local-closure/
+  evidence_path: evidence/hxs-cp/repository-foundation/20260819T153922Z-stage6-local-closure/
+  started_at: '2026-08-19T17:27:23Z'
+  completed_at: null
+  time_source: 'Start: first -i01 packet-bundle read (Library Read Gate). This entry is finalized in phase
+    6.7.2 before the single authorized commit per the contract 1.4.1 ordering (6.7.2 finalizes the report
+    bundle; 6.7.6 creates the frozen commit from exactly this staged set), so completed_at is null in
+    the committed record: attempt completion is the frozen commit itself, attested externally only (closure-attestation.yaml),
+    never in a staged file. Invocation windows: -i01 2026-08-19T17:42:58Z-20:49:21Z (BLOCKED, zero mutation);
+    -i02 2026-08-19T22:01:52Z-23:52:00Z (interrupted during 6.7.2, zero commits, zero staging); -i03 from
+    2026-08-20T00:29:05Z (RESUME under 1.4.1).'
+  owner_decisions_recorded:
+  - D-6
+  - D-7
+  - D-8
+  - D-9
+  - D-10
+  - D-11
+  decisions_resolved_by_owner:
+  - '6.7 pre-commit record convention: RESOLVED in contract 1.4.0 and carried by 1.4.1 - Option 2 (externalization)
+    with extension: the frozen commit SHA, the staged tree object ID, and the covering staged-inventory
+    digest are pinned exclusively in the external closure attestation; the in-tree record carries only
+    the five content-independent element classes with a declared self-exclusion set (report section 25;
+    frozen-baseline-inventory.yaml).'
+  - '6.7-OBS-1 gitignore negation depth: RESOLVED in contract 1.4.0 step 6.7.1 - the negation was extended
+    to !evidence/**/session/**/*.log; behaviourally verified; force-add never used.'
+  related_attempt: 20260819T020910Z-stage5b-deferred-checkpoint
+  validation_status: 'Tessa independent validation pending: the phase 6.8 external Tessa validation packet
+    is prepared after the frozen commit and the closure attestation reproduce; Tessa is not invoked by
+    this attempt (D-4, D-6; HX-SD-005). Implementer-level verification only (ADR-0003).'
+  notes: 'Phases 6.0 through 6.6 completed under 1.3.0 in -i01 and are CARRIED (verified byte-exact by
+    the phase-aware boundary, never replayed); step 6.7.1 (.gitignore evidence-log negation correction)
+    completed under 1.4.0 in -i02 and is COMPLETE, not replayed. -i01 stopped BLOCKED at the 1.3.0 pre-commit
+    record: a cryptographic fixed point, demonstrated empirically and retained verbatim in the report
+    (Part I) and the inventory (retained gate record). -i02 was interrupted during 6.7.2 by a permission-classifier
+    outage at 2026-08-19T23:52:00Z, leaving four write targets mid-write; its record is terminalized BLOCKED
+    in the execution state with the actual interruption evidence (never rewritten; report Part III quotes
+    it verbatim). -i03 terminalized that stale record, reconstructed the four damaged paths by the authorized
+    single-rule transcript extraction (each accepted only on exact SHA-256 equality with its pinned target;
+    4/4 matched), passed gate G5 (phase-aware boundary: 69 preserved + 6 phase-6.7.2 targets + 1 gitignore
+    = 76), and finalized the report bundle. The staged set is exactly the declared 76 paths; exactly one
+    commit is authorized with the pinned subject and body; its parent is the baseline bb671470989452eca26920b831dd395ba0cea6af.
+    Hard guard in force: no repository publication while visibility remains public. Zero remote contact
+    of any kind; Stage 5B not resumed; Ghost Protocol not executed; no credential sought, read, or handled.'
+prohibited_non_entries: 'Stage 4 packets r1 (028d73e56e197a73acddf4f00d9575467a3d18b7a56f5ea021b9faac871a7b47,
+  never executed) and r3 (3689cc08be3e026130ae695412890efebddd8ba601afbb3d784d74e33b7fb7c9, never executed)
+  are provenance only: not imported, not index entries.'
 post_import_canonical_state:
-  - imported_bundle: 20260818T101138Z-stage3-library-population
-    canonical_retained_copy: governance/reports/agent-runs/hx-bootstrap-implementer/20260818T101138Z-stage3-library-population/
-    embedded_manifest_state: historical
-    external_provisional_copy: retained
-    supersession: none
-  - imported_bundle: 20260818T124500Z-stage3-schema-generalization
-    canonical_retained_copy: governance/reports/agent-runs/hx-bootstrap-implementer/20260818T124500Z-stage3-schema-generalization/
-    embedded_manifest_state: historical
-    external_provisional_copy: retained
-    supersession: none
-  - imported_bundle: 20260818T115121Z-stage4-reporting-evidence-templates-r2
-    canonical_retained_copy: evidence/hxs-cp/repository-foundation/20260818T115121Z-stage4-reporting-evidence-templates-r2/
-    embedded_manifest_state: historical
-    external_provisional_copy: retained
-    supersession: none
-  - imported_bundle: 20260818T115121Z-stage4-reporting-evidence-templates-r3
-    canonical_retained_copy: evidence/hxs-cp/repository-foundation/20260818T115121Z-stage4-reporting-evidence-templates-r3/
-    embedded_manifest_state: historical
-    external_provisional_copy: retained
-    supersession: none
+- imported_bundle: 20260818T101138Z-stage3-library-population
+  canonical_retained_copy: governance/reports/agent-runs/hx-bootstrap-implementer/20260818T101138Z-stage3-library-population/
+  embedded_manifest_state: historical
+  external_provisional_copy: retained
+  supersession: none
+- imported_bundle: 20260818T124500Z-stage3-schema-generalization
+  canonical_retained_copy: governance/reports/agent-runs/hx-bootstrap-implementer/20260818T124500Z-stage3-schema-generalization/
+  embedded_manifest_state: historical
+  external_provisional_copy: retained
+  supersession: none
+- imported_bundle: 20260818T115121Z-stage4-reporting-evidence-templates-r2
+  canonical_retained_copy: evidence/hxs-cp/repository-foundation/20260818T115121Z-stage4-reporting-evidence-templates-r2/
+  embedded_manifest_state: historical
+  external_provisional_copy: retained
+  supersession: none
+- imported_bundle: 20260818T115121Z-stage4-reporting-evidence-templates-r3
+  canonical_retained_copy: evidence/hxs-cp/repository-foundation/20260818T115121Z-stage4-reporting-evidence-templates-r3/
+  embedded_manifest_state: historical
+  external_provisional_copy: retained
+  supersession: none

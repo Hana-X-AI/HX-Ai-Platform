@@ -1,0 +1,373 @@
+{
+  "total": 61,
+  "failures": 0,
+  "verdict": "ALL PASS",
+  "results": [
+    {
+      "id": "P01",
+      "desc": "canonical ID identical in packet, manifest, envelope, schema",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "P02",
+      "desc": "every attempt-bearing path uses the canonical ID",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "P03",
+      "desc": "execution-state and capture parent paths use the canonical ID",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "P04",
+      "desc": "no foreign attempt ID; only canonical and sanctioned -iNN children",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "id": "P05",
+      "desc": "contract digests pinned and reproduce",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "P06",
+      "desc": "baseline consistent; revision consistent",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "P07",
+      "desc": "INITIAL and RESUME modes defined with preconditions",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "P08",
+      "desc": "resume never auto-restarts from 5B.0",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "P09",
+      "desc": "resume starts at the first incomplete phase",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "P10",
+      "desc": "phase-aware preflight; target-path gate not unconditional on RESUME",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "P11",
+      "desc": "execution-state integrity rules present",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "P12",
+      "desc": "state/reality disagreement and orphan-mutation both stop BLOCKED",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "P13",
+      "desc": "schema enforces 9 phases / 8 mutations / 5 gates and child-ID pattern",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "P14",
+      "desc": "six statuses; AWAITING_OWNER_ACTION not a failure; resume command recorded",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "P15",
+      "desc": "AWAITING_OWNER_ACTION is an accepted terminal state",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "P16",
+      "desc": "eight mutations with detect/verify and already_complete_if",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "P17",
+      "desc": "packet publishes the idempotency table for all eight",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "P18",
+      "desc": "no duplicate PR, branch, App, or ruleset action",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "P19",
+      "desc": "RM7/RM8 gated on enforcement proof and ordered after RM6",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "P20",
+      "desc": "negative PR retained through ruleset verification",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "P21",
+      "desc": "primary PR and branch preserved",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "P22",
+      "desc": "gate taxonomy 2/3/5 in packet and envelope",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "P23",
+      "desc": "GATE-M1/M2 verification rules on resume",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "P24",
+      "desc": "conditional gates need evidence-backed NOT_APPLICABLE",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "P25",
+      "desc": "cleared-gate flag is verified, never trusted",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "P26",
+      "desc": "headless may not answer an owner interaction",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "P27",
+      "desc": "per-child capture dirs, three files, never overwrite",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "P28",
+      "desc": "child captures dynamic and not statically counted",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "P29",
+      "desc": "validator rejects the six dynamic-path failure modes",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "P30",
+      "desc": "command present: --mode initial",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "P31",
+      "desc": "command present: --cleared-gate GATE-M1",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "P32",
+      "desc": "command present: --cleared-gate GATE-M2",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "P33",
+      "desc": "command present: --cleared-gate GATE-C1",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "P34",
+      "desc": "command present: --mode status",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "P35",
+      "desc": "command present: --mode abort",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "P36",
+      "desc": "every invocation revalidates packet and envelope",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "P37",
+      "desc": "fixed counts reproduce and agree with envelope",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "P38",
+      "desc": "Stage 6 prohibited in packet and envelope",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "P39",
+      "desc": "Tessa validation prohibited in packet and envelope",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "P40",
+      "desc": "Ghost Protocol prohibited in packet and envelope",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "P41",
+      "desc": "PR merge prohibited in packet and envelope",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "P42",
+      "desc": "release or deployment prohibited in packet and envelope",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "P43",
+      "desc": "superseded predecessor named and forbidden as instruction",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "P44",
+      "desc": "no token retained; credentials never displayed",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "P45",
+      "desc": "packet always NOT authorized; envelope in exactly one valid lifecycle state",
+      "pass": true,
+      "detail": "status=PENDING OWNER COUNTERSIGNATURE"
+    },
+    {
+      "id": "P46",
+      "desc": "envelope pins computed packet digest; no self-digests; sidecar verifies",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "P47",
+      "desc": "countersignature is a hard pre-mutation gate; no undefined placeholders",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "P48",
+      "desc": "PAT method with hidden-input token entry",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "P49",
+      "desc": "token exposure prohibited in all nine channels",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "P50",
+      "desc": "token exposure triggers STOPPED and exposure report",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "P51",
+      "desc": "repository-scoped only; no organization-wide access",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "P52",
+      "desc": "five verifications required",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "P53",
+      "desc": "blocks on pending org approval or missing permission",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "P54",
+      "desc": "token lifecycle: Stage 6/Tessa/merge then logout and owner revocation",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "P55",
+      "desc": "three reversed prohibitions authorized here only and absent from prohibitions",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "P56",
+      "desc": "two local mutations with rollback; former SSH URL recorded",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "P57",
+      "desc": "credential helper does not embed the token",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "P58",
+      "desc": "SSH deploy key and config preserved",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "P59",
+      "desc": "GATE-M1 still mandatory; GATE-M2 still a separate browser gate",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "P60",
+      "desc": "countersignature completeness rule present and requires all five elements",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "P61",
+      "desc": "no token material anywhere",
+      "pass": true,
+      "detail": ""
+    }
+  ]
+}

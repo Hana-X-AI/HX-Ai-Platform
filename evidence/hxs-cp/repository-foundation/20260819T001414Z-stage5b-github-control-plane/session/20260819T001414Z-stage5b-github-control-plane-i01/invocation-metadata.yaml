@@ -1,0 +1,22 @@
+schema: invocation-metadata@1
+canonical_attempt_id: 20260819T001414Z-stage5b-github-control-plane
+child_invocation_id: 20260819T001414Z-stage5b-github-control-plane-i01
+sequence: 1
+mode: INITIAL
+task_packet_sha256: 5de3d6f541db8c49d978f8829b0ca3e82a6cd48dd4f47768a4fd052ad442d305
+authorization_envelope_sha256: ef84ce79857b8b194b7218cf733adeffe6ea689af677a8400b9184509c5c2fbb
+operational_baseline: 6bba6f2aab48aa6bd397a6d9f5ef9ef7c2bf3ad8
+started_utc: '2026-08-19T00:25:47Z'
+ended_utc: '2026-08-19T00:31:00Z'
+status: BLOCKED
+capture_dir: /home/hxsa/.local/state/hx-ai-platform/session-capture/20260819T001414Z-stage5b-github-control-plane/20260819T001414Z-stage5b-github-control-plane-i01
+entered_at_phase: 5B.0
+exited_at_phase: pre-5B.0 (authorization revalidation)
+stop_reason: 'Authorization revalidation failed: owner-authorization.yaml declares status AUTHORIZED while
+  owner_approval_statement still carries the PENDING pre-approval template. Accepting that would infer
+  approval, which the packet forbids. Zero mutation.'
+next_action: Owner deferral in force - Stage 5B deferred to HX-BL-STAGE5B. If later resumed, the envelope
+  approval statement must be corrected first and finding F3 (deploy-key access) resolved.
+stage_disposition: STOPPED - DEFERRED BY OWNER (2026-08-19); i01's own terminal state was BLOCKED
+mutations_performed: none - RM1 through RM8 all unperformed
+gates_reached: none - GATE-M1, GATE-M2, GATE-C1, GATE-C2, GATE-C3 all unreached

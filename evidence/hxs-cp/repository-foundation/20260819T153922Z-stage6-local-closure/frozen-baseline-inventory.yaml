@@ -1,0 +1,790 @@
+schema: frozen-baseline-inventory@1
+attempt_id: 20260819T153922Z-stage6-local-closure
+contract_revision: 1.4.1
+invocation: 20260819T153922Z-stage6-local-closure-i03
+operational_baseline: bb671470989452eca26920b831dd395ba0cea6af
+recorded_utc: '2026-08-20T04:18:05Z'
+gate: phase 6.7 pre-commit record (1.4.1 manifest frozen_commit.pre_commit_record; contract 1.4.1 section
+  6; packet step 6.7.2)
+gate_status: COMPLETED - the in-tree record carries exactly the five content-independent element classes;
+  the three externally attested values are excluded by construction and pinned externally only
+pre_commit_record:
+- element: parent commit SHA
+  status: RECORDED
+  value: bb671470989452eca26920b831dd395ba0cea6af
+- element: the exact staged path set (76 paths, enumerated by name)
+  status: RECORDED
+  value: 76 paths (5 tracked modifications including .gitignore, 71 new), enumerated under staged_paths
+    below
+- element: per-file content digests of the 74 staged paths that are NOT record files
+  status: RECORDED
+  value: recorded under staged_paths below; 69 entries reproduce the phase-aware-boundary preserved pins
+    exactly, 4 carry their phase 6.7.2 finalized digests (library-read-receipt.yaml, index.yaml, manifest.yaml,
+    validation-results.txt), 1 (.gitignore) carries its post-6.7.1 digest
+- element: validator and unit-test results run against the staged content
+  status: RECORDED
+  value: repository validator 13/13 PASS and unit suite 42/42 PASS at run A (~2026-08-20T04:10Z, after
+    the index finalization) and at run B (2026-08-20T04:14Z, after the report and manifest finalizations);
+    run alpha (~04:05Z) returned 12/13 with the single expected report_index failure against the superseded
+    -i01 receipt pin (live-check evidence); nothing is staged at record time, so the suites ran against
+    the worktree content that constitutes the declared 76-path staged set; captured in validation-results.txt
+    in this evidence directory. The post-finalization confirmation run over every final byte (including
+    this inventory) is recorded in the external execution state and the completion response.
+- element: expected commit subject and body, verbatim
+  status: RECORDED
+  expected_commit_subject: 'chore(foundation): close stage 6 local foundation and freeze baseline'
+  expected_commit_body: |-
+    Stage 6 local closure under contract 1.3.0 and its authorized packet
+    (attempt 20260819T153922Z-stage6-local-closure), against the Stage 5B
+    deferred-outcome checkpoint baseline (D-7). Stage 5B remains STOPPED -
+    DEFERRED BY OWNER WITH VERIFIED BLOCKERS; zero remote mutation, zero
+    pushes, zero merges; the public-repository publication guard remains in
+    force.
+
+    Phase 6.0 amends the authoritative specification and records owner
+    decisions D-6 through D-11 in the decisions file. Phase 6.1 imports the
+    remaining external execution evidence byte-identically (52 files across
+    9 groups), reconciles the 32 previously imported files already
+    committed at the baseline, and records the execution-state absence
+    observation (NO EXECUTION EVIDENCE OBSERVED); the empty directory
+    itself is not a Git artifact and is not imported. Phase 6.2 verifies
+    the committed crash/recovery provenance at recorded digests. Phase 6.3
+    reconciles the report index and creates the document registry (D-10).
+    Phase 6.4 verifies the committed D-9 CI-registry state unchanged.
+    Phase 6.5 closes or carries every local foundation finding. Phase 6.6
+    materializes the ratified Ghost Protocol operational exception
+    (RATIFIED - EFFECTIVE ONLY AFTER TESSA'S SCOPED VALIDATION AND FINAL
+    OWNER ACCEPTANCE) and the Ghost Protocol Autonomous Execution Standard.
+    Phase 6.7 finalizes the report bundle and this frozen commit.
+
+    Self-reference design: the pre-commit record carries the parent SHA,
+    the staged tree object ID, the deterministic inventory digest, the
+    exact staged path set, validator and unit-test results, and this
+    expected subject and body; no repository file carries this commit's
+    resulting SHA. The actual frozen SHA is pinned externally only, in the
+    phase 6.8 Tessa validation packet. Implementer-level structural result
+    only; not independent validation and not owner acceptance (ADR-0003).
+    No Co-Authored-By trailer: the governed reports carry the accurate
+    multi-provider provenance.
+self_exclusion_set:
+  rule: the two record files are excluded from the in-tree per-file digests; their content digests are
+    pinned externally only, in the external closure attestation (contract 1.4.1 section 6 and the manifest
+    external_closure_attestation block). The exclusion is declared, never silent, because a silent exclusion
+    is indistinguishable from an omission.
+  files:
+  - path: governance/reports/agent-runs/hx-bootstrap-implementer/20260819T153922Z-stage6-local-closure/report.md
+    rationale: 'record file: it carries this record and is itself staged into the commit; its final content
+      digest exists only once the bundle is complete and is pinned externally only'
+  - path: evidence/hxs-cp/repository-foundation/20260819T153922Z-stage6-local-closure/frozen-baseline-inventory.yaml
+    rationale: 'record file: this inventory; identical self-reference constraint through the covering
+      digest (a file inside the digest-covered set cannot carry the covering digest)'
+externalized_values:
+  rule: three values are structurally incapable of living inside the commit they describe (contract 1.4.1
+    section 6 and the manifest external_closure_attestation block; the 1.3.0 fixed point is demonstrated
+    empirically in the retained -i01 gate record below). They are computed at steps 6.7.4-6.7.7 and pinned
+    exclusively in the external execution state and the external closure attestation with its detached
+    sidecar. No staged file contains any of them (step 6.7.5 scan).
+  values:
+  - the frozen commit SHA (does not exist until the commit is written)
+  - the staged tree object ID (git write-tree over the staged index)
+  - the covering staged-inventory digest (definition below)
+covering_digest_definition: the SHA-256 of the concatenation of the sorted sha256sum-format lines over
+  every staged path, where each line consists of the lowercase hexadecimal SHA-256 digest of the staged
+  blob content, two ASCII spaces, the repository-relative path, and a trailing newline; computed over
+  all 76 staged paths at step 6.7.4 and held externally only
+gitignore_correction:
+  step: 6.7.1
+  contract_revision_executed: 1.4.0 (invocation -i02); COMPLETE and not replayed
+  before_sha256: c262db274b6e5aa8a8c76e0e56ab78565bcf2d9def002b7300844cfdab26346b
+  after_sha256: 5ba303ccee15f69d6fa9300789220fae5d425b1d6234a6243ca33cbd88992445
+  change: the evidence-log negation at line 18 is now !evidence/**/session/**/*.log; the single-star form
+    matched only the shallow layout and silently excluded invocation-scoped session captures (observation
+    6.7-OBS-1), including two pinned boundary members staged in this set
+  behavioural_verification: 're-verified under 1.4.1 gate G5 at 2026-08-20T01:10:05Z and at the -i03 continuation:
+    plain git check-ignore over every declared path reports zero exclusions by non-negated rules; the
+    six session logs match only the negation (re-inclusion); git add --dry-run over the 76 declared paths
+    yields exactly 76 add lines with exit 0 and zero refusals; -f never used'
+staging_reconciliation: the staged set is exactly the declared 76 paths (69 preserved byte-exact + 6 lifecycle-finalized
+  6.7.2 targets + 1 post-6.7.1 .gitignore); the two __pycache__ transient directories are removed immediately
+  before staging; the staged-set equality proof (zero missing, zero extra, count 76) is produced at step
+  6.7.3 and recorded externally
+self_reference_scan:
+  rule: no staged file may contain the frozen commit SHA, the staged tree object ID, or the covering staged-inventory
+    digest (contract 1.4.1 phase 6.7 step 5); none may contain the resulting commit SHA, which does not
+    yet exist
+  execution: the scan runs at step 6.7.5 over every staged file (staged blob content), after the tree
+    object ID and covering digest are computed at step 6.7.4 and before the commit at step 6.7.6; its
+    outcome is attested in the external execution state (self_reference_scan_attested) and reported in
+    the completion response
+  i01_scan_history: the -i01 scans under the 1.3.0 rule (no field carrying the resulting commit SHA) passed
+    at closeout and are retained in the -i01 gate record below
+staged_paths:
+- path: .gitignore
+  kind: tracked_modification
+  sha256: 5ba303ccee15f69d6fa9300789220fae5d425b1d6234a6243ca33cbd88992445
+  note: phase 6.7.1 correction under contract 1.4.0, invocation -i02 (baseline blob sha256 c262db274b6e5aa8a8c76e0e56ab78565bcf2d9def002b7300844cfdab26346b);
+    pinned at its post-6.7.1 digest - the step is COMPLETE and is not replayed
+- path: evidence/hxs-cp/repository-foundation/20260818T171623Z-stage4-reporting-evidence-templates/findings/F1-receipt-path-addendum.yaml
+  kind: new
+  sha256: 348079650b6861f4bc5453096a12b089d1b65c4c9869cf4a86f96a5ed2fa9ae1
+- path: evidence/hxs-cp/repository-foundation/20260818T171623Z-stage4-reporting-evidence-templates/findings/findings-register.yaml
+  kind: new
+  sha256: 39829f9ae37e90cb92a3802cb0a07490f24962a9e7698858324fd03bc9fbeaf3
+- path: evidence/hxs-cp/repository-foundation/20260818T171623Z-stage4-reporting-evidence-templates/import-manifest.yaml
+  kind: new
+  sha256: 1b7bfc61d94e1659f29d793614cd13b9e967da765731c2a5b6a140fd700c7422
+- path: evidence/hxs-cp/repository-foundation/20260818T171623Z-stage4-reporting-evidence-templates/owner-authorization.sha256
+  kind: new
+  sha256: e956d604c762f4f840a75e7ef1b2136ac151abe364c69b4c6eb07f38ac56116d
+- path: evidence/hxs-cp/repository-foundation/20260818T171623Z-stage4-reporting-evidence-templates/owner-authorization.yaml
+  kind: new
+  sha256: b62b79945b89871341562f70aee14658e3058226f63aaec9052bb58d933541b4
+- path: evidence/hxs-cp/repository-foundation/20260818T171623Z-stage4-reporting-evidence-templates/path-manifest.yaml
+  kind: new
+  sha256: 9001ea70ae7c618d7076937354a9cc2c75b8832593d90277af4dc26f818e2b6b
+- path: evidence/hxs-cp/repository-foundation/20260818T171623Z-stage4-reporting-evidence-templates/session/exit-code.txt
+  kind: new
+  sha256: 418a5c17f33c70e99b0cc0a07fce69191489cfedc94164bfa903785777c5bd4b
+- path: evidence/hxs-cp/repository-foundation/20260818T171623Z-stage4-reporting-evidence-templates/session/stderr.log
+  kind: new
+  sha256: 158b5519a79e6e40c47ae929f87a6c1de9e290b82aa6c147731a5ac17c51a7bb
+- path: evidence/hxs-cp/repository-foundation/20260818T171623Z-stage4-reporting-evidence-templates/session/stdout.log
+  kind: new
+  sha256: 01986af01243b55eb19a11d54ce0c356868207b729ef1df4c35e1382c02d9a69
+- path: evidence/hxs-cp/repository-foundation/20260818T171623Z-stage4-reporting-evidence-templates/task-packet.md
+  kind: new
+  sha256: 7abe68067a80e743a9666c075eaa91e175b435cb7984000c8a63e414728bad06
+- path: evidence/hxs-cp/repository-foundation/20260818T171623Z-stage4-reporting-evidence-templates/task-packet.sha256
+  kind: new
+  sha256: 77d0a6ecb00904a02baeed7ab4d996689451e58e2eda7cc61960ec9766cbfff0
+- path: evidence/hxs-cp/repository-foundation/20260818T171623Z-stage4-reporting-evidence-templates/validate-packet.py
+  kind: new
+  sha256: 9582cc40c98e6332fdae3ca996da273e75f29194b2d4dda696bb7682d19305db
+- path: evidence/hxs-cp/repository-foundation/20260818T171623Z-stage4-reporting-evidence-templates/validation-results.json
+  kind: new
+  sha256: 172e1fab0ad40bb716a255febd28db3f092f6a3ec246bbbe7a7a9b7c7af03ec7
+- path: evidence/hxs-cp/repository-foundation/20260818T220522Z-stage5a-cicd-implementation/SHA256SUMS
+  kind: new
+  sha256: 88295ba3d4d7a5e5ea70904006b52b45d233dcbf11d81a19ca1121c1848f3fea
+- path: evidence/hxs-cp/repository-foundation/20260818T220522Z-stage5a-cicd-implementation/erratum-boundary-1.md
+  kind: new
+  sha256: 01c2b5ca43ce16bfa88760e7760b35820a455b9c039f0e8a2061a73ab290a4a4
+- path: evidence/hxs-cp/repository-foundation/20260818T220522Z-stage5a-cicd-implementation/erratum-boundary-1.sha256
+  kind: new
+  sha256: bcfbf1128e849c5d1c71fd33cd1ca5a84b38149774db99a656f12fd5df706455
+- path: evidence/hxs-cp/repository-foundation/20260818T220522Z-stage5a-cicd-implementation/import-manifest.yaml
+  kind: new
+  sha256: 9dc9180ae230e0c35d460d6b70140f469e173fa9da3cac9f3cdfa37146dc8a50
+- path: evidence/hxs-cp/repository-foundation/20260818T220522Z-stage5a-cicd-implementation/owner-authorization.sha256
+  kind: new
+  sha256: 9dd3c4a8ce37082ebcf8582c162a7a480b6aa5d098da5ef621514f08a7aa79de
+- path: evidence/hxs-cp/repository-foundation/20260818T220522Z-stage5a-cicd-implementation/owner-authorization.yaml
+  kind: new
+  sha256: 07f6115d098a525fe32c5932d57c6bf417c5b89ad1ecb08260f58ed9e02973ca
+- path: evidence/hxs-cp/repository-foundation/20260818T220522Z-stage5a-cicd-implementation/path-manifest.yaml
+  kind: new
+  sha256: 035da0d5685dd9768e0091eef8cd0f18880abaaf811d18d97cf596b5d18cadfc
+- path: evidence/hxs-cp/repository-foundation/20260818T220522Z-stage5a-cicd-implementation/session/exit-code.txt
+  kind: new
+  sha256: 418a5c17f33c70e99b0cc0a07fce69191489cfedc94164bfa903785777c5bd4b
+- path: evidence/hxs-cp/repository-foundation/20260818T220522Z-stage5a-cicd-implementation/session/stderr.log
+  kind: new
+  sha256: 158b5519a79e6e40c47ae929f87a6c1de9e290b82aa6c147731a5ac17c51a7bb
+- path: evidence/hxs-cp/repository-foundation/20260818T220522Z-stage5a-cicd-implementation/session/stdout.log
+  kind: new
+  sha256: fee4b498562cd36e6043a964b5e89818c63dcbf4b0e2fa574515530a4f361c23
+- path: evidence/hxs-cp/repository-foundation/20260818T220522Z-stage5a-cicd-implementation/task-packet.md
+  kind: new
+  sha256: 05f418d1468ad889348aa1c9261e9dfa4fc6563c14ee400653b7a883d8873eae
+- path: evidence/hxs-cp/repository-foundation/20260818T220522Z-stage5a-cicd-implementation/task-packet.sha256
+  kind: new
+  sha256: 3a22c67d6afb54b60226ec8008418a10df55f4ba23c98a4fc35df60ae7b61410
+- path: evidence/hxs-cp/repository-foundation/20260818T220522Z-stage5a-cicd-implementation/validate-packet.py
+  kind: new
+  sha256: 36b91be4ab30d854dfd697153009aa0f0bc596a840ea181e6636298ca277ba0f
+- path: evidence/hxs-cp/repository-foundation/20260818T220522Z-stage5a-cicd-implementation/validation-results.json
+  kind: new
+  sha256: 88cd7fcbe087f5ff759972107ddf875ed760189998d1e53abf01d9c125d61203
+- path: evidence/hxs-cp/repository-foundation/20260819T001414Z-stage5b-github-control-plane/SHA256SUMS
+  kind: new
+  sha256: db7c20b8a77a53006d2a59bee524902018e9b8b9d767b45abffabe2d26bf1577
+- path: evidence/hxs-cp/repository-foundation/20260819T001414Z-stage5b-github-control-plane/execution-state.schema.yaml
+  kind: new
+  sha256: fc8f7b7ee24f57ef8b3655dcca079a7d5c68f72b2d5519566a6a439d234db72d
+- path: evidence/hxs-cp/repository-foundation/20260819T001414Z-stage5b-github-control-plane/import-manifest.yaml
+  kind: new
+  sha256: a54bf430837c62b94368fdf06cfb8ea3cfb839b1d8e2c7414fb72eab629509ca
+- path: evidence/hxs-cp/repository-foundation/20260819T001414Z-stage5b-github-control-plane/owner-authorization.sha256
+  kind: new
+  sha256: 76baebb0afe53bdc25b58eb7ce7564d7d593650f5aa35c77803a129e14ec6951
+- path: evidence/hxs-cp/repository-foundation/20260819T001414Z-stage5b-github-control-plane/owner-authorization.yaml
+  kind: new
+  sha256: ef84ce79857b8b194b7218cf733adeffe6ea689af677a8400b9184509c5c2fbb
+- path: evidence/hxs-cp/repository-foundation/20260819T001414Z-stage5b-github-control-plane/path-manifest.yaml
+  kind: new
+  sha256: fbe0280036e78d40ad2e19354a8189f11096c58934a3678898905a66ee2aaa63
+- path: evidence/hxs-cp/repository-foundation/20260819T001414Z-stage5b-github-control-plane/session/20260819T001414Z-stage5b-github-control-plane-i01/invocation-metadata.yaml
+  kind: new
+  sha256: 749813f4421cc22065b2512272d36118784558fd8093e79284772cadc67c66a5
+- path: evidence/hxs-cp/repository-foundation/20260819T001414Z-stage5b-github-control-plane/session/20260819T001414Z-stage5b-github-control-plane-i01/stderr.log
+  kind: new
+  sha256: 158b5519a79e6e40c47ae929f87a6c1de9e290b82aa6c147731a5ac17c51a7bb
+- path: evidence/hxs-cp/repository-foundation/20260819T001414Z-stage5b-github-control-plane/session/20260819T001414Z-stage5b-github-control-plane-i01/stdout.log
+  kind: new
+  sha256: 34d15ad4aa5992b059c4f0e705d6696c4445e00c3fa2c5c718fe8a64a8e0915f
+- path: evidence/hxs-cp/repository-foundation/20260819T001414Z-stage5b-github-control-plane/task-packet.md
+  kind: new
+  sha256: 5de3d6f541db8c49d978f8829b0ca3e82a6cd48dd4f47768a4fd052ad442d305
+- path: evidence/hxs-cp/repository-foundation/20260819T001414Z-stage5b-github-control-plane/task-packet.sha256
+  kind: new
+  sha256: 196719453d388740d609d27b42eefa069704d9e16fbc6caa18bf48edbfdcd160
+- path: evidence/hxs-cp/repository-foundation/20260819T001414Z-stage5b-github-control-plane/validate-packet.py
+  kind: new
+  sha256: 26f75be9e1852af560a5ff27a37c3a40110961f52c987fc35b39467c55ca3828
+- path: evidence/hxs-cp/repository-foundation/20260819T001414Z-stage5b-github-control-plane/validation-results.json
+  kind: new
+  sha256: 7c83d2bfb95eec75d8f5cf410bc8673bfa14dc2af34750dff3943f7ce95d4464
+- path: evidence/hxs-cp/repository-foundation/20260819T005412Z-stage5b-github-control-plane/contract/SHA256SUMS
+  kind: new
+  sha256: e9fb757c8cbcaacbf2a29d2384e5544f749aa3803f3474e2e1e5e3aa3f86bd89
+- path: evidence/hxs-cp/repository-foundation/20260819T005412Z-stage5b-github-control-plane/contract/contract.md
+  kind: new
+  sha256: f33f7ecdd9c298776a471a0605bd126a660b4c4f47b7410a92b7fed02920c92d
+- path: evidence/hxs-cp/repository-foundation/20260819T005412Z-stage5b-github-control-plane/contract/execution-state.schema.yaml
+  kind: new
+  sha256: 28546dd7cb83e484dee1e43270977274ed91759546b02e7f1e0881c659ddf799
+- path: evidence/hxs-cp/repository-foundation/20260819T005412Z-stage5b-github-control-plane/contract/path-manifest.yaml
+  kind: new
+  sha256: 2bbf980980e2b1662e37486abf294ff264ff6d206556813061d3950c8ef1c5c4
+- path: evidence/hxs-cp/repository-foundation/20260819T005412Z-stage5b-github-control-plane/contract/validate-contract.py
+  kind: new
+  sha256: 841180e03f7f5087abfb8f8153e5d9e5550367fa969ae669875ed98bf238de6e
+- path: evidence/hxs-cp/repository-foundation/20260819T005412Z-stage5b-github-control-plane/contract/validation-results.json
+  kind: new
+  sha256: 6bce9c5e92e97ed4b42836011f245ea89c898366882ea8232032705bcd1bf1da
+- path: evidence/hxs-cp/repository-foundation/20260819T005412Z-stage5b-github-control-plane/execution-state-absence-observation-listing.txt
+  kind: new
+  sha256: 5bfcee3f80091779b36d05adb05d43c9ba8c3bc4fff78ce1dfaedce718f998be
+- path: evidence/hxs-cp/repository-foundation/20260819T005412Z-stage5b-github-control-plane/execution-state-absence-observation.yaml
+  kind: new
+  sha256: 9a015a4d829678cc99683a5971b326af2b34c957dd1d357205db096b18bdd9b4
+- path: evidence/hxs-cp/repository-foundation/20260819T005412Z-stage5b-github-control-plane/import-manifest.yaml
+  kind: new
+  sha256: ff9f213e7f0ccdc222c5abdee5a37b7120ba6b0c1793312f8a57ff270051e83e
+- path: evidence/hxs-cp/repository-foundation/20260819T005412Z-stage5b-github-control-plane/packet/SHA256SUMS
+  kind: new
+  sha256: d036aa5a21dab7abf303d89c2f07510d36557487c758ba6c43749a017c84963f
+- path: evidence/hxs-cp/repository-foundation/20260819T005412Z-stage5b-github-control-plane/packet/execution-state.schema.yaml
+  kind: new
+  sha256: 28546dd7cb83e484dee1e43270977274ed91759546b02e7f1e0881c659ddf799
+- path: evidence/hxs-cp/repository-foundation/20260819T005412Z-stage5b-github-control-plane/packet/owner-authorization.sha256
+  kind: new
+  sha256: 08a1ad0a740af7a3fb3e434f568f66fdeaf5531ccc913d02feb5226439e559ad
+- path: evidence/hxs-cp/repository-foundation/20260819T005412Z-stage5b-github-control-plane/packet/owner-authorization.yaml
+  kind: new
+  sha256: 1e460061d9bc171bd017a2923c3cad1c45317b403f5e5350052a65d20095a730
+- path: evidence/hxs-cp/repository-foundation/20260819T005412Z-stage5b-github-control-plane/packet/path-manifest.yaml
+  kind: new
+  sha256: 2bbf980980e2b1662e37486abf294ff264ff6d206556813061d3950c8ef1c5c4
+- path: evidence/hxs-cp/repository-foundation/20260819T005412Z-stage5b-github-control-plane/packet/task-packet.md
+  kind: new
+  sha256: 82c7fbbe018769e52ad06b95c21665120be58bd459c2c807b3301a936a6f4f72
+- path: evidence/hxs-cp/repository-foundation/20260819T005412Z-stage5b-github-control-plane/packet/task-packet.sha256
+  kind: new
+  sha256: d42f16a9dcb4b71716bdf0561f8d148b0275c82018601300171407e7d6feb051
+- path: evidence/hxs-cp/repository-foundation/20260819T005412Z-stage5b-github-control-plane/packet/validate-packet.py
+  kind: new
+  sha256: f53fb2c5791dc8310c1d936b43eda09f68a2649e34ae72e943ee8dcf7c530c98
+- path: evidence/hxs-cp/repository-foundation/20260819T005412Z-stage5b-github-control-plane/packet/validation-results.json
+  kind: new
+  sha256: c0a7e7f92a7e5cd2ace8f6b92fbfb7f7275f18d03e041f4559b380f4365fea9a
+- path: evidence/hxs-cp/repository-foundation/20260819T153922Z-stage6-local-closure/findings-disposition.yaml
+  kind: new
+  sha256: 9f56d4adfd20464186e609be00eac8985ffa942487c840f3ed1ba33cf77fe5f0
+- path: evidence/hxs-cp/repository-foundation/20260819T153922Z-stage6-local-closure/frozen-baseline-inventory.yaml
+  kind: new
+  record_file: true
+  sha256_note: RECORD FILE - self-excluded from in-tree per-file digests; its content digest is pinned
+    externally only (external closure attestation); the exclusion is declared, never silent
+- path: evidence/hxs-cp/repository-foundation/20260819T153922Z-stage6-local-closure/import-manifest.yaml
+  kind: new
+  sha256: d49473d80f10f8e62e6cf2c37f3c1f2262a89172b5731c5219b0697e34dcf5a6
+- path: evidence/hxs-cp/repository-foundation/20260819T153922Z-stage6-local-closure/provenance-verification.txt
+  kind: new
+  sha256: eff81d9e719a0535a197a1c5c32a183cc2e663b1c97d14d44c420686e7a702d7
+- path: evidence/hxs-cp/repository-foundation/20260819T153922Z-stage6-local-closure/registry-verification.txt
+  kind: new
+  sha256: 6a9d060f9300b4668e9f974a7a40bb3f719e5c504fa3f98d6359d31e54174a08
+- path: evidence/hxs-cp/repository-foundation/20260819T153922Z-stage6-local-closure/stage5b-controls-verification.txt
+  kind: new
+  sha256: b569a3028524489e28e5c7402bc686b2b19d00dcee049d587e563b610a7d26a9
+- path: evidence/hxs-cp/repository-foundation/20260819T153922Z-stage6-local-closure/validation-results.txt
+  kind: new
+  sha256: 231cce4b9a11c0a85e38e3b519cc3a277341791ef0f4801915fb7f41d3bbc8c4
+  note: regenerated under contract 1.4.1 phase 6.7.2 (fresh -i03 runs; the -i01 capture retained verbatim
+    as history)
+- path: governance/backlog.md
+  kind: tracked_modification
+  sha256: 412ef5011c9f42d478ac9e7607945e4368c1eb7060725c554c0c5c75a15fe301
+- path: governance/decisions/repository-foundation-decisions.md
+  kind: tracked_modification
+  sha256: 9c4b07ad7473a5a83f4baa8d539ad338bb5439daa57110e4dfca0b815e851161
+- path: governance/operations/exceptions/ghost-protocol-operational-exception.yaml
+  kind: new
+  sha256: d3bd21fbb048fb6d03960a0f67aa6dd5661229b96a77c4aacf28bba034dab64f
+- path: governance/policy/ghost-protocol-autonomous-execution-standard.md
+  kind: new
+  sha256: e963f0061aa6b6e80a708f711f9e8818fb9eebaefe82a4f19f4a7bd49e537be0
+- path: governance/registries/document-registry.yaml
+  kind: new
+  sha256: 0e9f66c951e868eb8a9b371c7016575e89839714045b7c28b20b0a964cec74d2
+- path: governance/reports/agent-runs/hx-bootstrap-implementer/20260819T153922Z-stage6-local-closure/library-read-receipt.yaml
+  kind: new
+  sha256: e51c9f07759cba52ddc64b170f7ee10578eb039ff9dc5e5f8e2841f989838d41
+  note: finalized by the -i03 main segment at 2026-08-20T01:48:50Z (the fresh per-invocation Library Read
+    Gate receipt, HX-SD-003); never re-run
+- path: governance/reports/agent-runs/hx-bootstrap-implementer/20260819T153922Z-stage6-local-closure/manifest.yaml
+  kind: new
+  sha256: 8362ad0e5f58179afcfb42c7dc5bdd4a7e9036337d7955412725c1981fba8d11
+  note: finalized under contract 1.4.1 phase 6.7.2 (the -i01 manifest carried with the -i02 record retained
+    and the -i03 finalization block appended)
+- path: governance/reports/agent-runs/hx-bootstrap-implementer/20260819T153922Z-stage6-local-closure/report.md
+  kind: new
+  record_file: true
+  sha256_note: RECORD FILE - self-excluded from in-tree per-file digests; its content digest is pinned
+    externally only (external closure attestation); the exclusion is declared, never silent
+- path: governance/reports/agent-runs/index.yaml
+  kind: tracked_modification
+  sha256: 1a55a120cce823cfd9d5d4836bc958eb0b2544551098a829de7fa69d560ce12d
+  note: 'finalized under contract 1.4.1 phase 6.7.2 (entry 9 rewritten: the -i03 receipt pin and the three-invocation
+    attempt record)'
+- path: specs/repository-foundation/spec.md
+  kind: tracked_modification
+  sha256: 8cf031c4d81945e875db1cb68c031bf32b774c4ee2caccdf13d00a991f161f97
+frozen_commit:
+  created_at_record_time: false
+  note: the single authorized commit is created at step 6.7.6, after staging (6.7.3), the tree and covering-digest
+    computation (6.7.4), and the self-reference scan (6.7.5); its SHA, parent verification, tree verification,
+    and path-count verification (6.7.7) are recorded in the external execution state, the external closure
+    attestation, and the completion response - never in this or any staged file
+  commits_created_by_this_attempt_at_record_time: 0
+  index_mutations_by_this_attempt_at_record_time: 0
+  head_at_record_time: bb671470989452eca26920b831dd395ba0cea6af (unchanged)
+i02_interruption_record_retained_verbatim: |-
+  - child_invocation_id: 20260819T153922Z-stage6-local-closure-i02
+    sequence: 2
+    started_utc: '2026-08-19T22:01:52Z'
+    ended_utc: '2026-08-19T23:52:00Z'
+    status: BLOCKED
+    capture_dir: /home/hxsa/.local/state/hx-ai-platform/session-capture/20260819T153922Z-stage6-local-closure/20260819T153922Z-stage6-local-closure-i02/
+    entered_at_phase: '6.7'
+    exited_at_phase: '6.7'
+    mode: RESUME
+    contract_revision: 1.4.0
+    stop_reason: permission-classifier outage followed by interruption during phase 6.7.2, with no commit, no staging, and no
+      index write
+    last_completed_step: 6.7.1
+    drifted_paths:
+    - evidence/hxs-cp/repository-foundation/20260819T153922Z-stage6-local-closure/frozen-baseline-inventory.yaml
+    - evidence/hxs-cp/repository-foundation/20260819T153922Z-stage6-local-closure/validation-results.txt
+    - governance/reports/agent-runs/hx-bootstrap-implementer/20260819T153922Z-stage6-local-closure/manifest.yaml
+    - governance/reports/agent-runs/hx-bootstrap-implementer/20260819T153922Z-stage6-local-closure/report.md
+    interruption_cause: permission-classifier outage
+i01_gate_record_retained_verbatim: |-
+  schema: frozen-baseline-inventory@1
+  attempt_id: 20260819T153922Z-stage6-local-closure
+  contract_revision: 1.3.0
+  operational_baseline: bb671470989452eca26920b831dd395ba0cea6af
+  recorded_utc: '2026-08-19T20:49:21Z'
+  gate: phase 6.7 pre-commit record (manifest frozen_commit block; packet 6.7 step 2; owner-authorization
+    pre_mutation_gates)
+  gate_status: NOT COMPLETED - PRE-COMMIT RECORD UNSATISFIABLE AS SPECIFIED; STOPPED BLOCKED BEFORE ANY
+    COMMIT MUTATION PER THE ENVELOPE on_gate_failure RULE
+  pre_commit_record:
+  - element: parent commit SHA
+    status: RECORDED
+    value: bb671470989452eca26920b831dd395ba0cea6af
+  - element: staged Git tree object ID (git write-tree over the staged index)
+    status: NOT RECORDABLE - SELF-REFERENCE FIXED POINT
+    analysis: 'The value must be recorded in report.md and in this inventory, and both files are themselves
+      staged into the commit whose tree the value must equal (AC-15: the 6.8 verification reads HEAD^{tree}
+      and compares it to the recorded value). A file inside a content-addressed tree cannot carry the tree''s
+      own object ID: the requirement is T* = tree(T*, D*), a SHA-1 fixed point with ~2^160 expected work.
+      The contract section 6 design note reasons only about the resulting commit SHA (''These are stable
+      because none depends on the resulting SHA''); the tree object ID and inventory digest depend on the
+      record files'' own contents. No exclusion, sentinel, or normalization convention is authorized anywhere
+      in contract 1.3.0, the task packet, the path manifest, or the packet/contract validators (P22 prohibits
+      only resulting-commit-SHA slots).'
+    demonstration:
+      method: pure-Python Git object hashing over the candidate 75-path staged set; zero repository object-store
+        mutation (no hash-object -w, no write-tree, no index writes); tree builder self-checked byte-exact
+        against git rev-parse bb67147^{tree}
+      pass_A_record_fields_zero_sentinel:
+        T0: ba71be94a184bb7ca1d36288674438fb32992e85
+        D0: 88ca2085fd0b0a0003d6b95799c4abd4d193a75b1ac7e59a7010fea3967be5b7
+      pass_B_record_fields_carry_pass_A_values:
+        T1: fcb0cf485148105f484ee76408b10048d209fdfa
+        D1: f205f9bad307ed96410a75275e2d00ec268f1044af0b2edffc48dd04cef2015b
+      pass_C_iteration_does_not_converge:
+        T2: 41dbe0058adbd26c31f9b4b5ac9083c87a464433
+        D2: 3dbd5aa612849cdd68ce3a1275b84e5f33f05779814076e29a7123bdadf2c9ac
+      verdict: T1 != T0, D1 != D0, T2 != T1, D2 != D1. Had the commit been created with the record carrying
+        (T0, D0), the commit's tree would have been T1 != T0 and AC-15 verification would fail. A self-consistent
+        record is a cryptographic fixed point, infeasible for any actor.
+      full_output_file: embedded below under demonstration_output
+  - element: 'deterministic SHA-256 inventory digest over the sorted sha256sum-format lines (contract text:
+      angle-bracketed sha256 and path tokens) of every staged path'
+    status: NOT RECORDABLE - SELF-REFERENCE FIXED POINT
+    analysis: 'Same fixed point through the second hash: the digest covers every staged path including the
+      two record files, so recording the digest inside them changes it: D* = digest(D*) is a SHA-256 fixed
+      point with ~2^256 expected work. The per-file content digests of the 71 realized staged paths are
+      recorded below as evidence; the single covering digest is not recordable as specified.'
+    demonstration: shared with the tree object ID demonstration (passes A/B/C above and below)
+  - element: exact staged path set
+    status: RECORDED
+    value: 75 paths (4 tracked modifications, 71 new), enumerated under staged_paths below
+  - element: validator and unit-test results run against the staged content
+    status: RECORDED
+    value: repository validator 13/13 PASS; unit suite 42/42 PASS; run against the final worktree content
+      (nothing was staged - the index was never touched); captured in validation-results.txt in this evidence
+      directory
+  - element: expected commit subject and body, verbatim
+    status: RECORDED
+    expected_commit_subject: 'chore(foundation): close stage 6 local foundation and freeze baseline'
+    expected_commit_body: 'Stage 6 local closure under contract 1.3.0 and its authorized packet
+
+      (attempt 20260819T153922Z-stage6-local-closure), against the Stage 5B
+
+      deferred-outcome checkpoint baseline (D-7). Stage 5B remains STOPPED -
+
+      DEFERRED BY OWNER WITH VERIFIED BLOCKERS; zero remote mutation, zero
+
+      pushes, zero merges; the public-repository publication guard remains in
+
+      force.
+
+
+      Phase 6.0 amends the authoritative specification and records owner
+
+      decisions D-6 through D-11 in the decisions file. Phase 6.1 imports the
+
+      remaining external execution evidence byte-identically (52 files across
+
+      9 groups), reconciles the 32 previously imported files already
+
+      committed at the baseline, and records the execution-state absence
+
+      observation (NO EXECUTION EVIDENCE OBSERVED); the empty directory
+
+      itself is not a Git artifact and is not imported. Phase 6.2 verifies
+
+      the committed crash/recovery provenance at recorded digests. Phase 6.3
+
+      reconciles the report index and creates the document registry (D-10).
+
+      Phase 6.4 verifies the committed D-9 CI-registry state unchanged.
+
+      Phase 6.5 closes or carries every local foundation finding. Phase 6.6
+
+      materializes the ratified Ghost Protocol operational exception
+
+      (RATIFIED - EFFECTIVE ONLY AFTER TESSA''S SCOPED VALIDATION AND FINAL
+
+      OWNER ACCEPTANCE) and the Ghost Protocol Autonomous Execution Standard.
+
+      Phase 6.7 finalizes the report bundle and this frozen commit.
+
+
+      Self-reference design: the pre-commit record carries the parent SHA,
+
+      the staged tree object ID, the deterministic inventory digest, the
+
+      exact staged path set, validator and unit-test results, and this
+
+      expected subject and body; no repository file carries this commit''s
+
+      resulting SHA. The actual frozen SHA is pinned externally only, in the
+
+      phase 6.8 Tessa validation packet. Implementer-level structural result
+
+      only; not independent validation and not owner acceptance (ADR-0003).
+
+      No Co-Authored-By trailer: the governed reports carry the accurate
+
+      multi-provider provenance.'
+  self_reference_scan:
+    rule: No file staged for the frozen commit may contain a field carrying, or purporting to carry, the
+      frozen commit's own resulting SHA (packet 6.7 step 3; manifest self_reference_prohibition).
+    scan_1: 'over the 71 realized staged paths at inventory authoring: PASS - zero field-name violations
+      (no resulting/final/actual frozen-commit-SHA slot); 53 40-hex tokens classified as the recorded parent
+      SHA or historical/demonstration digests; full log retained externally at /tmp/stage6-selfref-scan-realized-orig.txt'
+    scan_2: 'over every staged file existing at closeout (74 files: the 71 realized paths plus this inventory,
+      report.md, and manifest.yaml; the capture artifact validation-results.txt is itself scanned immediately
+      after its creation): PASS - zero fields carrying or purporting to carry the frozen commit''s own resulting
+      SHA (violation rules: key-position field match, or named field carrying a 40-hex value; prose mentions
+      of the prohibition are classified, not violations); closeout output retained in validation-results.txt'
+    attestation: No staged file contains a field carrying, or purporting to carry, the frozen commit's own
+      resulting SHA. No such commit exists; no resulting SHA exists; no repository file was modified to
+      insert one. Attested by hx-bootstrap-implementer, implementer-level only (ADR-0003).
+  demonstration_output: "[self-check] pristine baseline tree recomputed byte-exact: 7f2308d9edd90138e74b791b5fd058c86bdb98c7\n\
+    [self-check] git rev-parse bb6714709894^{tree}:              7f2308d9edd90138e74b791b5fd058c86bdb98c7\n\
+    [staged set] 75 governed paths overlaid (4 tracked modifications, 71 new)\n\npass A (record fields zero-sentinel):\n\
+    \  T0 = ba71be94a184bb7ca1d36288674438fb32992e85\n  D0 = 88ca2085fd0b0a0003d6b95799c4abd4d193a75b1ac7e59a7010fea3967be5b7\n\
+    pass B (record fields carry pass-A values, as the contract requires):\n  T1 = fcb0cf485148105f484ee76408b10048d209fdfa\n\
+    \  D1 = f205f9bad307ed96410a75275e2d00ec268f1044af0b2edffc48dd04cef2015b\npass C (record fields carry\
+    \ pass-B values; iteration does not converge):\n  T2 = 41dbe0058adbd26c31f9b4b5ac9083c87a464433\n  D2\
+    \ = 3dbd5aa612849cdd68ce3a1275b84e5f33f05779814076e29a7123bdadf2c9ac\n\n[verdict] T1 != T0: True; T2\
+    \ != T1: True; D1 != D0: True; D2 != D1: True\n[verdict] Recording the staged tree object ID and inventory\
+    \ digest inside the\n[verdict] two record files changes both values. A self-consistent record would\n\
+    [verdict] require T* = tree(T*, D*) and D* = digest(T*, D*): a SHA-1/SHA-256\n[verdict] fixed point\
+    \ (~2^160 / ~2^256 expected work). Infeasible for any actor;\n[verdict] no resolution convention is\
+    \ authorized anywhere in contract 1.3.0,\n[verdict] the task packet, the manifest, or the packet/contract\
+    \ validators.\n"
+  staged_paths:
+  - path: evidence/hxs-cp/repository-foundation/20260818T171623Z-stage4-reporting-evidence-templates/findings/F1-receipt-path-addendum.yaml
+    kind: new
+    sha256: 348079650b6861f4bc5453096a12b089d1b65c4c9869cf4a86f96a5ed2fa9ae1
+  - path: evidence/hxs-cp/repository-foundation/20260818T171623Z-stage4-reporting-evidence-templates/findings/findings-register.yaml
+    kind: new
+    sha256: 39829f9ae37e90cb92a3802cb0a07490f24962a9e7698858324fd03bc9fbeaf3
+  - path: evidence/hxs-cp/repository-foundation/20260818T171623Z-stage4-reporting-evidence-templates/import-manifest.yaml
+    kind: new
+    sha256: 1b7bfc61d94e1659f29d793614cd13b9e967da765731c2a5b6a140fd700c7422
+  - path: evidence/hxs-cp/repository-foundation/20260818T171623Z-stage4-reporting-evidence-templates/owner-authorization.sha256
+    kind: new
+    sha256: e956d604c762f4f840a75e7ef1b2136ac151abe364c69b4c6eb07f38ac56116d
+  - path: evidence/hxs-cp/repository-foundation/20260818T171623Z-stage4-reporting-evidence-templates/owner-authorization.yaml
+    kind: new
+    sha256: b62b79945b89871341562f70aee14658e3058226f63aaec9052bb58d933541b4
+  - path: evidence/hxs-cp/repository-foundation/20260818T171623Z-stage4-reporting-evidence-templates/path-manifest.yaml
+    kind: new
+    sha256: 9001ea70ae7c618d7076937354a9cc2c75b8832593d90277af4dc26f818e2b6b
+  - path: evidence/hxs-cp/repository-foundation/20260818T171623Z-stage4-reporting-evidence-templates/session/exit-code.txt
+    kind: new
+    sha256: 418a5c17f33c70e99b0cc0a07fce69191489cfedc94164bfa903785777c5bd4b
+  - path: evidence/hxs-cp/repository-foundation/20260818T171623Z-stage4-reporting-evidence-templates/session/stderr.log
+    kind: new
+    sha256: 158b5519a79e6e40c47ae929f87a6c1de9e290b82aa6c147731a5ac17c51a7bb
+  - path: evidence/hxs-cp/repository-foundation/20260818T171623Z-stage4-reporting-evidence-templates/session/stdout.log
+    kind: new
+    sha256: 01986af01243b55eb19a11d54ce0c356868207b729ef1df4c35e1382c02d9a69
+  - path: evidence/hxs-cp/repository-foundation/20260818T171623Z-stage4-reporting-evidence-templates/task-packet.md
+    kind: new
+    sha256: 7abe68067a80e743a9666c075eaa91e175b435cb7984000c8a63e414728bad06
+  - path: evidence/hxs-cp/repository-foundation/20260818T171623Z-stage4-reporting-evidence-templates/task-packet.sha256
+    kind: new
+    sha256: 77d0a6ecb00904a02baeed7ab4d996689451e58e2eda7cc61960ec9766cbfff0
+  - path: evidence/hxs-cp/repository-foundation/20260818T171623Z-stage4-reporting-evidence-templates/validate-packet.py
+    kind: new
+    sha256: 9582cc40c98e6332fdae3ca996da273e75f29194b2d4dda696bb7682d19305db
+  - path: evidence/hxs-cp/repository-foundation/20260818T171623Z-stage4-reporting-evidence-templates/validation-results.json
+    kind: new
+    sha256: 172e1fab0ad40bb716a255febd28db3f092f6a3ec246bbbe7a7a9b7c7af03ec7
+  - path: evidence/hxs-cp/repository-foundation/20260818T220522Z-stage5a-cicd-implementation/SHA256SUMS
+    kind: new
+    sha256: 88295ba3d4d7a5e5ea70904006b52b45d233dcbf11d81a19ca1121c1848f3fea
+  - path: evidence/hxs-cp/repository-foundation/20260818T220522Z-stage5a-cicd-implementation/erratum-boundary-1.md
+    kind: new
+    sha256: 01c2b5ca43ce16bfa88760e7760b35820a455b9c039f0e8a2061a73ab290a4a4
+  - path: evidence/hxs-cp/repository-foundation/20260818T220522Z-stage5a-cicd-implementation/erratum-boundary-1.sha256
+    kind: new
+    sha256: bcfbf1128e849c5d1c71fd33cd1ca5a84b38149774db99a656f12fd5df706455
+  - path: evidence/hxs-cp/repository-foundation/20260818T220522Z-stage5a-cicd-implementation/import-manifest.yaml
+    kind: new
+    sha256: 9dc9180ae230e0c35d460d6b70140f469e173fa9da3cac9f3cdfa37146dc8a50
+  - path: evidence/hxs-cp/repository-foundation/20260818T220522Z-stage5a-cicd-implementation/owner-authorization.sha256
+    kind: new
+    sha256: 9dd3c4a8ce37082ebcf8582c162a7a480b6aa5d098da5ef621514f08a7aa79de
+  - path: evidence/hxs-cp/repository-foundation/20260818T220522Z-stage5a-cicd-implementation/owner-authorization.yaml
+    kind: new
+    sha256: 07f6115d098a525fe32c5932d57c6bf417c5b89ad1ecb08260f58ed9e02973ca
+  - path: evidence/hxs-cp/repository-foundation/20260818T220522Z-stage5a-cicd-implementation/path-manifest.yaml
+    kind: new
+    sha256: 035da0d5685dd9768e0091eef8cd0f18880abaaf811d18d97cf596b5d18cadfc
+  - path: evidence/hxs-cp/repository-foundation/20260818T220522Z-stage5a-cicd-implementation/session/exit-code.txt
+    kind: new
+    sha256: 418a5c17f33c70e99b0cc0a07fce69191489cfedc94164bfa903785777c5bd4b
+  - path: evidence/hxs-cp/repository-foundation/20260818T220522Z-stage5a-cicd-implementation/session/stderr.log
+    kind: new
+    sha256: 158b5519a79e6e40c47ae929f87a6c1de9e290b82aa6c147731a5ac17c51a7bb
+  - path: evidence/hxs-cp/repository-foundation/20260818T220522Z-stage5a-cicd-implementation/session/stdout.log
+    kind: new
+    sha256: fee4b498562cd36e6043a964b5e89818c63dcbf4b0e2fa574515530a4f361c23
+  - path: evidence/hxs-cp/repository-foundation/20260818T220522Z-stage5a-cicd-implementation/task-packet.md
+    kind: new
+    sha256: 05f418d1468ad889348aa1c9261e9dfa4fc6563c14ee400653b7a883d8873eae
+  - path: evidence/hxs-cp/repository-foundation/20260818T220522Z-stage5a-cicd-implementation/task-packet.sha256
+    kind: new
+    sha256: 3a22c67d6afb54b60226ec8008418a10df55f4ba23c98a4fc35df60ae7b61410
+  - path: evidence/hxs-cp/repository-foundation/20260818T220522Z-stage5a-cicd-implementation/validate-packet.py
+    kind: new
+    sha256: 36b91be4ab30d854dfd697153009aa0f0bc596a840ea181e6636298ca277ba0f
+  - path: evidence/hxs-cp/repository-foundation/20260818T220522Z-stage5a-cicd-implementation/validation-results.json
+    kind: new
+    sha256: 88cd7fcbe087f5ff759972107ddf875ed760189998d1e53abf01d9c125d61203
+  - path: evidence/hxs-cp/repository-foundation/20260819T001414Z-stage5b-github-control-plane/SHA256SUMS
+    kind: new
+    sha256: db7c20b8a77a53006d2a59bee524902018e9b8b9d767b45abffabe2d26bf1577
+  - path: evidence/hxs-cp/repository-foundation/20260819T001414Z-stage5b-github-control-plane/execution-state.schema.yaml
+    kind: new
+    sha256: fc8f7b7ee24f57ef8b3655dcca079a7d5c68f72b2d5519566a6a439d234db72d
+  - path: evidence/hxs-cp/repository-foundation/20260819T001414Z-stage5b-github-control-plane/import-manifest.yaml
+    kind: new
+    sha256: a54bf430837c62b94368fdf06cfb8ea3cfb839b1d8e2c7414fb72eab629509ca
+  - path: evidence/hxs-cp/repository-foundation/20260819T001414Z-stage5b-github-control-plane/owner-authorization.sha256
+    kind: new
+    sha256: 76baebb0afe53bdc25b58eb7ce7564d7d593650f5aa35c77803a129e14ec6951
+  - path: evidence/hxs-cp/repository-foundation/20260819T001414Z-stage5b-github-control-plane/owner-authorization.yaml
+    kind: new
+    sha256: ef84ce79857b8b194b7218cf733adeffe6ea689af677a8400b9184509c5c2fbb
+  - path: evidence/hxs-cp/repository-foundation/20260819T001414Z-stage5b-github-control-plane/path-manifest.yaml
+    kind: new
+    sha256: fbe0280036e78d40ad2e19354a8189f11096c58934a3678898905a66ee2aaa63
+  - path: evidence/hxs-cp/repository-foundation/20260819T001414Z-stage5b-github-control-plane/session/20260819T001414Z-stage5b-github-control-plane-i01/invocation-metadata.yaml
+    kind: new
+    sha256: 749813f4421cc22065b2512272d36118784558fd8093e79284772cadc67c66a5
+  - path: evidence/hxs-cp/repository-foundation/20260819T001414Z-stage5b-github-control-plane/session/20260819T001414Z-stage5b-github-control-plane-i01/stderr.log
+    kind: new
+    sha256: 158b5519a79e6e40c47ae929f87a6c1de9e290b82aa6c147731a5ac17c51a7bb
+  - path: evidence/hxs-cp/repository-foundation/20260819T001414Z-stage5b-github-control-plane/session/20260819T001414Z-stage5b-github-control-plane-i01/stdout.log
+    kind: new
+    sha256: 34d15ad4aa5992b059c4f0e705d6696c4445e00c3fa2c5c718fe8a64a8e0915f
+  - path: evidence/hxs-cp/repository-foundation/20260819T001414Z-stage5b-github-control-plane/task-packet.md
+    kind: new
+    sha256: 5de3d6f541db8c49d978f8829b0ca3e82a6cd48dd4f47768a4fd052ad442d305
+  - path: evidence/hxs-cp/repository-foundation/20260819T001414Z-stage5b-github-control-plane/task-packet.sha256
+    kind: new
+    sha256: 196719453d388740d609d27b42eefa069704d9e16fbc6caa18bf48edbfdcd160
+  - path: evidence/hxs-cp/repository-foundation/20260819T001414Z-stage5b-github-control-plane/validate-packet.py
+    kind: new
+    sha256: 26f75be9e1852af560a5ff27a37c3a40110961f52c987fc35b39467c55ca3828
+  - path: evidence/hxs-cp/repository-foundation/20260819T001414Z-stage5b-github-control-plane/validation-results.json
+    kind: new
+    sha256: 7c83d2bfb95eec75d8f5cf410bc8673bfa14dc2af34750dff3943f7ce95d4464
+  - path: evidence/hxs-cp/repository-foundation/20260819T005412Z-stage5b-github-control-plane/contract/SHA256SUMS
+    kind: new
+    sha256: e9fb757c8cbcaacbf2a29d2384e5544f749aa3803f3474e2e1e5e3aa3f86bd89
+  - path: evidence/hxs-cp/repository-foundation/20260819T005412Z-stage5b-github-control-plane/contract/contract.md
+    kind: new
+    sha256: f33f7ecdd9c298776a471a0605bd126a660b4c4f47b7410a92b7fed02920c92d
+  - path: evidence/hxs-cp/repository-foundation/20260819T005412Z-stage5b-github-control-plane/contract/execution-state.schema.yaml
+    kind: new
+    sha256: 28546dd7cb83e484dee1e43270977274ed91759546b02e7f1e0881c659ddf799
+  - path: evidence/hxs-cp/repository-foundation/20260819T005412Z-stage5b-github-control-plane/contract/path-manifest.yaml
+    kind: new
+    sha256: 2bbf980980e2b1662e37486abf294ff264ff6d206556813061d3950c8ef1c5c4
+  - path: evidence/hxs-cp/repository-foundation/20260819T005412Z-stage5b-github-control-plane/contract/validate-contract.py
+    kind: new
+    sha256: 841180e03f7f5087abfb8f8153e5d9e5550367fa969ae669875ed98bf238de6e
+  - path: evidence/hxs-cp/repository-foundation/20260819T005412Z-stage5b-github-control-plane/contract/validation-results.json
+    kind: new
+    sha256: 6bce9c5e92e97ed4b42836011f245ea89c898366882ea8232032705bcd1bf1da
+  - path: evidence/hxs-cp/repository-foundation/20260819T005412Z-stage5b-github-control-plane/execution-state-absence-observation-listing.txt
+    kind: new
+    sha256: 5bfcee3f80091779b36d05adb05d43c9ba8c3bc4fff78ce1dfaedce718f998be
+  - path: evidence/hxs-cp/repository-foundation/20260819T005412Z-stage5b-github-control-plane/execution-state-absence-observation.yaml
+    kind: new
+    sha256: 9a015a4d829678cc99683a5971b326af2b34c957dd1d357205db096b18bdd9b4
+  - path: evidence/hxs-cp/repository-foundation/20260819T005412Z-stage5b-github-control-plane/import-manifest.yaml
+    kind: new
+    sha256: ff9f213e7f0ccdc222c5abdee5a37b7120ba6b0c1793312f8a57ff270051e83e
+  - path: evidence/hxs-cp/repository-foundation/20260819T005412Z-stage5b-github-control-plane/packet/SHA256SUMS
+    kind: new
+    sha256: d036aa5a21dab7abf303d89c2f07510d36557487c758ba6c43749a017c84963f
+  - path: evidence/hxs-cp/repository-foundation/20260819T005412Z-stage5b-github-control-plane/packet/execution-state.schema.yaml
+    kind: new
+    sha256: 28546dd7cb83e484dee1e43270977274ed91759546b02e7f1e0881c659ddf799
+  - path: evidence/hxs-cp/repository-foundation/20260819T005412Z-stage5b-github-control-plane/packet/owner-authorization.sha256
+    kind: new
+    sha256: 08a1ad0a740af7a3fb3e434f568f66fdeaf5531ccc913d02feb5226439e559ad
+  - path: evidence/hxs-cp/repository-foundation/20260819T005412Z-stage5b-github-control-plane/packet/owner-authorization.yaml
+    kind: new
+    sha256: 1e460061d9bc171bd017a2923c3cad1c45317b403f5e5350052a65d20095a730
+  - path: evidence/hxs-cp/repository-foundation/20260819T005412Z-stage5b-github-control-plane/packet/path-manifest.yaml
+    kind: new
+    sha256: 2bbf980980e2b1662e37486abf294ff264ff6d206556813061d3950c8ef1c5c4
+  - path: evidence/hxs-cp/repository-foundation/20260819T005412Z-stage5b-github-control-plane/packet/task-packet.md
+    kind: new
+    sha256: 82c7fbbe018769e52ad06b95c21665120be58bd459c2c807b3301a936a6f4f72
+  - path: evidence/hxs-cp/repository-foundation/20260819T005412Z-stage5b-github-control-plane/packet/task-packet.sha256
+    kind: new
+    sha256: d42f16a9dcb4b71716bdf0561f8d148b0275c82018601300171407e7d6feb051
+  - path: evidence/hxs-cp/repository-foundation/20260819T005412Z-stage5b-github-control-plane/packet/validate-packet.py
+    kind: new
+    sha256: f53fb2c5791dc8310c1d936b43eda09f68a2649e34ae72e943ee8dcf7c530c98
+  - path: evidence/hxs-cp/repository-foundation/20260819T005412Z-stage5b-github-control-plane/packet/validation-results.json
+    kind: new
+    sha256: c0a7e7f92a7e5cd2ace8f6b92fbfb7f7275f18d03e041f4559b380f4365fea9a
+  - path: evidence/hxs-cp/repository-foundation/20260819T153922Z-stage6-local-closure/findings-disposition.yaml
+    kind: new
+    sha256: 9f56d4adfd20464186e609be00eac8985ffa942487c840f3ed1ba33cf77fe5f0
+  - path: evidence/hxs-cp/repository-foundation/20260819T153922Z-stage6-local-closure/frozen-baseline-inventory.yaml
+    kind: new_closeout
+    sha256_note: content finalized after this inventory (closeout artifact); no governed record pins its
+      digest - report.md section 14 and manifest.yaml files_created carry the final digests
+  - path: evidence/hxs-cp/repository-foundation/20260819T153922Z-stage6-local-closure/import-manifest.yaml
+    kind: new
+    sha256: d49473d80f10f8e62e6cf2c37f3c1f2262a89172b5731c5219b0697e34dcf5a6
+  - path: evidence/hxs-cp/repository-foundation/20260819T153922Z-stage6-local-closure/provenance-verification.txt
+    kind: new
+    sha256: eff81d9e719a0535a197a1c5c32a183cc2e663b1c97d14d44c420686e7a702d7
+  - path: evidence/hxs-cp/repository-foundation/20260819T153922Z-stage6-local-closure/registry-verification.txt
+    kind: new
+    sha256: 6a9d060f9300b4668e9f974a7a40bb3f719e5c504fa3f98d6359d31e54174a08
+  - path: evidence/hxs-cp/repository-foundation/20260819T153922Z-stage6-local-closure/stage5b-controls-verification.txt
+    kind: new
+    sha256: b569a3028524489e28e5c7402bc686b2b19d00dcee049d587e563b610a7d26a9
+  - path: evidence/hxs-cp/repository-foundation/20260819T153922Z-stage6-local-closure/validation-results.txt
+    kind: new_closeout
+    sha256_note: content finalized after this inventory (closeout artifact); no governed record pins its
+      digest - report.md section 14 and manifest.yaml files_created carry the final digests
+  - path: governance/backlog.md
+    kind: tracked_modification
+    sha256: 412ef5011c9f42d478ac9e7607945e4368c1eb7060725c554c0c5c75a15fe301
+  - path: governance/decisions/repository-foundation-decisions.md
+    kind: tracked_modification
+    sha256: 9c4b07ad7473a5a83f4baa8d539ad338bb5439daa57110e4dfca0b815e851161
+  - path: governance/operations/exceptions/ghost-protocol-operational-exception.yaml
+    kind: new
+    sha256: d3bd21fbb048fb6d03960a0f67aa6dd5661229b96a77c4aacf28bba034dab64f
+  - path: governance/policy/ghost-protocol-autonomous-execution-standard.md
+    kind: new
+    sha256: e963f0061aa6b6e80a708f711f9e8818fb9eebaefe82a4f19f4a7bd49e537be0
+  - path: governance/registries/document-registry.yaml
+    kind: new
+    sha256: 0e9f66c951e868eb8a9b371c7016575e89839714045b7c28b20b0a964cec74d2
+  - path: governance/reports/agent-runs/hx-bootstrap-implementer/20260819T153922Z-stage6-local-closure/library-read-receipt.yaml
+    kind: new
+    sha256: ed6c9d6542d08f55e3a40586925329d398f5b1517ae0ea6d0efa6f4040880a62
+  - path: governance/reports/agent-runs/hx-bootstrap-implementer/20260819T153922Z-stage6-local-closure/manifest.yaml
+    kind: new_closeout
+    sha256_note: content finalized after this inventory (closeout artifact); no governed record pins its
+      digest - report.md section 14 and manifest.yaml files_created carry the final digests
+  - path: governance/reports/agent-runs/hx-bootstrap-implementer/20260819T153922Z-stage6-local-closure/report.md
+    kind: new_closeout
+    sha256_note: content finalized after this inventory (closeout artifact); no governed record pins its
+      digest - report.md section 14 and manifest.yaml files_created carry the final digests
+  - path: governance/reports/agent-runs/index.yaml
+    kind: tracked_modification
+    sha256: 64fe65d750c75a647a4afe13b8f38983a4a92507b81df0ac297ef09b0c8c8e1d
+  - path: specs/repository-foundation/spec.md
+    kind: tracked_modification
+    sha256: 8cf031c4d81945e875db1cb68c031bf32b774c4ee2caccdf13d00a991f161f97
+  additional_observation:
+    id: 6.7-OBS-1
+    summary: 'Two imported session logs at session/INVOCATION-ID/ depth are gitignored despite the F6 negation:
+      .gitignore line 10 (*.log) matches evidence/hxs-cp/repository-foundation/20260819T001414Z-stage5b-github-control-plane/session/20260819T001414Z-stage5b-github-control-plane-i01/{stderr,stdout}.log,
+      while the line 14 negation (!evidence/**/session/*.log) covers only session/*.log. Verified with git
+      check-ignore -v and git ls-files --others [--exclude-standard]. Under the authorized commit, ''git
+      add'' of the declared path set would refuse these two governed evidence paths without -f, which the
+      packet does not authorize. Moot under this BLOCKED stop (nothing is staged); recorded for the contract
+      amendment.'
+    disposition: carried into the BLOCKED report, section 15; recommend backlog recording by owner/governance
+  frozen_commit:
+    created: false
+    reason: 'owner-authorization on_gate_failure: stop BLOCKED before mutation - the pre-commit record cannot
+      be completed per frozen_commit_authorization because two of its six elements are cryptographically
+      unsatisfiable as specified'
+    commits_created_by_this_attempt: 0
+    index_mutations_by_this_attempt: 0
+    head: bb671470989452eca26920b831dd395ba0cea6af (unchanged)

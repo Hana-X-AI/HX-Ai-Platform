@@ -1,0 +1,169 @@
+{
+  "total": 27,
+  "failures": 0,
+  "verdict": "ALL PASS",
+  "results": [
+    {
+      "id": "P01",
+      "desc": "one current contract revision across packet, manifest, envelope",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "P02",
+      "desc": "one current task ID across all three",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "P03",
+      "desc": "one current baseline across all three",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "P04",
+      "desc": "packet pins all three accepted contract digests",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "P05",
+      "desc": "shipped path-manifest digest equals the accepted value",
+      "pass": true,
+      "detail": "035da0d5685dd9768e0091eef8cd0f18880abaaf811d18d97cf596b5d18cadfc"
+    },
+    {
+      "id": "P06",
+      "desc": "packet pins the adopted v2.4 standard and approval digests",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "P07",
+      "desc": "all 34 declared files enumerated in the packet",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "P08",
+      "desc": "all 8 declared directories enumerated in the packet",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "P09",
+      "desc": "both tracked modifications named in the packet",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "P10",
+      "desc": "envelope mutation boundary equals manifest derived_counts",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "P11",
+      "desc": "phase order: 5A.0 creates nothing and gates 5A.1",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "P12",
+      "desc": "packet requires K01-K32",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "P13",
+      "desc": "rollback declared proposed-only and implementer-prohibited",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "P14",
+      "desc": "Library Read Gate: full gate, no exception, distinct receipt",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "P15",
+      "desc": "report-out and retained-evidence requirements present",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "P16",
+      "desc": "all Stage 5B prohibitions present in the packet",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "id": "P17",
+      "desc": "no-commit / no-push / no-merge boundary explicit",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "P18",
+      "desc": "aggregate gate: seven mandated properties stated",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "P19",
+      "desc": "no CodeRabbit check name invented or pre-bound",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "P20",
+      "desc": "packet always declares itself NOT authorized; envelope in exactly one valid lifecycle state",
+      "pass": true,
+      "detail": "packet_ok=True status=AUTHORIZED pending=False authorized=True"
+    },
+    {
+      "id": "P21",
+      "desc": "packet does not embed its own digest",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "P22",
+      "desc": "envelope does not embed its own digest",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "P23",
+      "desc": "envelope pins the computed packet digest",
+      "pass": true,
+      "detail": "05f418d1468ad889348aa1c9261e9dfa4fc6563c14ee400653b7a883d8873eae"
+    },
+    {
+      "id": "P24",
+      "desc": "no angle-bracket placeholders in the packet",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "P25",
+      "desc": "both import sources exist and match digests",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "id": "P26",
+      "desc": "countersignature is a hard pre-mutation gate",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "P27",
+      "desc": "task-packet.sha256 verifies",
+      "pass": true,
+      "detail": ""
+    }
+  ]
+}

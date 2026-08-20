@@ -1,0 +1,104 @@
+{
+  "bundle": "/home/hxsa/.local/state/hx-ai-platform/task-packets/20260818T171623Z-stage4-reporting-evidence-templates",
+  "total": 16,
+  "failures": 0,
+  "verdict": "ALL PASS",
+  "results": [
+    {
+      "id": "V01",
+      "desc": "exactly one current contract revision declared in header",
+      "pass": true,
+      "detail": "header hits=1, manifest=1.2.0"
+    },
+    {
+      "id": "V02",
+      "desc": "one current attempt ID; manifest agrees; no other current stage4 timestamp claimed as current",
+      "pass": true,
+      "detail": "header hits=1, manifest=20260818T171623Z-stage4-reporting-evidence-templates, stage4 timestamps seen=['20260818T115121Z', '20260818T171623Z']"
+    },
+    {
+      "id": "V03",
+      "desc": "exactly one current operational baseline; manifest agrees",
+      "pass": true,
+      "detail": "declared=['5d16c0885300b28d0272310b5e605d43ddc9eea5'], manifest=5d16c0885300b28d0272310b5e605d43ddc9eea5"
+    },
+    {
+      "id": "V04",
+      "desc": "no undefined angle-bracket placeholders remain",
+      "pass": true,
+      "detail": "found=[]"
+    },
+    {
+      "id": "V05",
+      "desc": "all 32 import source paths exist and match recorded digests",
+      "pass": true,
+      "detail": "missing=[] mismatch=[]"
+    },
+    {
+      "id": "V06",
+      "desc": "derived_counts reproduce from the manifest path set",
+      "pass": true,
+      "detail": "declared={'new_repository_files': 63, 'new_repository_directories': 33, 'imported_external_artifacts': 32, 'tracked_modifications': 1} recomputed={'new_repository_files': 63, 'new_repository_directories': 33, 'imported_external_artifacts': 32, 'tracked_modifications': 1}"
+    },
+    {
+      "id": "V06b",
+      "desc": "manifest path set has no duplicates",
+      "pass": true,
+      "detail": "files 63/63 dirs 33/33"
+    },
+    {
+      "id": "V07",
+      "desc": "every check ID appears exactly once and the sequence is gapless",
+      "pass": true,
+      "detail": "count=30 dupes=[] sequential=True"
+    },
+    {
+      "id": "V08",
+      "desc": "every stated check range endpoint equals the actual count",
+      "pass": true,
+      "detail": "stated endpoints=['30', '30'] actual=30"
+    },
+    {
+      "id": "V09",
+      "desc": "superseded contract revisions occur only in historical/labeled contexts",
+      "pass": true,
+      "detail": "unlabeled=[]"
+    },
+    {
+      "id": "V10",
+      "desc": "no stale count or entry-cardinality assertions remain",
+      "pass": true,
+      "detail": "stale=[]"
+    },
+    {
+      "id": "V11",
+      "desc": "packet declares itself NOT authorized and is not marked approved",
+      "pass": true,
+      "detail": "status_present=True approved_match=False"
+    },
+    {
+      "id": "V11b",
+      "desc": "packet does not embed its own SHA-256",
+      "pass": true,
+      "detail": "self-digest embedded"
+    },
+    {
+      "id": "V12",
+      "desc": "all four predecessor packets listed and prohibited as instruction sources",
+      "pass": true,
+      "detail": "listed=4 prohibition_clause=True"
+    },
+    {
+      "id": "V13",
+      "desc": "packet asserts the canonical path-manifest digest",
+      "pass": true,
+      "detail": "manifest sha=9001ea70ae7c618d7076937354a9cc2c75b8832593d90277af4dc26f818e2b6b"
+    },
+    {
+      "id": "V13b",
+      "desc": "task-packet.sha256 verifies against task-packet.md",
+      "pass": true,
+      "detail": "sidecar=7abe68067a80e743a9666c075eaa91e175b435cb7984000c8a63e414728bad06 actual=7abe68067a80e743a9666c075eaa91e175b435cb7984000c8a63e414728bad06"
+    }
+  ]
+}

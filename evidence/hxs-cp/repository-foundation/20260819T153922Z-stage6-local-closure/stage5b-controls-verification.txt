@@ -1,0 +1,27 @@
+Stage 6 phase 6.4 — Stage 5B incomplete-state controls verification (verify-only; no registry modification)
+attempt: 20260819T153922Z-stage6-local-closure
+operational_baseline: bb671470989452eca26920b831dd395ba0cea6af
+scope: the committed D-9 CI-registry state verified present and unchanged; the hard guard confirmed in governed record; no applicability profile re-derived; any further registry change remains an owner act under HX-BL-STAGE5B-VISIBILITY
+
+PASS ci-control-registry.yaml unchanged at the checkpoint baseline (sha256 223dd4b069a1dac2...)
+PASS registry distinguishes desired visibility (private) from observed visibility (public)
+PASS registry records NONCONFORMING / VERIFIED NONCONFORMING
+PASS registry records Public / OSS as CONFLICT — REPOSITORY MUST BECOME PRIVATE
+PASS registry sets publication_permitted: false
+PASS registry carries observation source and timestamp (2026-08-19T02:05:04Z)
+PASS registry links HX-BL-STAGE5B-VISIBILITY
+PASS registry schema ci-control-registry@1 intact
+PASS backlog records HX-BL-STAGE5B-VISIBILITY
+PASS backlog records HX-BL-STAGE5B-RULESET
+PASS backlog records HX-BL-STAGE5B-CREDENTIAL
+PASS backlog records HX-BL-STAGE5B-REMOTE
+PASS hard guard stands in governed record (governance/backlog.md)
+PASS Stage 5B safe-stop disposition and checkpoint commit carried into the specification (6.0)
+PASS hard guard carried in the specification Current Status (6.0)
+PASS document registry records the CI control registry with its D-9 status
+PASS document registry records the backlog carrying the four HX-BL-STAGE5B items
+PASS hard guard stands in governed record (report 20260819T005412Z-stage5b-github-control-plane)
+PASS hard guard stands in governed record (report 20260819T020910Z-stage5b-deferred-checkpoint)
+PASS validator check 13 control_registry: PASS (shape pin intact)
+
+result: PASS — committed D-9 CI-registry state present and unchanged; hard guard confirmed in governed record

@@ -1,0 +1,39 @@
+Stage 6 phase 6.3 — report-index reconciliation and document-registry verification
+attempt: 20260819T153922Z-stage6-local-closure
+operational_baseline: bb671470989452eca26920b831dd395ba0cea6af
+registry: governance/registries/document-registry.yaml (D-10)
+granularity rule: report attempt bundles and evidence attempt directories are inventoried at directory granularity; their member files are evidenced by the per-attempt manifests and import manifests
+
+PASS report_index check: bijection, required fields, statuses, receipt digests (validator check 07)
+PASS index header contract_revision remains the committed Stage 4 value 1.2.0 (D-B)
+PASS index header contract_revision policy recorded explicitly (D-B correction)
+PASS index entry 20260818T171623Z-stage4-reporting-evidence-templates evidence_path resolves after import: evidence/hxs-cp/repository-foundation/20260818T171623Z-stage4-reporting-evidence-templates
+PASS index entry 20260818T171623Z-stage4-reporting-evidence-templates evidence_path no longer external-pending
+PASS index entry 20260818T220522Z-stage5a-cicd-implementation evidence_path resolves after import: evidence/hxs-cp/repository-foundation/20260818T220522Z-stage5a-cicd-implementation
+PASS index entry 20260818T220522Z-stage5a-cicd-implementation evidence_path no longer external-pending
+PASS receipt digest reproduces for 20260818T101138Z-stage3-library-population: 30e2bf9aacddb94e...
+PASS receipt digest reproduces for 20260818T124500Z-stage3-schema-generalization: 7f7e254701fcc313...
+PASS receipt digest reproduces for 20260818T171623Z-stage4-reporting-evidence-templates: 76c2854e84debdd9...
+PASS receipt digest reproduces for 20260818T220522Z-stage5a-cicd-implementation: 0206d93c056fbf45...
+PASS receipt digest reproduces for 20260819T005412Z-stage5b-github-control-plane: 2ae00f195d3c09ab...
+PASS receipt digest reproduces for 20260819T020910Z-stage5b-deferred-checkpoint: d893c12e8682292a...
+PASS registry schema document-registry@1
+PASS every repository document carries class, owning plane, authority, status, supersession
+PASS no repository-retained entry carries a digest (no Stage 6 bundle digests possible)
+PASS every external-only entry carries retention: external with a digest field
+PASS exactly one null digest — the empty executions directory (not a Git artifact): ['executions/20260819T001414Z-stage5b-github-control-plane']
+PASS every registry repository path exists on disk or is a declared pending Stage 6 path (pending: 3; missing: [])
+PASS completeness: every file under governance/directives/ inventoried (9 files)
+PASS completeness: every file under governance/policy/ inventoried (4 files)
+PASS completeness: every file under governance/registries/ inventoried (5 files)
+PASS completeness: every file under specs/ inventoried (8 files)
+PASS completeness: every report attempt dir inventoried (8 on disk; stage6 bundle declared pending)
+PASS completeness: report index and plane README inventoried
+PASS completeness: identity-directory README inventoried
+PASS completeness: every evidence attempt dir inventoried (10 on disk)
+PASS completeness: evidence plane README inventoried
+PASS completeness: the operational exception record inventoried
+PASS seven AC-07 classes all present (classes in use: ['agent-contract', 'agent-instructions', 'directive', 'evidence', 'governance-record', 'library', 'library-record', 'operational-exception', 'operations-charter', 'plane-readme', 'policy', 'registry', 'report', 'specification'])
+
+registry totals: 86 repository documents, 32 external documents
+result: PASS — index reconciled (bijection, receipt digests, evidence paths resolved, header policy recorded) and registry complete and internally consistent

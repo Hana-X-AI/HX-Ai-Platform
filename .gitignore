@@ -11,7 +11,11 @@ id_ed25519*
 # Governed evidence: retained agent session captures are evidence, not noise.
 # Without this negation the *.log rule silently excludes them from the evidence
 # plane (finding F6, 2026-08-18).
-!evidence/**/session/*.log
+# Corrected 2026-08-19 under Stage 6 contract revision 1.4.0 phase 6.7 step 1:
+# the single-star form matched only session/<name>.log and silently excluded
+# invocation-scoped session/<attempt>-iNN/*.log captures (observation
+# 6.7-OBS-1); the recursive form covers both layouts.
+!evidence/**/session/**/*.log
 
 # OS and editor noise
 .DS_Store

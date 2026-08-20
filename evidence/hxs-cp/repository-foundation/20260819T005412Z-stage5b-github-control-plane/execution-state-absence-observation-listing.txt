@@ -1,0 +1,29 @@
+Stage 5B execution-state absence observation — supporting filesystem listing
+captured_utc: 2026-08-19T18:21:20Z
+capturing_actor: hx-bootstrap-implementer (Stage 6 attempt 20260819T153922Z-stage6-local-closure)
+method: read-only filesystem inspection (ls -la / ls -lad); no filesystem mutation
+
+$ ls -lad /home/hxsa/.local/state/hx-ai-platform/executions/20260819T005412Z-stage5b-github-control-plane
+ls: cannot access '/home/hxsa/.local/state/hx-ai-platform/executions/20260819T005412Z-stage5b-github-control-plane': No such file or directory
+
+$ ls -la /home/hxsa/.local/state/hx-ai-platform/executions/20260819T005412Z-stage5b-github-control-plane
+ls: cannot access '/home/hxsa/.local/state/hx-ai-platform/executions/20260819T005412Z-stage5b-github-control-plane': No such file or directory
+
+$ ls -lad /home/hxsa/.local/state/hx-ai-platform/executions/20260819T001414Z-stage5b-github-control-plane
+drwx------ 2 hxsa hxsa 4096 Aug 19 00:26 /home/hxsa/.local/state/hx-ai-platform/executions/20260819T001414Z-stage5b-github-control-plane
+
+$ ls -la /home/hxsa/.local/state/hx-ai-platform/executions/20260819T001414Z-stage5b-github-control-plane
+total 8
+drwx------ 2 hxsa hxsa 4096 Aug 19 00:26 .
+drwxr-xr-x 5 hxsa hxsa 4096 Aug 19 17:25 ..
+
+$ ls -lad /home/hxsa/.local/state/hx-ai-platform/session-capture/20260819T005412Z-stage5b-github-control-plane
+ls: cannot access '/home/hxsa/.local/state/hx-ai-platform/session-capture/20260819T005412Z-stage5b-github-control-plane': No such file or directory
+
+$ ls -la /home/hxsa/.local/state/hx-ai-platform/executions/
+total 20
+drwxr-xr-x 5 hxsa hxsa 4096 Aug 19 17:25 .
+drwxr-xr-x 8 hxsa hxsa 4096 Aug 19 00:26 ..
+drwx------ 2 hxsa hxsa 4096 Aug 19 00:26 20260819T001414Z-stage5b-github-control-plane
+drwx------ 2 hxsa hxsa 4096 Aug 19 06:25 20260819T033000Z-stage6-local-closure
+drwx------ 2 hxsa hxsa 4096 Aug 19 18:03 20260819T153922Z-stage6-local-closure

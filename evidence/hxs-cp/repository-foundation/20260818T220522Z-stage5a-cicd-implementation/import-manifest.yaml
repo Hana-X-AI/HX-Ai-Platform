@@ -1,0 +1,97 @@
+schema: import-manifest@1
+contract_revision: 1.3.0
+importing_attempt: 20260819T153922Z-stage6-local-closure
+imported_attempt: 20260818T220522Z-stage5a-cicd-implementation
+scope: Stage 5A CI/CD implementation attempt — external packet bundle including the erratum-1 boundary pair, and session captures;
+  the transient SHA256SUMS.tmp is a declared exclusion
+import_timestamp_utc: '2026-08-19T18:19:16Z'
+artifacts:
+- source: /home/hxsa/.local/state/hx-ai-platform/task-packets/20260818T220522Z-stage5a-cicd-implementation/task-packet.md
+  destination: evidence/hxs-cp/repository-foundation/20260818T220522Z-stage5a-cicd-implementation/task-packet.md
+  kind: packet
+  byte_sha256: 05f418d1468ad889348aa1c9261e9dfa4fc6563c14ee400653b7a883d8873eae
+  byte_count: 12043
+- source: /home/hxsa/.local/state/hx-ai-platform/task-packets/20260818T220522Z-stage5a-cicd-implementation/task-packet.sha256
+  destination: evidence/hxs-cp/repository-foundation/20260818T220522Z-stage5a-cicd-implementation/task-packet.sha256
+  kind: sidecar
+  byte_sha256: 3a22c67d6afb54b60226ec8008418a10df55f4ba23c98a4fc35df60ae7b61410
+  byte_count: 81
+- source: /home/hxsa/.local/state/hx-ai-platform/task-packets/20260818T220522Z-stage5a-cicd-implementation/owner-authorization.yaml
+  destination: evidence/hxs-cp/repository-foundation/20260818T220522Z-stage5a-cicd-implementation/owner-authorization.yaml
+  kind: envelope
+  byte_sha256: 07f6115d098a525fe32c5932d57c6bf417c5b89ad1ecb08260f58ed9e02973ca
+  byte_count: 4447
+- source: /home/hxsa/.local/state/hx-ai-platform/task-packets/20260818T220522Z-stage5a-cicd-implementation/owner-authorization.sha256
+  destination: evidence/hxs-cp/repository-foundation/20260818T220522Z-stage5a-cicd-implementation/owner-authorization.sha256
+  kind: sidecar
+  byte_sha256: 9dd3c4a8ce37082ebcf8582c162a7a480b6aa5d098da5ef621514f08a7aa79de
+  byte_count: 91
+- source: /home/hxsa/.local/state/hx-ai-platform/task-packets/20260818T220522Z-stage5a-cicd-implementation/path-manifest.yaml
+  destination: evidence/hxs-cp/repository-foundation/20260818T220522Z-stage5a-cicd-implementation/path-manifest.yaml
+  kind: manifest
+  byte_sha256: 035da0d5685dd9768e0091eef8cd0f18880abaaf811d18d97cf596b5d18cadfc
+  byte_count: 8515
+- source: /home/hxsa/.local/state/hx-ai-platform/task-packets/20260818T220522Z-stage5a-cicd-implementation/validate-packet.py
+  destination: evidence/hxs-cp/repository-foundation/20260818T220522Z-stage5a-cicd-implementation/validate-packet.py
+  kind: validator
+  byte_sha256: 36b91be4ab30d854dfd697153009aa0f0bc596a840ea181e6636298ca277ba0f
+  byte_count: 7309
+- source: /home/hxsa/.local/state/hx-ai-platform/task-packets/20260818T220522Z-stage5a-cicd-implementation/validation-results.json
+  destination: evidence/hxs-cp/repository-foundation/20260818T220522Z-stage5a-cicd-implementation/validation-results.json
+  kind: validation-record
+  byte_sha256: 88cd7fcbe087f5ff759972107ddf875ed760189998d1e53abf01d9c125d61203
+  byte_count: 3963
+- source: /home/hxsa/.local/state/hx-ai-platform/task-packets/20260818T220522Z-stage5a-cicd-implementation/SHA256SUMS
+  destination: evidence/hxs-cp/repository-foundation/20260818T220522Z-stage5a-cicd-implementation/SHA256SUMS
+  kind: sidecar
+  byte_sha256: 88295ba3d4d7a5e5ea70904006b52b45d233dcbf11d81a19ca1121c1848f3fea
+  byte_count: 520
+- source: /home/hxsa/.local/state/hx-ai-platform/task-packets/20260818T220522Z-stage5a-cicd-implementation/erratum-boundary-1.md
+  destination: evidence/hxs-cp/repository-foundation/20260818T220522Z-stage5a-cicd-implementation/erratum-boundary-1.md
+  kind: erratum
+  byte_sha256: 01c2b5ca43ce16bfa88760e7760b35820a455b9c039f0e8a2061a73ab290a4a4
+  byte_count: 2724
+- source: /home/hxsa/.local/state/hx-ai-platform/task-packets/20260818T220522Z-stage5a-cicd-implementation/erratum-boundary-1.sha256
+  destination: evidence/hxs-cp/repository-foundation/20260818T220522Z-stage5a-cicd-implementation/erratum-boundary-1.sha256
+  kind: sidecar
+  byte_sha256: bcfbf1128e849c5d1c71fd33cd1ca5a84b38149774db99a656f12fd5df706455
+  byte_count: 88
+- source: /home/hxsa/.local/state/hx-ai-platform/session-capture/20260818T220522Z-stage5a-cicd-implementation/exit-code.txt
+  destination: evidence/hxs-cp/repository-foundation/20260818T220522Z-stage5a-cicd-implementation/session/exit-code.txt
+  kind: capture
+  byte_sha256: 418a5c17f33c70e99b0cc0a07fce69191489cfedc94164bfa903785777c5bd4b
+  byte_count: 7
+- source: /home/hxsa/.local/state/hx-ai-platform/session-capture/20260818T220522Z-stage5a-cicd-implementation/stderr.log
+  destination: evidence/hxs-cp/repository-foundation/20260818T220522Z-stage5a-cicd-implementation/session/stderr.log
+  kind: capture
+  byte_sha256: 158b5519a79e6e40c47ae929f87a6c1de9e290b82aa6c147731a5ac17c51a7bb
+  byte_count: 189
+- source: /home/hxsa/.local/state/hx-ai-platform/session-capture/20260818T220522Z-stage5a-cicd-implementation/stdout.log
+  destination: evidence/hxs-cp/repository-foundation/20260818T220522Z-stage5a-cicd-implementation/session/stdout.log
+  kind: capture
+  byte_sha256: fee4b498562cd36e6043a964b5e89818c63dcbf4b0e2fa574515530a4f361c23
+  byte_count: 5040
+post_import_canonical_state:
+  canonical_retained_copy: evidence/hxs-cp/repository-foundation/20260818T220522Z-stage5a-cicd-implementation/
+  embedded_manifest_state: historical
+  external_provisional_copy: retained
+  supersession: none
+notes:
+- All thirteen artifacts imported byte-identically; post-copy SHA-256 equals the pinned digest for every artifact.
+- Historical embedded state in every imported artifact is retained verbatim; nothing is rewritten in place.
+- Session captures imported under session/ per the established import convention; no mode normalization was required (all
+  sources already 0600).
+declared_exclusions:
+- path: task-packets/20260818T220522Z-stage5a-cicd-implementation/SHA256SUMS.tmp
+  kind: file
+  sha256: c1164f60ac30f1847b51915ea23deaddb2f3e5999d280a2259134d8498468c00
+  reason: transient build artifact of the stage5a packet assembly; not evidence
+provenance_only_not_imported:
+- path: contracts/20260818T190000Z-stage5-cicd-implementation
+  kind: directory
+  sha256: 34833120985aaf7595ea930399f23baa78a077d3f475035c15d0764013441968
+  reason: superseded stage5a contract 1.0.0; provenance-only
+- path: contracts/20260818T191500Z-stage5-cicd-implementation-rev1.1.0
+  kind: directory
+  sha256: 598d37757ae13ecb3087ab9197b6e8ce14be01110f449e6a56ff1b37900034b9
+  reason: governing stage5a contract 1.1.0; pinned by digest inside the imported executed packet; the bundle itself is provenance-only

@@ -1,0 +1,93 @@
+schema: import-manifest@1
+contract_revision: 1.3.0
+importing_attempt: 20260819T153922Z-stage6-local-closure
+imported_attempt: 20260818T171623Z-stage4-reporting-evidence-templates
+scope: Stage 4 final attempt — external packet bundle, session captures, and the findings register with its F1 addendum relocated
+  beneath this originating attempt
+import_timestamp_utc: '2026-08-19T18:19:16Z'
+artifacts:
+- source: /home/hxsa/.local/state/hx-ai-platform/task-packets/20260818T171623Z-stage4-reporting-evidence-templates/task-packet.md
+  destination: evidence/hxs-cp/repository-foundation/20260818T171623Z-stage4-reporting-evidence-templates/task-packet.md
+  kind: packet
+  byte_sha256: 7abe68067a80e743a9666c075eaa91e175b435cb7984000c8a63e414728bad06
+  byte_count: 23758
+- source: /home/hxsa/.local/state/hx-ai-platform/task-packets/20260818T171623Z-stage4-reporting-evidence-templates/task-packet.sha256
+  destination: evidence/hxs-cp/repository-foundation/20260818T171623Z-stage4-reporting-evidence-templates/task-packet.sha256
+  kind: sidecar
+  byte_sha256: 77d0a6ecb00904a02baeed7ab4d996689451e58e2eda7cc61960ec9766cbfff0
+  byte_count: 81
+- source: /home/hxsa/.local/state/hx-ai-platform/task-packets/20260818T171623Z-stage4-reporting-evidence-templates/owner-authorization.yaml
+  destination: evidence/hxs-cp/repository-foundation/20260818T171623Z-stage4-reporting-evidence-templates/owner-authorization.yaml
+  kind: envelope
+  byte_sha256: b62b79945b89871341562f70aee14658e3058226f63aaec9052bb58d933541b4
+  byte_count: 2942
+- source: /home/hxsa/.local/state/hx-ai-platform/task-packets/20260818T171623Z-stage4-reporting-evidence-templates/owner-authorization.sha256
+  destination: evidence/hxs-cp/repository-foundation/20260818T171623Z-stage4-reporting-evidence-templates/owner-authorization.sha256
+  kind: sidecar
+  byte_sha256: e956d604c762f4f840a75e7ef1b2136ac151abe364c69b4c6eb07f38ac56116d
+  byte_count: 91
+- source: /home/hxsa/.local/state/hx-ai-platform/task-packets/20260818T171623Z-stage4-reporting-evidence-templates/path-manifest.yaml
+  destination: evidence/hxs-cp/repository-foundation/20260818T171623Z-stage4-reporting-evidence-templates/path-manifest.yaml
+  kind: manifest
+  byte_sha256: 9001ea70ae7c618d7076937354a9cc2c75b8832593d90277af4dc26f818e2b6b
+  byte_count: 22056
+- source: /home/hxsa/.local/state/hx-ai-platform/task-packets/20260818T171623Z-stage4-reporting-evidence-templates/validate-packet.py
+  destination: evidence/hxs-cp/repository-foundation/20260818T171623Z-stage4-reporting-evidence-templates/validate-packet.py
+  kind: validator
+  byte_sha256: 9582cc40c98e6332fdae3ca996da273e75f29194b2d4dda696bb7682d19305db
+  byte_count: 9001
+- source: /home/hxsa/.local/state/hx-ai-platform/task-packets/20260818T171623Z-stage4-reporting-evidence-templates/validation-results.json
+  destination: evidence/hxs-cp/repository-foundation/20260818T171623Z-stage4-reporting-evidence-templates/validation-results.json
+  kind: validation-record
+  byte_sha256: 172e1fab0ad40bb716a255febd28db3f092f6a3ec246bbbe7a7a9b7c7af03ec7
+  byte_count: 3541
+- source: /home/hxsa/.local/state/hx-ai-platform/session-capture/20260818T171623Z-stage4-reporting-evidence-templates/exit-code.txt
+  destination: evidence/hxs-cp/repository-foundation/20260818T171623Z-stage4-reporting-evidence-templates/session/exit-code.txt
+  kind: capture
+  byte_sha256: 418a5c17f33c70e99b0cc0a07fce69191489cfedc94164bfa903785777c5bd4b
+  byte_count: 7
+- source: /home/hxsa/.local/state/hx-ai-platform/session-capture/20260818T171623Z-stage4-reporting-evidence-templates/stderr.log
+  destination: evidence/hxs-cp/repository-foundation/20260818T171623Z-stage4-reporting-evidence-templates/session/stderr.log
+  kind: capture
+  byte_sha256: 158b5519a79e6e40c47ae929f87a6c1de9e290b82aa6c147731a5ac17c51a7bb
+  byte_count: 189
+- source: /home/hxsa/.local/state/hx-ai-platform/session-capture/20260818T171623Z-stage4-reporting-evidence-templates/stdout.log
+  destination: evidence/hxs-cp/repository-foundation/20260818T171623Z-stage4-reporting-evidence-templates/session/stdout.log
+  kind: capture
+  byte_sha256: 01986af01243b55eb19a11d54ce0c356868207b729ef1df4c35e1382c02d9a69
+  byte_count: 9685
+- source: /home/hxsa/.local/state/hx-ai-platform/findings/findings-register.yaml
+  destination: evidence/hxs-cp/repository-foundation/20260818T171623Z-stage4-reporting-evidence-templates/findings/findings-register.yaml
+  kind: findings-register
+  byte_sha256: 39829f9ae37e90cb92a3802cb0a07490f24962a9e7698858324fd03bc9fbeaf3
+  byte_count: 6485
+- source: /home/hxsa/.local/state/hx-ai-platform/findings/F1-receipt-path-addendum.yaml
+  destination: evidence/hxs-cp/repository-foundation/20260818T171623Z-stage4-reporting-evidence-templates/findings/F1-receipt-path-addendum.yaml
+  kind: findings-addendum
+  byte_sha256: 348079650b6861f4bc5453096a12b089d1b65c4c9869cf4a86f96a5ed2fa9ae1
+  byte_count: 28955
+post_import_canonical_state:
+  canonical_retained_copy: evidence/hxs-cp/repository-foundation/20260818T171623Z-stage4-reporting-evidence-templates/
+  embedded_manifest_state: historical
+  external_provisional_copy: retained
+  supersession: none
+notes:
+- All twelve artifacts imported byte-identically; post-copy SHA-256 equals the pinned digest for every artifact.
+- 'The findings register and F1 receipt-path addendum are relocated beneath this originating attempt-shaped evidence directory
+  per the artifacts'' own recorded provenance: the register carries context.attempt_id 20260818T171623Z-stage4-reporting-evidence-templates
+  and the addendum is named in the register''s F1 entry with the shared recorded_utc 2026-08-18T17:26:34Z. Owner-directed
+  correction after the Stage 6 contract 1.2.0 attempt stopped BLOCKED on the evidence_paths attempt-shape conflict. This closure
+  record covers the findings/ subdirectory.'
+- Historical embedded state in every imported artifact is retained verbatim; nothing is rewritten in place.
+- Session captures imported under session/ per the established import convention; no mode normalization was required (all
+  sources already 0600).
+provenance_only_not_imported:
+- path: task-packets/20260818T115121Z-stage4-reporting-evidence-templates
+  kind: directory
+  sha256: 028d73e56e197a73acddf4f00d9575467a3d18b7a56f5ea021b9faac871a7b47
+  reason: stage4 r1 packet never executed; provenance-only per the report index prohibited_non_entries
+- path: task-packets/20260818T115121Z-stage4-reporting-evidence-templates-r3
+  kind: directory
+  sha256: 3689cc08be3e026130ae695412890efebddd8ba601afbb3d784d74e33b7fb7c9
+  reason: stage4 r3 packet never executed (the r3 attempt executed under the r4 packet); provenance-only per the report index
+    prohibited_non_entries

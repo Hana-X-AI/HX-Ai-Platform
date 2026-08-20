@@ -1,0 +1,439 @@
+schema: import-manifest@1
+contract_revision: 1.3.0
+importing_attempt: 20260819T153922Z-stage6-local-closure
+imported_attempt: multiple — 20260818T171623Z-stage4-reporting-evidence-templates, 20260818T220522Z-stage5a-cicd-implementation,
+  20260819T005412Z-stage5b-github-control-plane, 20260819T001414Z-stage5b-github-control-plane
+scope: 'Stage 6 phase 6.1 — reconcile-then-import: reconciliation of the 32 verified committed imports, byte-identical import
+  of the 52 pinned external evidence files across 9 groups, the declared-exclusion ledger, and the execution-state absence
+  observation'
+import_timestamp_utc: '2026-08-19T18:23:05Z'
+reconciliation:
+  verified_committed_imports: 32
+  reconciled_byte_identical: 32
+  mismatches: 0
+  reimports: 0
+  governed_records_verified_present_and_schema:
+  - evidence/hxs-cp/repository-foundation/20260818T101138Z-stage3-library-population/import-manifest.yaml
+  - evidence/hxs-cp/repository-foundation/20260818T124500Z-stage3-schema-generalization/import-manifest.yaml
+  - evidence/hxs-cp/repository-foundation/20260818T115121Z-stage4-reporting-evidence-templates-r2/import-manifest.yaml
+  - evidence/hxs-cp/repository-foundation/20260818T115121Z-stage4-reporting-evidence-templates-r3/import-manifest.yaml
+  - governance/reports/agent-runs/hx-bootstrap-implementer/20260818T115121Z-stage4-reporting-evidence-templates-r2/report.md
+  - governance/reports/agent-runs/hx-bootstrap-implementer/20260818T115121Z-stage4-reporting-evidence-templates-r2/manifest.yaml
+  - governance/reports/agent-runs/hx-bootstrap-implementer/20260818T115121Z-stage4-reporting-evidence-templates-r3/report.md
+  - governance/reports/agent-runs/hx-bootstrap-implementer/20260818T115121Z-stage4-reporting-evidence-templates-r3/manifest.yaml
+  note: the r2/r3 report-plane records and the existing per-attempt import manifests are committed governed records verified
+    for presence and schema, with no external digest counterpart
+artifacts:
+- source: /home/hxsa/.local/state/hx-ai-platform/task-packets/20260818T171623Z-stage4-reporting-evidence-templates/task-packet.md
+  destination: evidence/hxs-cp/repository-foundation/20260818T171623Z-stage4-reporting-evidence-templates/task-packet.md
+  kind: packet
+  byte_sha256: 7abe68067a80e743a9666c075eaa91e175b435cb7984000c8a63e414728bad06
+  byte_count: 23758
+  group: stage4-final-packet
+- source: /home/hxsa/.local/state/hx-ai-platform/task-packets/20260818T171623Z-stage4-reporting-evidence-templates/task-packet.sha256
+  destination: evidence/hxs-cp/repository-foundation/20260818T171623Z-stage4-reporting-evidence-templates/task-packet.sha256
+  kind: sidecar
+  byte_sha256: 77d0a6ecb00904a02baeed7ab4d996689451e58e2eda7cc61960ec9766cbfff0
+  byte_count: 81
+  group: stage4-final-packet
+- source: /home/hxsa/.local/state/hx-ai-platform/task-packets/20260818T171623Z-stage4-reporting-evidence-templates/owner-authorization.yaml
+  destination: evidence/hxs-cp/repository-foundation/20260818T171623Z-stage4-reporting-evidence-templates/owner-authorization.yaml
+  kind: envelope
+  byte_sha256: b62b79945b89871341562f70aee14658e3058226f63aaec9052bb58d933541b4
+  byte_count: 2942
+  group: stage4-final-packet
+- source: /home/hxsa/.local/state/hx-ai-platform/task-packets/20260818T171623Z-stage4-reporting-evidence-templates/owner-authorization.sha256
+  destination: evidence/hxs-cp/repository-foundation/20260818T171623Z-stage4-reporting-evidence-templates/owner-authorization.sha256
+  kind: sidecar
+  byte_sha256: e956d604c762f4f840a75e7ef1b2136ac151abe364c69b4c6eb07f38ac56116d
+  byte_count: 91
+  group: stage4-final-packet
+- source: /home/hxsa/.local/state/hx-ai-platform/task-packets/20260818T171623Z-stage4-reporting-evidence-templates/path-manifest.yaml
+  destination: evidence/hxs-cp/repository-foundation/20260818T171623Z-stage4-reporting-evidence-templates/path-manifest.yaml
+  kind: manifest
+  byte_sha256: 9001ea70ae7c618d7076937354a9cc2c75b8832593d90277af4dc26f818e2b6b
+  byte_count: 22056
+  group: stage4-final-packet
+- source: /home/hxsa/.local/state/hx-ai-platform/task-packets/20260818T171623Z-stage4-reporting-evidence-templates/validate-packet.py
+  destination: evidence/hxs-cp/repository-foundation/20260818T171623Z-stage4-reporting-evidence-templates/validate-packet.py
+  kind: validator
+  byte_sha256: 9582cc40c98e6332fdae3ca996da273e75f29194b2d4dda696bb7682d19305db
+  byte_count: 9001
+  group: stage4-final-packet
+- source: /home/hxsa/.local/state/hx-ai-platform/task-packets/20260818T171623Z-stage4-reporting-evidence-templates/validation-results.json
+  destination: evidence/hxs-cp/repository-foundation/20260818T171623Z-stage4-reporting-evidence-templates/validation-results.json
+  kind: validation-record
+  byte_sha256: 172e1fab0ad40bb716a255febd28db3f092f6a3ec246bbbe7a7a9b7c7af03ec7
+  byte_count: 3541
+  group: stage4-final-packet
+- source: /home/hxsa/.local/state/hx-ai-platform/session-capture/20260818T171623Z-stage4-reporting-evidence-templates/exit-code.txt
+  destination: evidence/hxs-cp/repository-foundation/20260818T171623Z-stage4-reporting-evidence-templates/session/exit-code.txt
+  kind: capture
+  byte_sha256: 418a5c17f33c70e99b0cc0a07fce69191489cfedc94164bfa903785777c5bd4b
+  byte_count: 7
+  group: stage4-final-captures
+- source: /home/hxsa/.local/state/hx-ai-platform/session-capture/20260818T171623Z-stage4-reporting-evidence-templates/stderr.log
+  destination: evidence/hxs-cp/repository-foundation/20260818T171623Z-stage4-reporting-evidence-templates/session/stderr.log
+  kind: capture
+  byte_sha256: 158b5519a79e6e40c47ae929f87a6c1de9e290b82aa6c147731a5ac17c51a7bb
+  byte_count: 189
+  group: stage4-final-captures
+- source: /home/hxsa/.local/state/hx-ai-platform/session-capture/20260818T171623Z-stage4-reporting-evidence-templates/stdout.log
+  destination: evidence/hxs-cp/repository-foundation/20260818T171623Z-stage4-reporting-evidence-templates/session/stdout.log
+  kind: capture
+  byte_sha256: 01986af01243b55eb19a11d54ce0c356868207b729ef1df4c35e1382c02d9a69
+  byte_count: 9685
+  group: stage4-final-captures
+- source: /home/hxsa/.local/state/hx-ai-platform/task-packets/20260818T220522Z-stage5a-cicd-implementation/task-packet.md
+  destination: evidence/hxs-cp/repository-foundation/20260818T220522Z-stage5a-cicd-implementation/task-packet.md
+  kind: packet
+  byte_sha256: 05f418d1468ad889348aa1c9261e9dfa4fc6563c14ee400653b7a883d8873eae
+  byte_count: 12043
+  group: stage5a-packet
+- source: /home/hxsa/.local/state/hx-ai-platform/task-packets/20260818T220522Z-stage5a-cicd-implementation/task-packet.sha256
+  destination: evidence/hxs-cp/repository-foundation/20260818T220522Z-stage5a-cicd-implementation/task-packet.sha256
+  kind: sidecar
+  byte_sha256: 3a22c67d6afb54b60226ec8008418a10df55f4ba23c98a4fc35df60ae7b61410
+  byte_count: 81
+  group: stage5a-packet
+- source: /home/hxsa/.local/state/hx-ai-platform/task-packets/20260818T220522Z-stage5a-cicd-implementation/owner-authorization.yaml
+  destination: evidence/hxs-cp/repository-foundation/20260818T220522Z-stage5a-cicd-implementation/owner-authorization.yaml
+  kind: envelope
+  byte_sha256: 07f6115d098a525fe32c5932d57c6bf417c5b89ad1ecb08260f58ed9e02973ca
+  byte_count: 4447
+  group: stage5a-packet
+- source: /home/hxsa/.local/state/hx-ai-platform/task-packets/20260818T220522Z-stage5a-cicd-implementation/owner-authorization.sha256
+  destination: evidence/hxs-cp/repository-foundation/20260818T220522Z-stage5a-cicd-implementation/owner-authorization.sha256
+  kind: sidecar
+  byte_sha256: 9dd3c4a8ce37082ebcf8582c162a7a480b6aa5d098da5ef621514f08a7aa79de
+  byte_count: 91
+  group: stage5a-packet
+- source: /home/hxsa/.local/state/hx-ai-platform/task-packets/20260818T220522Z-stage5a-cicd-implementation/path-manifest.yaml
+  destination: evidence/hxs-cp/repository-foundation/20260818T220522Z-stage5a-cicd-implementation/path-manifest.yaml
+  kind: manifest
+  byte_sha256: 035da0d5685dd9768e0091eef8cd0f18880abaaf811d18d97cf596b5d18cadfc
+  byte_count: 8515
+  group: stage5a-packet
+- source: /home/hxsa/.local/state/hx-ai-platform/task-packets/20260818T220522Z-stage5a-cicd-implementation/validate-packet.py
+  destination: evidence/hxs-cp/repository-foundation/20260818T220522Z-stage5a-cicd-implementation/validate-packet.py
+  kind: validator
+  byte_sha256: 36b91be4ab30d854dfd697153009aa0f0bc596a840ea181e6636298ca277ba0f
+  byte_count: 7309
+  group: stage5a-packet
+- source: /home/hxsa/.local/state/hx-ai-platform/task-packets/20260818T220522Z-stage5a-cicd-implementation/validation-results.json
+  destination: evidence/hxs-cp/repository-foundation/20260818T220522Z-stage5a-cicd-implementation/validation-results.json
+  kind: validation-record
+  byte_sha256: 88cd7fcbe087f5ff759972107ddf875ed760189998d1e53abf01d9c125d61203
+  byte_count: 3963
+  group: stage5a-packet
+- source: /home/hxsa/.local/state/hx-ai-platform/task-packets/20260818T220522Z-stage5a-cicd-implementation/SHA256SUMS
+  destination: evidence/hxs-cp/repository-foundation/20260818T220522Z-stage5a-cicd-implementation/SHA256SUMS
+  kind: sidecar
+  byte_sha256: 88295ba3d4d7a5e5ea70904006b52b45d233dcbf11d81a19ca1121c1848f3fea
+  byte_count: 520
+  group: stage5a-packet
+- source: /home/hxsa/.local/state/hx-ai-platform/task-packets/20260818T220522Z-stage5a-cicd-implementation/erratum-boundary-1.md
+  destination: evidence/hxs-cp/repository-foundation/20260818T220522Z-stage5a-cicd-implementation/erratum-boundary-1.md
+  kind: erratum
+  byte_sha256: 01c2b5ca43ce16bfa88760e7760b35820a455b9c039f0e8a2061a73ab290a4a4
+  byte_count: 2724
+  group: stage5a-packet
+- source: /home/hxsa/.local/state/hx-ai-platform/task-packets/20260818T220522Z-stage5a-cicd-implementation/erratum-boundary-1.sha256
+  destination: evidence/hxs-cp/repository-foundation/20260818T220522Z-stage5a-cicd-implementation/erratum-boundary-1.sha256
+  kind: sidecar
+  byte_sha256: bcfbf1128e849c5d1c71fd33cd1ca5a84b38149774db99a656f12fd5df706455
+  byte_count: 88
+  group: stage5a-packet
+- source: /home/hxsa/.local/state/hx-ai-platform/session-capture/20260818T220522Z-stage5a-cicd-implementation/exit-code.txt
+  destination: evidence/hxs-cp/repository-foundation/20260818T220522Z-stage5a-cicd-implementation/session/exit-code.txt
+  kind: capture
+  byte_sha256: 418a5c17f33c70e99b0cc0a07fce69191489cfedc94164bfa903785777c5bd4b
+  byte_count: 7
+  group: stage5a-captures
+- source: /home/hxsa/.local/state/hx-ai-platform/session-capture/20260818T220522Z-stage5a-cicd-implementation/stderr.log
+  destination: evidence/hxs-cp/repository-foundation/20260818T220522Z-stage5a-cicd-implementation/session/stderr.log
+  kind: capture
+  byte_sha256: 158b5519a79e6e40c47ae929f87a6c1de9e290b82aa6c147731a5ac17c51a7bb
+  byte_count: 189
+  group: stage5a-captures
+- source: /home/hxsa/.local/state/hx-ai-platform/session-capture/20260818T220522Z-stage5a-cicd-implementation/stdout.log
+  destination: evidence/hxs-cp/repository-foundation/20260818T220522Z-stage5a-cicd-implementation/session/stdout.log
+  kind: capture
+  byte_sha256: fee4b498562cd36e6043a964b5e89818c63dcbf4b0e2fa574515530a4f361c23
+  byte_count: 5040
+  group: stage5a-captures
+- source: /home/hxsa/.local/state/hx-ai-platform/task-packets/20260819T005412Z-stage5b-github-control-plane/task-packet.md
+  destination: evidence/hxs-cp/repository-foundation/20260819T005412Z-stage5b-github-control-plane/packet/task-packet.md
+  kind: packet
+  byte_sha256: 82c7fbbe018769e52ad06b95c21665120be58bd459c2c807b3301a936a6f4f72
+  byte_count: 19456
+  group: stage5b-canonical-packet
+- source: /home/hxsa/.local/state/hx-ai-platform/task-packets/20260819T005412Z-stage5b-github-control-plane/task-packet.sha256
+  destination: evidence/hxs-cp/repository-foundation/20260819T005412Z-stage5b-github-control-plane/packet/task-packet.sha256
+  kind: sidecar
+  byte_sha256: d42f16a9dcb4b71716bdf0561f8d148b0275c82018601300171407e7d6feb051
+  byte_count: 81
+  group: stage5b-canonical-packet
+- source: /home/hxsa/.local/state/hx-ai-platform/task-packets/20260819T005412Z-stage5b-github-control-plane/owner-authorization.yaml
+  destination: evidence/hxs-cp/repository-foundation/20260819T005412Z-stage5b-github-control-plane/packet/owner-authorization.yaml
+  kind: envelope
+  byte_sha256: 1e460061d9bc171bd017a2923c3cad1c45317b403f5e5350052a65d20095a730
+  byte_count: 7522
+  group: stage5b-canonical-packet
+- source: /home/hxsa/.local/state/hx-ai-platform/task-packets/20260819T005412Z-stage5b-github-control-plane/owner-authorization.sha256
+  destination: evidence/hxs-cp/repository-foundation/20260819T005412Z-stage5b-github-control-plane/packet/owner-authorization.sha256
+  kind: sidecar
+  byte_sha256: 08a1ad0a740af7a3fb3e434f568f66fdeaf5531ccc913d02feb5226439e559ad
+  byte_count: 91
+  group: stage5b-canonical-packet
+- source: /home/hxsa/.local/state/hx-ai-platform/task-packets/20260819T005412Z-stage5b-github-control-plane/path-manifest.yaml
+  destination: evidence/hxs-cp/repository-foundation/20260819T005412Z-stage5b-github-control-plane/packet/path-manifest.yaml
+  kind: manifest
+  byte_sha256: 2bbf980980e2b1662e37486abf294ff264ff6d206556813061d3950c8ef1c5c4
+  byte_count: 16783
+  group: stage5b-canonical-packet
+- source: /home/hxsa/.local/state/hx-ai-platform/task-packets/20260819T005412Z-stage5b-github-control-plane/execution-state.schema.yaml
+  destination: evidence/hxs-cp/repository-foundation/20260819T005412Z-stage5b-github-control-plane/packet/execution-state.schema.yaml
+  kind: schema
+  byte_sha256: 28546dd7cb83e484dee1e43270977274ed91759546b02e7f1e0881c659ddf799
+  byte_count: 4276
+  group: stage5b-canonical-packet
+- source: /home/hxsa/.local/state/hx-ai-platform/task-packets/20260819T005412Z-stage5b-github-control-plane/validate-packet.py
+  destination: evidence/hxs-cp/repository-foundation/20260819T005412Z-stage5b-github-control-plane/packet/validate-packet.py
+  kind: validator
+  byte_sha256: f53fb2c5791dc8310c1d936b43eda09f68a2649e34ae72e943ee8dcf7c530c98
+  byte_count: 14534
+  group: stage5b-canonical-packet
+- source: /home/hxsa/.local/state/hx-ai-platform/task-packets/20260819T005412Z-stage5b-github-control-plane/validation-results.json
+  destination: evidence/hxs-cp/repository-foundation/20260819T005412Z-stage5b-github-control-plane/packet/validation-results.json
+  kind: validation-record
+  byte_sha256: c0a7e7f92a7e5cd2ace8f6b92fbfb7f7275f18d03e041f4559b380f4365fea9a
+  byte_count: 8586
+  group: stage5b-canonical-packet
+- source: /home/hxsa/.local/state/hx-ai-platform/task-packets/20260819T005412Z-stage5b-github-control-plane/SHA256SUMS
+  destination: evidence/hxs-cp/repository-foundation/20260819T005412Z-stage5b-github-control-plane/packet/SHA256SUMS
+  kind: sidecar
+  byte_sha256: d036aa5a21dab7abf303d89c2f07510d36557487c758ba6c43749a017c84963f
+  byte_count: 436
+  group: stage5b-canonical-packet
+- source: /home/hxsa/.local/state/hx-ai-platform/contracts/20260819T010000Z-stage5b-rev1.3.0/contract.md
+  destination: evidence/hxs-cp/repository-foundation/20260819T005412Z-stage5b-github-control-plane/contract/contract.md
+  kind: contract
+  byte_sha256: f33f7ecdd9c298776a471a0605bd126a660b4c4f47b7410a92b7fed02920c92d
+  byte_count: 5356
+  group: stage5b-canonical-contract
+- source: /home/hxsa/.local/state/hx-ai-platform/contracts/20260819T010000Z-stage5b-rev1.3.0/path-manifest.yaml
+  destination: evidence/hxs-cp/repository-foundation/20260819T005412Z-stage5b-github-control-plane/contract/path-manifest.yaml
+  kind: manifest
+  byte_sha256: 2bbf980980e2b1662e37486abf294ff264ff6d206556813061d3950c8ef1c5c4
+  byte_count: 16783
+  group: stage5b-canonical-contract
+- source: /home/hxsa/.local/state/hx-ai-platform/contracts/20260819T010000Z-stage5b-rev1.3.0/execution-state.schema.yaml
+  destination: evidence/hxs-cp/repository-foundation/20260819T005412Z-stage5b-github-control-plane/contract/execution-state.schema.yaml
+  kind: schema
+  byte_sha256: 28546dd7cb83e484dee1e43270977274ed91759546b02e7f1e0881c659ddf799
+  byte_count: 4276
+  group: stage5b-canonical-contract
+- source: /home/hxsa/.local/state/hx-ai-platform/contracts/20260819T010000Z-stage5b-rev1.3.0/validate-contract.py
+  destination: evidence/hxs-cp/repository-foundation/20260819T005412Z-stage5b-github-control-plane/contract/validate-contract.py
+  kind: validator
+  byte_sha256: 841180e03f7f5087abfb8f8153e5d9e5550367fa969ae669875ed98bf238de6e
+  byte_count: 8729
+  group: stage5b-canonical-contract
+- source: /home/hxsa/.local/state/hx-ai-platform/contracts/20260819T010000Z-stage5b-rev1.3.0/SHA256SUMS
+  destination: evidence/hxs-cp/repository-foundation/20260819T005412Z-stage5b-github-control-plane/contract/SHA256SUMS
+  kind: sidecar
+  byte_sha256: e9fb757c8cbcaacbf2a29d2384e5544f749aa3803f3474e2e1e5e3aa3f86bd89
+  byte_count: 344
+  group: stage5b-canonical-contract
+- source: /home/hxsa/.local/state/hx-ai-platform/contracts/20260819T010000Z-stage5b-rev1.3.0/validation-results.json
+  destination: evidence/hxs-cp/repository-foundation/20260819T005412Z-stage5b-github-control-plane/contract/validation-results.json
+  kind: validation-record
+  byte_sha256: 6bce9c5e92e97ed4b42836011f245ea89c898366882ea8232032705bcd1bf1da
+  byte_count: 4514
+  group: stage5b-canonical-contract
+- source: /home/hxsa/.local/state/hx-ai-platform/task-packets/20260819T001414Z-stage5b-github-control-plane/task-packet.md
+  destination: evidence/hxs-cp/repository-foundation/20260819T001414Z-stage5b-github-control-plane/task-packet.md
+  kind: packet
+  byte_sha256: 5de3d6f541db8c49d978f8829b0ca3e82a6cd48dd4f47768a4fd052ad442d305
+  byte_count: 15777
+  group: stage5b-1.2.0-packet
+- source: /home/hxsa/.local/state/hx-ai-platform/task-packets/20260819T001414Z-stage5b-github-control-plane/task-packet.sha256
+  destination: evidence/hxs-cp/repository-foundation/20260819T001414Z-stage5b-github-control-plane/task-packet.sha256
+  kind: sidecar
+  byte_sha256: 196719453d388740d609d27b42eefa069704d9e16fbc6caa18bf48edbfdcd160
+  byte_count: 81
+  group: stage5b-1.2.0-packet
+- source: /home/hxsa/.local/state/hx-ai-platform/task-packets/20260819T001414Z-stage5b-github-control-plane/owner-authorization.yaml
+  destination: evidence/hxs-cp/repository-foundation/20260819T001414Z-stage5b-github-control-plane/owner-authorization.yaml
+  kind: envelope
+  byte_sha256: ef84ce79857b8b194b7218cf733adeffe6ea689af677a8400b9184509c5c2fbb
+  byte_count: 6013
+  group: stage5b-1.2.0-packet
+- source: /home/hxsa/.local/state/hx-ai-platform/task-packets/20260819T001414Z-stage5b-github-control-plane/owner-authorization.sha256
+  destination: evidence/hxs-cp/repository-foundation/20260819T001414Z-stage5b-github-control-plane/owner-authorization.sha256
+  kind: sidecar
+  byte_sha256: 76baebb0afe53bdc25b58eb7ce7564d7d593650f5aa35c77803a129e14ec6951
+  byte_count: 91
+  group: stage5b-1.2.0-packet
+- source: /home/hxsa/.local/state/hx-ai-platform/task-packets/20260819T001414Z-stage5b-github-control-plane/path-manifest.yaml
+  destination: evidence/hxs-cp/repository-foundation/20260819T001414Z-stage5b-github-control-plane/path-manifest.yaml
+  kind: manifest
+  byte_sha256: fbe0280036e78d40ad2e19354a8189f11096c58934a3678898905a66ee2aaa63
+  byte_count: 12304
+  group: stage5b-1.2.0-packet
+- source: /home/hxsa/.local/state/hx-ai-platform/task-packets/20260819T001414Z-stage5b-github-control-plane/execution-state.schema.yaml
+  destination: evidence/hxs-cp/repository-foundation/20260819T001414Z-stage5b-github-control-plane/execution-state.schema.yaml
+  kind: schema
+  byte_sha256: fc8f7b7ee24f57ef8b3655dcca079a7d5c68f72b2d5519566a6a439d234db72d
+  byte_count: 4276
+  group: stage5b-1.2.0-packet
+- source: /home/hxsa/.local/state/hx-ai-platform/task-packets/20260819T001414Z-stage5b-github-control-plane/validate-packet.py
+  destination: evidence/hxs-cp/repository-foundation/20260819T001414Z-stage5b-github-control-plane/validate-packet.py
+  kind: validator
+  byte_sha256: 26f75be9e1852af560a5ff27a37c3a40110961f52c987fc35b39467c55ca3828
+  byte_count: 11203
+  group: stage5b-1.2.0-packet
+- source: /home/hxsa/.local/state/hx-ai-platform/task-packets/20260819T001414Z-stage5b-github-control-plane/validation-results.json
+  destination: evidence/hxs-cp/repository-foundation/20260819T001414Z-stage5b-github-control-plane/validation-results.json
+  kind: validation-record
+  byte_sha256: 7c83d2bfb95eec75d8f5cf410bc8673bfa14dc2af34750dff3943f7ce95d4464
+  byte_count: 6609
+  group: stage5b-1.2.0-packet
+- source: /home/hxsa/.local/state/hx-ai-platform/task-packets/20260819T001414Z-stage5b-github-control-plane/SHA256SUMS
+  destination: evidence/hxs-cp/repository-foundation/20260819T001414Z-stage5b-github-control-plane/SHA256SUMS
+  kind: sidecar
+  byte_sha256: db7c20b8a77a53006d2a59bee524902018e9b8b9d767b45abffabe2d26bf1577
+  byte_count: 436
+  group: stage5b-1.2.0-packet
+- source: /home/hxsa/.local/state/hx-ai-platform/session-capture/20260819T001414Z-stage5b-github-control-plane/20260819T001414Z-stage5b-github-control-plane-i01/invocation-metadata.yaml
+  destination: evidence/hxs-cp/repository-foundation/20260819T001414Z-stage5b-github-control-plane/session/20260819T001414Z-stage5b-github-control-plane-i01/invocation-metadata.yaml
+  kind: capture
+  byte_sha256: 749813f4421cc22065b2512272d36118784558fd8093e79284772cadc67c66a5
+  byte_count: 1465
+  group: stage5b-1.2.0-captures
+- source: /home/hxsa/.local/state/hx-ai-platform/session-capture/20260819T001414Z-stage5b-github-control-plane/20260819T001414Z-stage5b-github-control-plane-i01/stdout.log
+  destination: evidence/hxs-cp/repository-foundation/20260819T001414Z-stage5b-github-control-plane/session/20260819T001414Z-stage5b-github-control-plane-i01/stdout.log
+  kind: capture
+  byte_sha256: 34d15ad4aa5992b059c4f0e705d6696c4445e00c3fa2c5c718fe8a64a8e0915f
+  byte_count: 6540
+  group: stage5b-1.2.0-captures
+- source: /home/hxsa/.local/state/hx-ai-platform/session-capture/20260819T001414Z-stage5b-github-control-plane/20260819T001414Z-stage5b-github-control-plane-i01/stderr.log
+  destination: evidence/hxs-cp/repository-foundation/20260819T001414Z-stage5b-github-control-plane/session/20260819T001414Z-stage5b-github-control-plane-i01/stderr.log
+  kind: capture
+  byte_sha256: 158b5519a79e6e40c47ae929f87a6c1de9e290b82aa6c147731a5ac17c51a7bb
+  byte_count: 189
+  group: stage5b-1.2.0-captures
+- source: /home/hxsa/.local/state/hx-ai-platform/findings/findings-register.yaml
+  destination: evidence/hxs-cp/repository-foundation/20260818T171623Z-stage4-reporting-evidence-templates/findings/findings-register.yaml
+  kind: findings-register
+  byte_sha256: 39829f9ae37e90cb92a3802cb0a07490f24962a9e7698858324fd03bc9fbeaf3
+  byte_count: 6485
+  group: findings
+- source: /home/hxsa/.local/state/hx-ai-platform/findings/F1-receipt-path-addendum.yaml
+  destination: evidence/hxs-cp/repository-foundation/20260818T171623Z-stage4-reporting-evidence-templates/findings/F1-receipt-path-addendum.yaml
+  kind: findings-addendum
+  byte_sha256: 348079650b6861f4bc5453096a12b089d1b65c4c9869cf4a86f96a5ed2fa9ae1
+  byte_count: 28955
+  group: findings
+closure_records:
+- evidence/hxs-cp/repository-foundation/20260818T171623Z-stage4-reporting-evidence-templates/import-manifest.yaml
+- evidence/hxs-cp/repository-foundation/20260818T220522Z-stage5a-cicd-implementation/import-manifest.yaml
+- evidence/hxs-cp/repository-foundation/20260819T005412Z-stage5b-github-control-plane/import-manifest.yaml
+- evidence/hxs-cp/repository-foundation/20260819T001414Z-stage5b-github-control-plane/import-manifest.yaml
+absence_observation:
+  result: NO EXECUTION EVIDENCE OBSERVED
+  artifacts:
+  - evidence/hxs-cp/repository-foundation/20260819T005412Z-stage5b-github-control-plane/execution-state-absence-observation.yaml
+  - evidence/hxs-cp/repository-foundation/20260819T005412Z-stage5b-github-control-plane/execution-state-absence-observation-listing.txt
+  listing_sha256: 5bfcee3f80091779b36d05adb05d43c9ba8c3bc4fff78ce1dfaedce718f998be
+  rule: The absence-observation artifact is the evidence. The empty directory itself is not a Git artifact and is not imported.
+    No artifact may claim that Git preserves or imports the empty execution-state directory.
+import_exclusions:
+- path: task-packets/20260818T220522Z-stage5a-cicd-implementation/SHA256SUMS.tmp
+  kind: file
+  sha256: c1164f60ac30f1847b51915ea23deaddb2f3e5999d280a2259134d8498468c00
+  reason: transient build artifact of the stage5a packet assembly; not evidence
+- path: task-packets/20260818T115121Z-stage4-reporting-evidence-templates
+  kind: directory
+  sha256: 028d73e56e197a73acddf4f00d9575467a3d18b7a56f5ea021b9faac871a7b47
+  reason: stage4 r1 packet never executed; provenance-only per the report index prohibited_non_entries
+  representative_file: task-packet.md
+- path: task-packets/20260818T115121Z-stage4-reporting-evidence-templates-r3
+  kind: directory
+  sha256: 3689cc08be3e026130ae695412890efebddd8ba601afbb3d784d74e33b7fb7c9
+  reason: stage4 r3 packet never executed (the r3 attempt executed under the r4 packet); provenance-only per the report index
+    prohibited_non_entries
+  representative_file: task-packet.md
+- path: contracts/20260818T190000Z-stage5-cicd-implementation
+  kind: directory
+  sha256: 34833120985aaf7595ea930399f23baa78a077d3f475035c15d0764013441968
+  reason: superseded stage5a contract 1.0.0; provenance-only
+  representative_file: contract.md
+- path: contracts/20260818T191500Z-stage5-cicd-implementation-rev1.1.0
+  kind: directory
+  sha256: 598d37757ae13ecb3087ab9197b6e8ce14be01110f449e6a56ff1b37900034b9
+  reason: governing stage5a contract 1.1.0; pinned by digest inside the imported executed packet; the bundle itself is provenance-only
+  representative_file: contract.md
+- path: contracts/20260818T233000Z-stage5b-github-control-plane
+  kind: directory
+  sha256: 0bbf530ac5f302a490640d3664c9cd200345d94e8019a56687171872e8e2c7e6
+  reason: superseded stage5b contract 1.0.0; provenance-only
+  representative_file: contract.md
+- path: contracts/20260818T234500Z-stage5b-github-control-plane-rev1.1.0
+  kind: directory
+  sha256: 1d9b57fd22977f218b8e3ae3d8f82cb8fe61fde201531241082bee96872a7edf
+  reason: superseded stage5b contract 1.1.0; provenance-only
+  representative_file: contract.md
+- path: contracts/20260819T000000Z-stage5b-rev1.2.0
+  kind: directory
+  sha256: 98629ef50f08193a3d49fb8f794a9ab5e8759a32ae05d237cd885dd82cc16021
+  reason: superseded stage5b contract 1.2.0; its executed-attempt packet is imported; the contract draft is provenance-only
+  representative_file: contract.md
+- path: task-packets/20260818T235503Z-stage5b-github-control-plane
+  kind: directory
+  sha256: 03664756a846c1bb011b509b1e91fb4617a32e339fc9c4c85c0fc2c8832d8208
+  reason: superseded stage5b packet (contract 1.1.0 era), never executed; provenance-only
+  representative_file: task-packet.md
+- path: contracts/20260819T013500Z-stage6-local-closure
+  kind: directory
+  sha256: c8c688279769286dd0c6b48a9af65c8fdce97fed1e478d9c7e29437d73eb96cf
+  reason: Stage 6 draft 1.0.0; preserved unchanged externally; recursive self-import prohibited
+  representative_file: contract.md
+- path: contracts/20260819T025645Z-stage6-local-closure-rev1.1.0
+  kind: directory
+  sha256: 8456dec705e3fbeda4cb51ce85aa86b5b56b7fc0357aea8b497aaffa4c68dd96
+  reason: Stage 6 draft 1.1.0; preserved unchanged externally; recursive self-import prohibited
+  representative_file: contract.md
+- path: executions/20260819T001414Z-stage5b-github-control-plane
+  kind: directory
+  sha256: null
+  reason: empty directory; not a Git artifact and not importable; recorded by the absence-observation artifact instead
+- path: contracts/20260819T033000Z-stage6-local-closure-rev1.2.0
+  kind: directory
+  sha256: 59b7736dd255132e7447ec51f6de7799064957b84691eac58a0517ac864fbe45
+  reason: Stage 6 draft 1.2.0; its executed attempt stopped BLOCKED on the findings-path boundary defect; preserved unchanged
+    externally per owner direction; recursive self-import prohibited
+  representative_file: contract.md
+- path: task-packets/20260819T033000Z-stage6-local-closure
+  kind: directory
+  sha256: 0e56a806e780223d6a66e360fad61e94f568649d7127eca8103418df484f9065
+  reason: Stage 6 1.2.0 packet with countersigned envelope; executed to preflight and stopped BLOCKED with zero repository
+    mutations; preserved unchanged externally per owner direction; not patched and not resumed; recursive self-import prohibited
+  representative_file: task-packet.md
+- path: executions/20260819T033000Z-stage6-local-closure
+  kind: directory
+  sha256: e9a6d8f43c576e8514896e36b4dbc11699bec1f64d852381698566ee01cb84cc
+  reason: BLOCKED 1.2.0 execution state and blocked evidence; preserved unchanged externally per owner direction; not importable
+    as this attempt's execution truth
+  representative_file: execution-state.yaml
+notes:
+- All 52 artifacts imported byte-identically; post-copy SHA-256 equals the pinned digest for every artifact; no mode normalization
+  was required (all sources already 0600; new directories 0700).
+- Historical embedded state in every imported artifact is retained verbatim and superseded additively, never rewritten in
+  place.
+- Recursive self-import of this attempt's own artifacts is prohibited and was not performed; the Stage 6 contract drafts,
+  the BLOCKED 1.2.0 attempt packet and its execution state are preserved unchanged externally per owner direction and are
+  recorded in the exclusion ledger.
+- Per-attempt closure records are listed under closure_records; the Stage 4 final attempt's closure record covers its findings/
+  subdirectory.

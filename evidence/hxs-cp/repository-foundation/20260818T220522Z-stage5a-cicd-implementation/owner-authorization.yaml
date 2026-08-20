@@ -1,0 +1,103 @@
+schema: hx-owner-authorization@1
+envelope_role: >-
+  Permission gate only. Carries no execution instructions. The approved task-packet.md
+  is the sole source of instructions. Execution requires both artifacts to verify.
+
+status: AUTHORIZED
+status_note: >-
+  Countersigned by the owner on 2026-08-18. This envelope is effective and authorizes
+  execution of the exact task_packet_sha256 recorded below, against the recorded baseline,
+  within the authorized scope and subject to the prohibited scope.
+
+owner: Hana-X Chief AI Officer (Jarvis Richardson)
+authorization_envelope_created_utc: '2026-08-18T22:05:22Z'
+countersigned_by: Jarvis Richardson, Chief AI Officer, Hana-X AI
+countersigned_utc: '2026-08-18T22:16:40Z'
+authorized_packet_sha256: 05f418d1468ad889348aa1c9261e9dfa4fc6563c14ee400653b7a883d8873eae
+authorized_baseline: 79cf4e58eaea5a8c4c6292316a6180f4dc50871c
+
+contract_revision: 1.1.0
+task_id: 20260818T220522Z-stage5a-cicd-implementation
+operational_baseline: 79cf4e58eaea5a8c4c6292316a6180f4dc50871c
+task_packet_sha256: 05f418d1468ad889348aa1c9261e9dfa4fc6563c14ee400653b7a883d8873eae
+permission_mode: auto
+
+accepted_contract_artifacts:
+  contract_md_sha256: 598d37757ae13ecb3087ab9197b6e8ce14be01110f449e6a56ff1b37900034b9
+  path_manifest_sha256: 035da0d5685dd9768e0091eef8cd0f18880abaaf811d18d97cf596b5d18cadfc
+  validate_contract_sha256: 272a1943f3a91eba245aa46bbdce563ce8467b8e0799069260667eb80fdac8f7
+
+governing_standard:
+  id: HX-SD-CI-001
+  version: '2.4'
+  status: ADOPTED
+  sha256: 512238163a1a3b2fa2d403dc187c303d294b993615424fe30f7e7a0c8811d67e
+  approval_record_sha256: ad19691358a2c9fa08b6d9b7944bbaffa80b14f62e0ad944cc283a19baf95041
+
+authorized_scope:
+  statement: Execute Stage 5A only, exactly as defined by the approved packet and its canonical path manifest.
+  mutation_boundary_source: path-manifest.yaml derived_counts
+  new_repository_files: 34
+  new_repository_directories: 8
+  imported_external_artifacts: 2
+  tracked_modifications: 2
+  phase_order:
+    - phase: 5A.0
+      creates_files: 0
+      creates_directories: 0
+      modifies: [specs/repository-foundation/spec.md]
+      gate: validate the authoritative-tree amendment; stop BLOCKED on failure
+    - phase: 5A.1
+      precondition: 5A.0 passed
+      creates_files: 34
+      creates_directories: 8
+      modifies: [README.md]
+      gate: run acceptance suite K01-K32; stop before commit
+
+prohibited_scope:
+  - Stage 5B in any form
+  - gh installation or authentication
+  - GitHub App installation
+  - GitHub API or administrative contact
+  - ruleset changes
+  - required-check binding
+  - repository visibility changes
+  - commit, push, or merge
+  - Stage 6
+  - Tessa validation
+  - deployment
+  - creating any path outside the declared set
+  - modifying any tracked file other than the two declared
+  - making any third-party check required
+  - enabling direct-branch Autofix
+  - fabricating a Library Read Receipt
+  - implementer-initiated rollback
+
+pre_mutation_gates:
+  - owner countersignature present and countersigned_utc non-null
+  - task-packet.md matches task_packet_sha256
+  - task-packet.sha256 verifies
+  - owner-authorization.yaml verifies against owner-authorization.sha256
+  - contract revision, task ID, baseline, permission mode, and packet digest agree across packet and envelope
+  - path-manifest.yaml digest equals the accepted value
+  - repository HEAD equals the operational baseline
+  - working tree clean
+  - both import sources exist and match their recorded digests
+  - packet-consistency validator passes all assertions
+  - no Stage 5 target path already exists
+
+on_gate_failure: stop BLOCKED before mutation
+
+post_execution:
+  required_report: [terminal state, K01-K32 results, exact repository status, affected-file hashes,
+    report-index entries, deviations, unresolved findings]
+  checkpoint_commit: not authorized; requires separate owner authorization
+
+owner_approval_statement: >-
+  I, Jarvis Richardson, Chief AI Officer of Hana-X AI, countersign and authorize execution
+  of task-packet SHA-256 05f418d1468ad889348aa1c9261e9dfa4fc6563c14ee400653b7a883d8873eae
+  against baseline 79cf4e58eaea5a8c4c6292316a6180f4dc50871c under permission mode auto,
+  within the authorized scope and subject to the prohibited scope recorded above. Phase 5A.0
+  precedes Phase 5A.1. Execution stops after verification and report-out; no commit.
+
+independent_validation: PENDING - after Stage 6 only; not claimed by any implementer

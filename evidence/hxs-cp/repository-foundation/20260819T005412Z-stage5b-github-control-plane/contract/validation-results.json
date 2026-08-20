@@ -1,0 +1,187 @@
+{
+  "total": 30,
+  "failures": 0,
+  "verdict": "ALL PASS",
+  "results": [
+    {
+      "id": "A01",
+      "desc": "one revision and canonical ID; manifest and schema agree",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "A02",
+      "desc": "every attempt-bearing path uses the canonical ID",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "A03",
+      "desc": "supersession of 1.2.0 recorded with its packet digest",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "A04",
+      "desc": "baseline unchanged",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "A05",
+      "desc": "PAT method declared, repository-scoped only",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "A06",
+      "desc": "token entered via --with-token with hidden input",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "A07",
+      "desc": "token exposure prohibited in all nine channels",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "A08",
+      "desc": "gh auth setup-git authorized only under this revision; does not embed token",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "A09",
+      "desc": "origin rewrite authorized only under this revision, with new and former URLs",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "A10",
+      "desc": "deterministic rollback to the former SSH URL recorded",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "A11",
+      "desc": "SSH alias and deploy key left untouched",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "A12",
+      "desc": "five verifications required",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "A13",
+      "desc": "stops BLOCKED on pending org approval or missing permission",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "A14",
+      "desc": "token lifecycle: retained through Stage 6/Tessa/merge, then logout and revoke",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "A15",
+      "desc": "the three reversed prohibitions are removed from the prohibition list",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "A16",
+      "desc": "the reversal is explicitly recorded, not silent",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "A17",
+      "desc": "PAT-specific prohibitions added",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "A18",
+      "desc": "two local mutations, both with rollback and verification",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "A19",
+      "desc": "GATE-M1 redefined to token entry, still a mandatory owner gate",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "A20",
+      "desc": "GATE-M2 remains a separate browser owner gate",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "A21",
+      "desc": "gate taxonomy unchanged 2/3/5",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "A22",
+      "desc": "nine phases and eight mutations inherited intact",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "A23",
+      "desc": "resumption model inherited: exec-state, capture model, statuses",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "A24",
+      "desc": "negative-test/ruleset/cleanup order inherited",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "A25",
+      "desc": "deploy-key dry-run removed; three PAT artifacts added",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "A26",
+      "desc": "derived_counts reproduce",
+      "pass": true,
+      "detail": "{'report_bundle_files': 3, 'evidence_files': 28, 'fixed_repository_files_total': 31, 'new_repository_directories': 8, 'tracked_modifications': 2, 'fixed_staging_total': 33, 'local_mutations': 2} vs {'report_bundle_files': 3, 'evidence_files': 28, 'fixed_repository_files_total': 31, 'new_repository_d"
+    },
+    {
+      "id": "A27",
+      "desc": "contract restates no fixed count",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "A28",
+      "desc": "no token material anywhere in the artifacts",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "A29",
+      "desc": "contract NOT authorized; no self-digest; no placeholders",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "A30",
+      "desc": "drafting must not request or accept the token",
+      "pass": true,
+      "detail": ""
+    }
+  ]
+}

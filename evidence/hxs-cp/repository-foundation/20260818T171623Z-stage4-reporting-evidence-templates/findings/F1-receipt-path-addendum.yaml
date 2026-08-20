@@ -1,0 +1,435 @@
+schema: hx-finding-addendum@1
+finding_id: F1
+title: Stage 3 Library Read Receipt records transient staging paths
+status: RESOLVED BY ADDENDUM - source artifact deliberately unmodified
+recorded_utc: '2026-08-18T17:26:34Z'
+applies_to:
+  artifact: /home/hxsa/.local/state/hx-ai-platform/deferred-reports/20260818T101138Z-stage3-library-population/library-read-receipt.yaml
+  byte_sha256: 7eddc6ec8df8cfa0901623a5b178f9f640808d119fde1e29e1cf653df3094e7c
+  canonical_sha256: 30e2bf9aacddb94ee0df29f13513ec5c21d4a6c8f72ca351d44111f5606c288d
+defect: All 57 post_creation_reads entries record paths of the form ../../tmp/hx3-acq/library/... - a relative path
+  into a volatile /tmp staging tree used during Stage 3 execution, rather than canonical repository paths, so a
+  later reader cannot reliably resolve them.
+what_is_NOT_defective: 'Content provenance is intact. Every recorded digest is explained: 53 files are still byte-identical,
+  and 4 were changed by the later authorized schema-generalization amendment with supersession recorded additively.
+  Zero unexplained mismatches.'
+resolution_method: Additive external addendum. The receipt is NOT modified - standing owner instruction, and it
+  is accepted immutable evidence whose canonical digest is referenced by the Stage 3 manifest, the Stage 4 report
+  index, and imported repository evidence. This addendum supplies the recorded-path -> canonical-path mapping and
+  classifies every digest.
+supersession: none - additive only; the receipt remains authoritative for what was read
+verification:
+  entries: 57
+  unchanged_since_stage3: 53
+  superseded_by_authorized_amendment: 4
+  unexplained_mismatches: 0
+critical_carried_requirement: A naive re-verification of this receipt against working-tree HEAD reports 4 false
+  failures. Any validator MUST verify receipt digests against the attempt's own baseline commit, or consult schema-supersession.yaml,
+  before declaring a mismatch. Carry to the Stage 5 deterministic validator.
+forward_correction: Future receipts must record canonical repository paths relative to the repository root; an agent
+  staging work in a temporary tree must rewrite paths to final canonical form before emitting the receipt. Carry
+  to Stage 5 as a receipt-path shape check.
+mapping:
+- recorded_path: ../../tmp/hx3-acq/library/catalog/index.yaml
+  canonical_repository_path: library/catalog/index.yaml
+  role: other
+  recorded_sha256: 88d533c1833b0d8320dd1b062a2f2a4610ddc14142706c952332bebb22e76639
+  current_sha256: 88d533c1833b0d8320dd1b062a2f2a4610ddc14142706c952332bebb22e76639
+  classification: unchanged_since_stage3
+  note: canonical file still byte-identical to the recorded read
+- recorded_path: ../../tmp/hx3-acq/library/README.md
+  canonical_repository_path: library/README.md
+  role: library-readme
+  recorded_sha256: b451878d4935786f8ec6d7bc7104b429c26bbb3120bed7c4701a474d31ec0c6e
+  current_sha256: b451878d4935786f8ec6d7bc7104b429c26bbb3120bed7c4701a474d31ec0c6e
+  classification: unchanged_since_stage3
+  note: canonical file still byte-identical to the recorded read
+- recorded_path: ../../tmp/hx3-acq/library/_schemas/library-catalog.schema.yaml
+  canonical_repository_path: library/_schemas/library-catalog.schema.yaml
+  role: other
+  recorded_sha256: c7f6447fd7d2beb64d2c8b555496afce0a5e0156b99b649c917527ea7e585ca7
+  current_sha256: 344da5d19c3db5bb8caa9c0ab6133d714f3415d95697bc10b8c1d0f86684c531
+  classification: superseded_by_authorized_amendment
+  note: changed by the Stage 3 Schema Generalization Corrective Amendment at 5d16c0885300b28d0272310b5e605d43ddc9eea5;
+    supersession recorded additively in schema-supersession.yaml; the recorded digest remains a true Stage 3 record
+- recorded_path: ../../tmp/hx3-acq/library/_schemas/library-manifest.schema.yaml
+  canonical_repository_path: library/_schemas/library-manifest.schema.yaml
+  role: other
+  recorded_sha256: fe0edfd9217eec3ca43cd8ea1ca4103798c0751d06442a4a4c63f8dac77d2027
+  current_sha256: 550a68a87d21f782931a265fb81f0f491c8c2757af90b060fb0bf4e150dde79b
+  classification: superseded_by_authorized_amendment
+  note: changed by the Stage 3 Schema Generalization Corrective Amendment at 5d16c0885300b28d0272310b5e605d43ddc9eea5;
+    supersession recorded additively in schema-supersession.yaml; the recorded digest remains a true Stage 3 record
+- recorded_path: ../../tmp/hx3-acq/library/_schemas/library-read-receipt.schema.yaml
+  canonical_repository_path: library/_schemas/library-read-receipt.schema.yaml
+  role: other
+  recorded_sha256: 7ff969d3750c30c4398db2c9582682cde0a44278c2517cb26dd7167ddd7b624f
+  current_sha256: 70ffdeab6d1ae93780cd24287bda8ae5c5ed73d63a00b4594c6f519161f3dec4
+  classification: superseded_by_authorized_amendment
+  note: changed by the Stage 3 Schema Generalization Corrective Amendment at 5d16c0885300b28d0272310b5e605d43ddc9eea5;
+    supersession recorded additively in schema-supersession.yaml; the recorded digest remains a true Stage 3 record
+- recorded_path: ../../tmp/hx3-acq/library/_schemas/source-lock.schema.yaml
+  canonical_repository_path: library/_schemas/source-lock.schema.yaml
+  role: other
+  recorded_sha256: 6eddc9a147ec8765d021ec99f719284ee7a09a6506d55421a6ffa981f1d5cd42
+  current_sha256: a941a7cde660176c79912d34b1381409649f864954906fb500b0cf4237d624df
+  classification: superseded_by_authorized_amendment
+  note: changed by the Stage 3 Schema Generalization Corrective Amendment at 5d16c0885300b28d0272310b5e605d43ddc9eea5;
+    supersession recorded additively in schema-supersession.yaml; the recorded digest remains a true Stage 3 record
+- recorded_path: ../../tmp/hx3-acq/library/_shared/bash-ssh/library.yaml
+  canonical_repository_path: library/_shared/bash-ssh/library.yaml
+  role: library-manifest
+  recorded_sha256: be11c763e3cf3539f586a3e1436df4727469bd2cb168939b95c073b79b35a665
+  current_sha256: be11c763e3cf3539f586a3e1436df4727469bd2cb168939b95c073b79b35a665
+  classification: unchanged_since_stage3
+  note: canonical file still byte-identical to the recorded read
+- recorded_path: ../../tmp/hx3-acq/library/_shared/bash-ssh/README.md
+  canonical_repository_path: library/_shared/bash-ssh/README.md
+  role: library-readme
+  recorded_sha256: 794d45ecc717412d39f98b9bee8512254550b93500692df3016dbf1ff9146ced
+  current_sha256: 794d45ecc717412d39f98b9bee8512254550b93500692df3016dbf1ff9146ced
+  classification: unchanged_since_stage3
+  note: canonical file still byte-identical to the recorded read
+- recorded_path: ../../tmp/hx3-acq/library/_shared/bash-ssh/references/operational-notes.md
+  canonical_repository_path: library/_shared/bash-ssh/references/operational-notes.md
+  role: operational-notes
+  recorded_sha256: c32398419fc82585c2effbd5ebe5a9dd5f5736b9a452b4f07d610a5ff687d77f
+  current_sha256: c32398419fc82585c2effbd5ebe5a9dd5f5736b9a452b4f07d610a5ff687d77f
+  classification: unchanged_since_stage3
+  note: canonical file still byte-identical to the recorded read
+- recorded_path: ../../tmp/hx3-acq/library/_shared/bash-ssh/references/README.md
+  canonical_repository_path: library/_shared/bash-ssh/references/README.md
+  role: references-readme
+  recorded_sha256: 169b4113aa60aedf4cba2528ec79a867fd07343bc37888aff127c94eec737d2e
+  current_sha256: 169b4113aa60aedf4cba2528ec79a867fd07343bc37888aff127c94eec737d2e
+  classification: unchanged_since_stage3
+  note: canonical file still byte-identical to the recorded read
+- recorded_path: ../../tmp/hx3-acq/library/_shared/bash-ssh/source-lock.yaml
+  canonical_repository_path: library/_shared/bash-ssh/source-lock.yaml
+  role: source-lock
+  recorded_sha256: 74081a29a78c39c2aaef728b449baae3e9e51643330cb4171edf5610741d4536
+  current_sha256: 74081a29a78c39c2aaef728b449baae3e9e51643330cb4171edf5610741d4536
+  classification: unchanged_since_stage3
+  note: canonical file still byte-identical to the recorded read
+- recorded_path: ../../tmp/hx3-acq/library/_shared/bash-ssh/sources/README.md
+  canonical_repository_path: library/_shared/bash-ssh/sources/README.md
+  role: sources-readme
+  recorded_sha256: 1d30a65340a5002f2f87447d32d73984e18076ca90e8cef3fb53ece9737b8f08
+  current_sha256: 1d30a65340a5002f2f87447d32d73984e18076ca90e8cef3fb53ece9737b8f08
+  classification: unchanged_since_stage3
+  note: canonical file still byte-identical to the recorded read
+- recorded_path: ../../tmp/hx3-acq/library/technologies/claude-code/library.yaml
+  canonical_repository_path: library/technologies/claude-code/library.yaml
+  role: library-manifest
+  recorded_sha256: d23f301823133dad1fb417eb81ec19a55105ba2ada90cea3b814821a292003c7
+  current_sha256: d23f301823133dad1fb417eb81ec19a55105ba2ada90cea3b814821a292003c7
+  classification: unchanged_since_stage3
+  note: canonical file still byte-identical to the recorded read
+- recorded_path: ../../tmp/hx3-acq/library/technologies/claude-code/README.md
+  canonical_repository_path: library/technologies/claude-code/README.md
+  role: library-readme
+  recorded_sha256: 1e6b11f6f25399c28f7ec6ea85e95e4431d0e70ecebd09e4a25b07eb4ad51b5c
+  current_sha256: 1e6b11f6f25399c28f7ec6ea85e95e4431d0e70ecebd09e4a25b07eb4ad51b5c
+  classification: unchanged_since_stage3
+  note: canonical file still byte-identical to the recorded read
+- recorded_path: ../../tmp/hx3-acq/library/technologies/claude-code/references/operational-notes.md
+  canonical_repository_path: library/technologies/claude-code/references/operational-notes.md
+  role: operational-notes
+  recorded_sha256: 98f6db58fe29ac39c00f73bb38ce554e3e6add8c9bac24803c9ab887828a27d9
+  current_sha256: 98f6db58fe29ac39c00f73bb38ce554e3e6add8c9bac24803c9ab887828a27d9
+  classification: unchanged_since_stage3
+  note: canonical file still byte-identical to the recorded read
+- recorded_path: ../../tmp/hx3-acq/library/technologies/claude-code/references/README.md
+  canonical_repository_path: library/technologies/claude-code/references/README.md
+  role: references-readme
+  recorded_sha256: daf052503c2ef1091b37e92eac82bbe74b82d1f27ca07687cd14d60f037a6bcb
+  current_sha256: daf052503c2ef1091b37e92eac82bbe74b82d1f27ca07687cd14d60f037a6bcb
+  classification: unchanged_since_stage3
+  note: canonical file still byte-identical to the recorded read
+- recorded_path: ../../tmp/hx3-acq/library/technologies/claude-code/source-lock.yaml
+  canonical_repository_path: library/technologies/claude-code/source-lock.yaml
+  role: source-lock
+  recorded_sha256: fcb0afb2633d6ad926634eb059db2aeebbaf278bea2a30473b0862ee2114e3cf
+  current_sha256: fcb0afb2633d6ad926634eb059db2aeebbaf278bea2a30473b0862ee2114e3cf
+  classification: unchanged_since_stage3
+  note: canonical file still byte-identical to the recorded read
+- recorded_path: ../../tmp/hx3-acq/library/technologies/claude-code/sources/README.md
+  canonical_repository_path: library/technologies/claude-code/sources/README.md
+  role: sources-readme
+  recorded_sha256: 0b5e0bbf545b9ee2732b7c9eb9b102cebb4f2144cdd1dda745e82b1e0228bd73
+  current_sha256: 0b5e0bbf545b9ee2732b7c9eb9b102cebb4f2144cdd1dda745e82b1e0228bd73
+  classification: unchanged_since_stage3
+  note: canonical file still byte-identical to the recorded read
+- recorded_path: ../../tmp/hx3-acq/library/technologies/deepseek/library.yaml
+  canonical_repository_path: library/technologies/deepseek/library.yaml
+  role: library-manifest
+  recorded_sha256: de1bb08d5b35d314d3a77f7eb094de34c50f76335cf8e9981b3fdc02b4deb5ec
+  current_sha256: de1bb08d5b35d314d3a77f7eb094de34c50f76335cf8e9981b3fdc02b4deb5ec
+  classification: unchanged_since_stage3
+  note: canonical file still byte-identical to the recorded read
+- recorded_path: ../../tmp/hx3-acq/library/technologies/deepseek/README.md
+  canonical_repository_path: library/technologies/deepseek/README.md
+  role: library-readme
+  recorded_sha256: 4fe786113f796ca5297d99d51d7322f92a6fc935b6ab3d6f45411c72b53da9ab
+  current_sha256: 4fe786113f796ca5297d99d51d7322f92a6fc935b6ab3d6f45411c72b53da9ab
+  classification: unchanged_since_stage3
+  note: canonical file still byte-identical to the recorded read
+- recorded_path: ../../tmp/hx3-acq/library/technologies/deepseek/references/operational-notes.md
+  canonical_repository_path: library/technologies/deepseek/references/operational-notes.md
+  role: operational-notes
+  recorded_sha256: ece062fc991ea2e77d51a4108b761a539fa23370ee60f85011c2d5195ac590b2
+  current_sha256: ece062fc991ea2e77d51a4108b761a539fa23370ee60f85011c2d5195ac590b2
+  classification: unchanged_since_stage3
+  note: canonical file still byte-identical to the recorded read
+- recorded_path: ../../tmp/hx3-acq/library/technologies/deepseek/references/README.md
+  canonical_repository_path: library/technologies/deepseek/references/README.md
+  role: references-readme
+  recorded_sha256: 8019ad62177132da4f045893a5d759db6bf05a37d2fa5c5e580af04253aea3fb
+  current_sha256: 8019ad62177132da4f045893a5d759db6bf05a37d2fa5c5e580af04253aea3fb
+  classification: unchanged_since_stage3
+  note: canonical file still byte-identical to the recorded read
+- recorded_path: ../../tmp/hx3-acq/library/technologies/deepseek/source-lock.yaml
+  canonical_repository_path: library/technologies/deepseek/source-lock.yaml
+  role: source-lock
+  recorded_sha256: c390bde86c123dc8e71d04a6f1009429f3ba461032f3426f17da2599a7d4adb3
+  current_sha256: c390bde86c123dc8e71d04a6f1009429f3ba461032f3426f17da2599a7d4adb3
+  classification: unchanged_since_stage3
+  note: canonical file still byte-identical to the recorded read
+- recorded_path: ../../tmp/hx3-acq/library/technologies/deepseek/sources/README.md
+  canonical_repository_path: library/technologies/deepseek/sources/README.md
+  role: sources-readme
+  recorded_sha256: c50c6a8a5e7f73fd073c787f12b0381a37ca48147231730c0661505746d68e24
+  current_sha256: c50c6a8a5e7f73fd073c787f12b0381a37ca48147231730c0661505746d68e24
+  classification: unchanged_since_stage3
+  note: canonical file still byte-identical to the recorded read
+- recorded_path: ../../tmp/hx3-acq/library/technologies/kimi/library.yaml
+  canonical_repository_path: library/technologies/kimi/library.yaml
+  role: library-manifest
+  recorded_sha256: 7e330e62b010911cbd4ba702a0d8103d36ad635dbfedab78c804914a11e5b547
+  current_sha256: 7e330e62b010911cbd4ba702a0d8103d36ad635dbfedab78c804914a11e5b547
+  classification: unchanged_since_stage3
+  note: canonical file still byte-identical to the recorded read
+- recorded_path: ../../tmp/hx3-acq/library/technologies/kimi/README.md
+  canonical_repository_path: library/technologies/kimi/README.md
+  role: library-readme
+  recorded_sha256: 46a9c0bd7c89965fd3fe89407de0336a184b2392cf3b92f098f763ce0cf66e51
+  current_sha256: 46a9c0bd7c89965fd3fe89407de0336a184b2392cf3b92f098f763ce0cf66e51
+  classification: unchanged_since_stage3
+  note: canonical file still byte-identical to the recorded read
+- recorded_path: ../../tmp/hx3-acq/library/technologies/kimi/references/operational-notes.md
+  canonical_repository_path: library/technologies/kimi/references/operational-notes.md
+  role: operational-notes
+  recorded_sha256: dbe03519458a22d7703aeaea200f736342cbd55645ffaf68537aea1386aa366a
+  current_sha256: dbe03519458a22d7703aeaea200f736342cbd55645ffaf68537aea1386aa366a
+  classification: unchanged_since_stage3
+  note: canonical file still byte-identical to the recorded read
+- recorded_path: ../../tmp/hx3-acq/library/technologies/kimi/references/README.md
+  canonical_repository_path: library/technologies/kimi/references/README.md
+  role: references-readme
+  recorded_sha256: ba858a63d00d45e8cc5e4c332cd6f86de0408ff5d9b1b9aa27b93bab2d845a9f
+  current_sha256: ba858a63d00d45e8cc5e4c332cd6f86de0408ff5d9b1b9aa27b93bab2d845a9f
+  classification: unchanged_since_stage3
+  note: canonical file still byte-identical to the recorded read
+- recorded_path: ../../tmp/hx3-acq/library/technologies/kimi/source-lock.yaml
+  canonical_repository_path: library/technologies/kimi/source-lock.yaml
+  role: source-lock
+  recorded_sha256: b9b8df9c9f4a8d5b93d2d0e87d3dfbbfd79adc52440b9c7ddba4a00fcbc436b7
+  current_sha256: b9b8df9c9f4a8d5b93d2d0e87d3dfbbfd79adc52440b9c7ddba4a00fcbc436b7
+  classification: unchanged_since_stage3
+  note: canonical file still byte-identical to the recorded read
+- recorded_path: ../../tmp/hx3-acq/library/technologies/kimi/sources/README.md
+  canonical_repository_path: library/technologies/kimi/sources/README.md
+  role: sources-readme
+  recorded_sha256: 7dee8aa5f9808fe79f7d93cb7d1954f628eab60a5bde0e112676e293f8160980
+  current_sha256: 7dee8aa5f9808fe79f7d93cb7d1954f628eab60a5bde0e112676e293f8160980
+  classification: unchanged_since_stage3
+  note: canonical file still byte-identical to the recorded read
+- recorded_path: ../../tmp/hx3-acq/library/technologies/nvidia-cuda/library.yaml
+  canonical_repository_path: library/technologies/nvidia-cuda/library.yaml
+  role: library-manifest
+  recorded_sha256: 675663bd90086cfb796458af8a9227e202f97e530358a9a69800d1c0b807062d
+  current_sha256: 675663bd90086cfb796458af8a9227e202f97e530358a9a69800d1c0b807062d
+  classification: unchanged_since_stage3
+  note: canonical file still byte-identical to the recorded read
+- recorded_path: ../../tmp/hx3-acq/library/technologies/nvidia-cuda/README.md
+  canonical_repository_path: library/technologies/nvidia-cuda/README.md
+  role: library-readme
+  recorded_sha256: 9a3e52ebcc2a0cce705dd720967c88690b5b1208e3b5a42967be87dc931a173f
+  current_sha256: 9a3e52ebcc2a0cce705dd720967c88690b5b1208e3b5a42967be87dc931a173f
+  classification: unchanged_since_stage3
+  note: canonical file still byte-identical to the recorded read
+- recorded_path: ../../tmp/hx3-acq/library/technologies/nvidia-cuda/references/operational-notes.md
+  canonical_repository_path: library/technologies/nvidia-cuda/references/operational-notes.md
+  role: operational-notes
+  recorded_sha256: eefecaf82172dbdf3fe2efd8cc6b4b20a4ec04f7b1cc10b3c9e296f359b541db
+  current_sha256: eefecaf82172dbdf3fe2efd8cc6b4b20a4ec04f7b1cc10b3c9e296f359b541db
+  classification: unchanged_since_stage3
+  note: canonical file still byte-identical to the recorded read
+- recorded_path: ../../tmp/hx3-acq/library/technologies/nvidia-cuda/references/README.md
+  canonical_repository_path: library/technologies/nvidia-cuda/references/README.md
+  role: references-readme
+  recorded_sha256: f5754076b209333b59f1771fbbc7352067bb0146b503e5f740dce4931980ce72
+  current_sha256: f5754076b209333b59f1771fbbc7352067bb0146b503e5f740dce4931980ce72
+  classification: unchanged_since_stage3
+  note: canonical file still byte-identical to the recorded read
+- recorded_path: ../../tmp/hx3-acq/library/technologies/nvidia-cuda/source-lock.yaml
+  canonical_repository_path: library/technologies/nvidia-cuda/source-lock.yaml
+  role: source-lock
+  recorded_sha256: a5cb6f620a44519ec7191fccf47eca1f1675becbfed7cac27503531f8c2769f5
+  current_sha256: a5cb6f620a44519ec7191fccf47eca1f1675becbfed7cac27503531f8c2769f5
+  classification: unchanged_since_stage3
+  note: canonical file still byte-identical to the recorded read
+- recorded_path: ../../tmp/hx3-acq/library/technologies/nvidia-cuda/sources/README.md
+  canonical_repository_path: library/technologies/nvidia-cuda/sources/README.md
+  role: sources-readme
+  recorded_sha256: 026ad271e1b01591e71843f814b0047728039d93f860875df6536eb8ac4762ee
+  current_sha256: 026ad271e1b01591e71843f814b0047728039d93f860875df6536eb8ac4762ee
+  classification: unchanged_since_stage3
+  note: canonical file still byte-identical to the recorded read
+- recorded_path: ../../tmp/hx3-acq/library/technologies/ollama/library.yaml
+  canonical_repository_path: library/technologies/ollama/library.yaml
+  role: library-manifest
+  recorded_sha256: 2f012808898edcb5b0dcbf9bd9aeadceb6fe51c9a464ceaaa2db012404e1a868
+  current_sha256: 2f012808898edcb5b0dcbf9bd9aeadceb6fe51c9a464ceaaa2db012404e1a868
+  classification: unchanged_since_stage3
+  note: canonical file still byte-identical to the recorded read
+- recorded_path: ../../tmp/hx3-acq/library/technologies/ollama/README.md
+  canonical_repository_path: library/technologies/ollama/README.md
+  role: library-readme
+  recorded_sha256: 189b9f208da02d4d3f0a5d2050208546306431cee27aea0924b8f55acf942de6
+  current_sha256: 189b9f208da02d4d3f0a5d2050208546306431cee27aea0924b8f55acf942de6
+  classification: unchanged_since_stage3
+  note: canonical file still byte-identical to the recorded read
+- recorded_path: ../../tmp/hx3-acq/library/technologies/ollama/references/operational-notes.md
+  canonical_repository_path: library/technologies/ollama/references/operational-notes.md
+  role: operational-notes
+  recorded_sha256: 1e45fb3909a7e3f96251c36c3a0127dbfa05308d021692e275cc102188af8d47
+  current_sha256: 1e45fb3909a7e3f96251c36c3a0127dbfa05308d021692e275cc102188af8d47
+  classification: unchanged_since_stage3
+  note: canonical file still byte-identical to the recorded read
+- recorded_path: ../../tmp/hx3-acq/library/technologies/ollama/references/README.md
+  canonical_repository_path: library/technologies/ollama/references/README.md
+  role: references-readme
+  recorded_sha256: ba3f2294aed26e15dc66cb9dce3dbfc517b3d1d265fc46a8ba14bb5faeb8b4c4
+  current_sha256: ba3f2294aed26e15dc66cb9dce3dbfc517b3d1d265fc46a8ba14bb5faeb8b4c4
+  classification: unchanged_since_stage3
+  note: canonical file still byte-identical to the recorded read
+- recorded_path: ../../tmp/hx3-acq/library/technologies/ollama/source-lock.yaml
+  canonical_repository_path: library/technologies/ollama/source-lock.yaml
+  role: source-lock
+  recorded_sha256: 2c8eafa27c2080d40c9c78e1a8bdac31d3c88522059b9bc4fa4d66c34b219ed5
+  current_sha256: 2c8eafa27c2080d40c9c78e1a8bdac31d3c88522059b9bc4fa4d66c34b219ed5
+  classification: unchanged_since_stage3
+  note: canonical file still byte-identical to the recorded read
+- recorded_path: ../../tmp/hx3-acq/library/technologies/ollama/sources/ollama-docs-gpu-d67ad834.mdx
+  canonical_repository_path: library/technologies/ollama/sources/ollama-docs-gpu-d67ad834.mdx
+  role: retained-artifact
+  recorded_sha256: c0e73ade4fa90a5b1e04d6025fc84d51f962157577604972870a31eaa3718a6c
+  current_sha256: c0e73ade4fa90a5b1e04d6025fc84d51f962157577604972870a31eaa3718a6c
+  classification: unchanged_since_stage3
+  note: canonical file still byte-identical to the recorded read
+- recorded_path: ../../tmp/hx3-acq/library/technologies/ollama/sources/README.md
+  canonical_repository_path: library/technologies/ollama/sources/README.md
+  role: sources-readme
+  recorded_sha256: 5215e46d6e0c58fcaae9e770bd07fd2963a420fb5e9838cb5ccec8911a017f9f
+  current_sha256: 5215e46d6e0c58fcaae9e770bd07fd2963a420fb5e9838cb5ccec8911a017f9f
+  classification: unchanged_since_stage3
+  note: canonical file still byte-identical to the recorded read
+- recorded_path: ../../tmp/hx3-acq/library/technologies/qwen/library.yaml
+  canonical_repository_path: library/technologies/qwen/library.yaml
+  role: library-manifest
+  recorded_sha256: cf7daa0b95a5b73f121d54fc1e5d6aeae85b35eed33978cff765880dc21e38ff
+  current_sha256: cf7daa0b95a5b73f121d54fc1e5d6aeae85b35eed33978cff765880dc21e38ff
+  classification: unchanged_since_stage3
+  note: canonical file still byte-identical to the recorded read
+- recorded_path: ../../tmp/hx3-acq/library/technologies/qwen/README.md
+  canonical_repository_path: library/technologies/qwen/README.md
+  role: library-readme
+  recorded_sha256: 4cb085b937b945ebdf861575ef463d257287f9efba418a3ab5444ec2e59a8856
+  current_sha256: 4cb085b937b945ebdf861575ef463d257287f9efba418a3ab5444ec2e59a8856
+  classification: unchanged_since_stage3
+  note: canonical file still byte-identical to the recorded read
+- recorded_path: ../../tmp/hx3-acq/library/technologies/qwen/references/operational-notes.md
+  canonical_repository_path: library/technologies/qwen/references/operational-notes.md
+  role: operational-notes
+  recorded_sha256: 8a553cdcac2e0bde218fa8ddef0f3c6ad6c19be076ddb54c904bae3d333fe3f0
+  current_sha256: 8a553cdcac2e0bde218fa8ddef0f3c6ad6c19be076ddb54c904bae3d333fe3f0
+  classification: unchanged_since_stage3
+  note: canonical file still byte-identical to the recorded read
+- recorded_path: ../../tmp/hx3-acq/library/technologies/qwen/references/README.md
+  canonical_repository_path: library/technologies/qwen/references/README.md
+  role: references-readme
+  recorded_sha256: ee2b3b2fb11b721d49387da7f6861f35316ecce68bfbc964a0bb1b8ec70cb870
+  current_sha256: ee2b3b2fb11b721d49387da7f6861f35316ecce68bfbc964a0bb1b8ec70cb870
+  classification: unchanged_since_stage3
+  note: canonical file still byte-identical to the recorded read
+- recorded_path: ../../tmp/hx3-acq/library/technologies/qwen/source-lock.yaml
+  canonical_repository_path: library/technologies/qwen/source-lock.yaml
+  role: source-lock
+  recorded_sha256: 0a8739d395600a58078ef74e8b8b8eaad5b55900b92660268ffb44957da4a3fb
+  current_sha256: 0a8739d395600a58078ef74e8b8b8eaad5b55900b92660268ffb44957da4a3fb
+  classification: unchanged_since_stage3
+  note: canonical file still byte-identical to the recorded read
+- recorded_path: ../../tmp/hx3-acq/library/technologies/qwen/sources/qwen3.8-27b-card-1d4bf0f.md
+  canonical_repository_path: library/technologies/qwen/sources/qwen3.8-27b-card-1d4bf0f.md
+  role: retained-artifact
+  recorded_sha256: 57e4bdb258ee1a7d2635c5174ebd4e56abe392505cdb5f8bbb356b0dc4293641
+  current_sha256: 57e4bdb258ee1a7d2635c5174ebd4e56abe392505cdb5f8bbb356b0dc4293641
+  classification: unchanged_since_stage3
+  note: canonical file still byte-identical to the recorded read
+- recorded_path: ../../tmp/hx3-acq/library/technologies/qwen/sources/qwen3.8-readme-2ea10dc.md
+  canonical_repository_path: library/technologies/qwen/sources/qwen3.8-readme-2ea10dc.md
+  role: retained-artifact
+  recorded_sha256: a71ec46607f81d6056336fb0a8431a26a1c7d8db6ac568a0c021c36f1ed3c92e
+  current_sha256: a71ec46607f81d6056336fb0a8431a26a1c7d8db6ac568a0c021c36f1ed3c92e
+  classification: unchanged_since_stage3
+  note: canonical file still byte-identical to the recorded read
+- recorded_path: ../../tmp/hx3-acq/library/technologies/qwen/sources/README.md
+  canonical_repository_path: library/technologies/qwen/sources/README.md
+  role: sources-readme
+  recorded_sha256: fdf97ce74c21f86e997cd56751bd250f52b9aeaf499eefb6ca97f6ca5a6c8a19
+  current_sha256: fdf97ce74c21f86e997cd56751bd250f52b9aeaf499eefb6ca97f6ca5a6c8a19
+  classification: unchanged_since_stage3
+  note: canonical file still byte-identical to the recorded read
+- recorded_path: ../../tmp/hx3-acq/library/technologies/ubuntu-server/library.yaml
+  canonical_repository_path: library/technologies/ubuntu-server/library.yaml
+  role: library-manifest
+  recorded_sha256: 312c5647c8aeb19a8c52c34bb79bcfc8e59924cc3fd0d52e7be2550d9598ceb4
+  current_sha256: 312c5647c8aeb19a8c52c34bb79bcfc8e59924cc3fd0d52e7be2550d9598ceb4
+  classification: unchanged_since_stage3
+  note: canonical file still byte-identical to the recorded read
+- recorded_path: ../../tmp/hx3-acq/library/technologies/ubuntu-server/README.md
+  canonical_repository_path: library/technologies/ubuntu-server/README.md
+  role: library-readme
+  recorded_sha256: bac9e3f05bd7944abd05f520bea5a4520909bd9ad4d52cdf75df7f96134ac611
+  current_sha256: bac9e3f05bd7944abd05f520bea5a4520909bd9ad4d52cdf75df7f96134ac611
+  classification: unchanged_since_stage3
+  note: canonical file still byte-identical to the recorded read
+- recorded_path: ../../tmp/hx3-acq/library/technologies/ubuntu-server/references/operational-notes.md
+  canonical_repository_path: library/technologies/ubuntu-server/references/operational-notes.md
+  role: operational-notes
+  recorded_sha256: 1cd37564b3b8c120ff0f5a17d5dc8f568a236bde8bd83ac2515db7927d6b0fd8
+  current_sha256: 1cd37564b3b8c120ff0f5a17d5dc8f568a236bde8bd83ac2515db7927d6b0fd8
+  classification: unchanged_since_stage3
+  note: canonical file still byte-identical to the recorded read
+- recorded_path: ../../tmp/hx3-acq/library/technologies/ubuntu-server/references/README.md
+  canonical_repository_path: library/technologies/ubuntu-server/references/README.md
+  role: references-readme
+  recorded_sha256: 7f790d53068077e84969838a30631dc97ec5ab2393271731128089572b0773f0
+  current_sha256: 7f790d53068077e84969838a30631dc97ec5ab2393271731128089572b0773f0
+  classification: unchanged_since_stage3
+  note: canonical file still byte-identical to the recorded read
+- recorded_path: ../../tmp/hx3-acq/library/technologies/ubuntu-server/source-lock.yaml
+  canonical_repository_path: library/technologies/ubuntu-server/source-lock.yaml
+  role: source-lock
+  recorded_sha256: b0ccc6726b63834d49b29648b17a9b8f285f2a8a293ecf96d795a33fc25a3bd5
+  current_sha256: b0ccc6726b63834d49b29648b17a9b8f285f2a8a293ecf96d795a33fc25a3bd5
+  classification: unchanged_since_stage3
+  note: canonical file still byte-identical to the recorded read
+- recorded_path: ../../tmp/hx3-acq/library/technologies/ubuntu-server/sources/README.md
+  canonical_repository_path: library/technologies/ubuntu-server/sources/README.md
+  role: sources-readme
+  recorded_sha256: 43a574bf2d5197ecc0d101a7867804b3e77fdab9aa9a7e8bfe9d2dca5d735d5a
+  current_sha256: 43a574bf2d5197ecc0d101a7867804b3e77fdab9aa9a7e8bfe9d2dca5d735d5a
+  classification: unchanged_since_stage3
+  note: canonical file still byte-identical to the recorded read

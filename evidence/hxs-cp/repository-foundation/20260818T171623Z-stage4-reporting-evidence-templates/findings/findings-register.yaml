@@ -1,0 +1,117 @@
+schema: hx-findings-register@1
+recorded_utc: '2026-08-18T17:26:34Z'
+context:
+  stage: Stage 4 post-execution finding resolution
+  attempt_id: 20260818T171623Z-stage4-reporting-evidence-templates
+  operational_baseline: 5d16c0885300b28d0272310b5e605d43ddc9eea5
+  repository_mutation_by_this_activity: none - all resolution work is external
+findings:
+- id: D1
+  title: C08 external mode normalization not performed
+  status: RESOLVED
+  action: chmod 0600 applied to the three external Stage 3 session-capture files
+  evidence:
+    pre_modes: 0664 x3
+    post_modes: 0600 x3
+    directory_mode: '0700'
+    digests_unchanged: true
+    digests:
+    - 6549235e19e0f28ca17831d5f3e5146f4f6cb02ab0d317324d2129818e5d096c
+    - 158b5519a79e6e40c47ae929f87a6c1de9e290b82aa6c147731a5ac17c51a7bb
+    - 418a5c17f33c70e99b0cc0a07fce69191489cfedc94164bfa903785777c5bd4b
+  note: The implementer reported this transition but applied it to the imported destination copies rather than the
+    external sources the contract named. Destinations were already 0600; sources are now 0600 too. No repository effect;
+    no re-import required.
+  residual_risk: none
+- id: F1
+  title: Stage 3 receipt records transient /tmp staging paths
+  status: RESOLVED BY ADDENDUM - source artifact deliberately unmodified
+  action: Additive external addendum supplying recorded-path -> canonical-path mapping with digest classification
+  artifact:
+    path: /home/hxsa/.local/state/hx-ai-platform/findings/F1-receipt-path-addendum.yaml
+    sha256: 348079650b6861f4bc5453096a12b089d1b65c4c9869cf4a86f96a5ed2fa9ae1
+  evidence:
+    entries: 57
+    unchanged_since_stage3: 53
+    superseded_by_authorized_amendment: 4
+    unexplained_mismatches: 0
+    receipt_byte_digest_unchanged: 7eddc6ec8df8cfa0901623a5b178f9f640808d119fde1e29e1cf653df3094e7c
+  critical_carried_requirement: Naive re-verification against working-tree HEAD reports 4 FALSE failures - the four
+    schemas changed under the authorized amendment. Any validator must verify receipt digests against the attempt's
+    own baseline commit, or consult schema-supersession.yaml, before declaring a mismatch. CARRY TO STAGE 5.
+  residual_risk: low - historical path strings remain unhelpful by design; mapping now retained
+- id: F3
+  title: unrecognized_model warnings on Claude Code auxiliary query paths
+  status: ADVANCED - reclassified; root cause NOT claimed
+  observations:
+  - provider: kimi
+    model: kimi-k3
+    query_source: generate_session_title
+    primary_inference: succeeded
+  - provider: kimi
+    model: kimi-k3[1m]
+    query_source: title generation
+    outcome: same warning class; request timed out
+  - provider: deepseek
+    model: deepseek-v4-flash
+    query_source: generate_session_title
+    primary_inference: succeeded
+  - provider: deepseek
+    model: deepseek-v4-pro[1m]
+    query_source: sdk
+    primary_inference: succeeded
+  reclassification: Documented-unsupported configuration rather than an unexplained defect. Anthropic's LLM gateway
+    documentation states it 'doesn't support routing Claude Code to non-Claude models through any gateway.' The warning
+    is emitted by Claude Code itself (prefix 'claude-code:'), not by the provider endpoint, and is confined to auxiliary
+    paths across 4 observations and 2 independent providers while primary inference succeeds.
+  conclusion_supported_by_evidence: HX must treat auxiliary-path model rejection as an EXPECTED condition to tolerate,
+    not a defect awaiting an upstream fix. No upstream fix should be expected.
+  root_cause: NOT CONFIRMED - requires the separately authorized controlled structured-output probe
+  mitigations_already_carried:
+  - deterministic --name usage so session identity does not depend on a model-generated title
+  - separate stdout/stderr capture so auxiliary warnings never contaminate structured output
+  blocked_on: owner authorization for the controlled probe
+  residual_risk: low - non-fatal in all four observations; mitigations already in relay acceptance criteria
+- id: F4
+  title: Permanent deterministic validator is a Stage 5 responsibility
+  status: NOT RESOLVABLE NOW - correctly scheduled, recorded externally
+  reason: Adding a backlog entry would create a 64th repository file and break the Stage 4 path closure (C03) that
+    the completed acceptance evidence depends on. Creating tests/ is prohibited Stage 5 work.
+  requirements_to_carry_to_stage5:
+  - semantic catalog-membership validation for reviewed_libraries (JSON Schema cannot express it)
+  - mandatory baseline-library set as repository policy, not artifact-class schema constants
+  - receipt-path shape check (F1 forward correction)
+  - receipt digest verification against the attempt's baseline commit, not HEAD (F1 carried requirement)
+  - the amendment's transient harness is evidence only and must not be invoked as repository tooling
+  recommended_action: record these in governance/backlog.md during Stage 5, not before
+  residual_risk: none while Stage 5 remains unauthorized
+- id: F5
+  title: Independent Tessa validation pending
+  status: NOT RESOLVABLE BY ANY IMPLEMENTER - structural, by design
+  reason: HX-SD-005 and the operating model forbid an implementer validating its own work. No action I take can close
+    this finding; claiming otherwise would itself be a governance failure.
+  preconditions_now_satisfied:
+  - governance/reports/agent-runs/tessa-independent-validation/ exists (created this stage)
+  - governance/policy/tessa-independent-validation-methodology.md exists
+  - library/ foundation exists with a stage-agnostic receipt schema
+  - evidence plane exists with an assigned attempt destination
+  - report index exists with all five attempts recorded
+  - 'Kimi provider repaired and verified: single well-formed token, Moonshot endpoint'
+  remaining_blocker: Tessa mission precondition 3 - the owner must name an exact frozen commit. Stage 4 output is
+    uncommitted (4 porcelain entries), so no commit exists to validate.
+  unblocking_sequence:
+  - owner authorizes the Stage 4 checkpoint commit
+  - owner names that commit as the Tessa validation target
+  - Tessa runs in a separate Kimi session with a fresh receipt and no implementation write authority
+  residual_risk: HIGH until performed - nothing in stages 1-4 has been independently validated
+summary:
+  resolved:
+  - D1
+  - F1
+  advanced:
+  - F3
+  not_resolvable_now:
+  - F4
+  - F5
+  repository_mutation: none
+  external_mutation: 3 file modes; 2 new external findings artifacts

@@ -1,0 +1,38 @@
+schema: execution-state-absence-observation@1
+recording_attempt: 20260819T153922Z-stage6-local-closure
+recording_actor: hx-bootstrap-implementer (Stage 6, contract 1.3.0, provider route Kimi K3)
+observation_timestamp_utc: '2026-08-19T18:21:20Z'
+method: read-only filesystem inspection (ls -la / ls -lad); no filesystem mutation; no execution-state artifact created, modified,
+  or deleted
+inspected_paths:
+- path: /home/hxsa/.local/state/hx-ai-platform/executions/20260819T005412Z-stage5b-github-control-plane
+  role: canonical Stage 5B attempt external execution-state path
+  directory_exists: false
+  contained_files: 0
+  execution_state_files: 0
+  invocation_captures: 0
+- path: /home/hxsa/.local/state/hx-ai-platform/executions/20260819T001414Z-stage5b-github-control-plane
+  role: superseded Stage 5B contract 1.2.0 attempt external execution-state directory
+  directory_exists: true
+  contained_files: 0
+  execution_state_files: 0
+  invocation_captures: 0
+- path: /home/hxsa/.local/state/hx-ai-platform/session-capture/20260819T005412Z-stage5b-github-control-plane
+  role: canonical Stage 5B attempt external session-capture path
+  directory_exists: false
+  contained_files: 0
+  execution_state_files: 0
+  invocation_captures: 0
+directory_existence:
+  canonical_attempt_execution_state_directory: false
+  superseded_attempt_execution_state_directory: true
+  canonical_attempt_session_capture_directory: false
+zero_contained_files: true
+zero_execution_state_file: true
+zero_canonical_invocation_captures: true
+result: NO EXECUTION EVIDENCE OBSERVED
+supporting_filesystem_evidence:
+  path: evidence/hxs-cp/repository-foundation/20260819T005412Z-stage5b-github-control-plane/execution-state-absence-observation-listing.txt
+  sha256: 5bfcee3f80091779b36d05adb05d43c9ba8c3bc4fff78ce1dfaedce718f998be
+rule: The absence-observation artifact is the evidence. The empty directory itself is not a Git artifact and is not imported.
+  No artifact may claim that Git preserves or imports the empty execution-state directory.
