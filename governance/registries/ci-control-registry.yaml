@@ -14,38 +14,91 @@ repository:
   identity: HX-Ai-Platform
   identity_family: Hana-X agentic AI engineering infrastructure
   control_plane_host: hxs-cp
-  visibility: public - VERIFIED by direct read-only GitHub observation (see visibility_conformance)
+  visibility: private - VERIFIED by direct read-only GitHub observation (see visibility_conformance)
   visibility_conformance:
     desired_visibility: private
-    observed_visibility: public
-    conformance_status: NONCONFORMING
-    public_oss_profile_status: CONFLICT - REPOSITORY MUST BECOME PRIVATE
-    verification_status: VERIFIED NONCONFORMING
+    observed_visibility: private
+    conformance_status: CONFORMING
+    public_oss_profile_status: NOT APPLICABLE - no conflict; the repository is private
+    verification_status: VERIFIED CONFORMING
     publication_permitted: false
+    resolution_note: >-
+      RESOLVED 2026-08-20. The D-9 conflict is closed. The repository was made
+      private by the owner before the validated foundation was published, so no
+      evidence, host fact, or execution record entered public Git history at any
+      point. publication_permitted remains false: private is the approved
+      profile, not a staging state on the way to publication.
     decision_reference: >-
-      Owner decision D-9 (2026-08-19). The approved desired profile remains
-      Internal/Private (D-2); Public / OSS remains NOT APPLICABLE on purpose
-      grounds below. The public repository is an implementation-state conflict,
-      not a change in owner intent. Changing visibility is an owner act recorded
-      under HX-BL-STAGE5B-VISIBILITY.
+      Owner decision D-9 (2026-08-19) recorded the public repository as an
+      implementation-state conflict rather than a change of intent. The approved
+      desired profile is Internal/Private (D-2). That desired state is now the
+      observed state.
     observation_source: >-
-      Read-only gh api GET repos/Hana-X-AI/HX-Ai-Platform (visibility, private
-      fields); zero mutation; no credential value handled
-    observation_utc: '2026-08-19T02:05:04Z'
-    prior_observation_utc: >-
-      2026-08-19T01:30:50Z (Stage 5B safe-stop evidence
-      github-readonly-observations.json, attempt
-      20260819T005412Z-stage5b-github-control-plane)
-    observation_evidence: evidence/hxs-cp/repository-foundation/20260819T020910Z-stage5b-deferred-checkpoint/github-visibility-token-observation.json
-    backlog_item: HX-BL-STAGE5B-VISIBILITY
+      Read-only gh api GET repos/Hana-X-AI/HX-Ai-Platform (visibility, private,
+      forks_count, is_template) and GET orgs/Hana-X-AI (plan); zero mutation; no
+      credential value handled
+    observation_utc: '2026-08-20T14:40:00Z'
+    prior_observation_utc: '2026-08-19T02:05:04Z'
+    observation_evidence: >-
+      /home/hxsa/.local/state/hx-ai-platform/stage5b-observations/20260820-remote-observation.json
+      (external state plane; the repository holds no copy, per the
+      externalization rule)
+    supporting_observations:
+      forks_count: 0
+      is_template: false
+      note: >-
+        Zero forks existed while the repository was public, so no fork carries
+        the previously public tree.
+    backlog_item: HX-BL-STAGE5B-VISIBILITY - CLOSED 2026-08-20
+  plan:
+    observed: team
+    filled_seats: 1
+    prior_observed: free
+    changed_utc: '2026-08-20'
+    why_it_matters: >-
+      Branch protection and rulesets are unavailable for private repositories on
+      the free plan. The D-5 control design requires a branch-protection gate, so
+      the free plan made the design unimplementable while private. The Team plan
+      removes that constraint. Recorded because a control design that the plan
+      cannot honour must be visible as such, never as a pending task.
   default_branch: main
   protected_branches:
     - name: main
-      pull_request_required: NOT VERIFIED - Stage 5B
-      linear_history: NOT VERIFIED - Stage 5B
-      force_push_blocked: NOT VERIFIED - Stage 5B
-      deletion_blocked: NOT VERIFIED - Stage 5B
-      required_reviews: NOT VERIFIED - Stage 5B
+      protection_applied_utc: '2026-08-20T14:45:00Z'
+      verification_method: >-
+        Applied by PUT and then read back by GET
+        repos/Hana-X-AI/HX-Ai-Platform/branches/main/protection. Every value
+        below is the value GitHub returned, not the value requested.
+      force_push_blocked: VERIFIED true
+      deletion_blocked: VERIFIED true
+      linear_history: VERIFIED true
+      conversation_resolution_required: VERIFIED true
+      enforce_admins: VERIFIED false
+      enforce_admins_rationale: >-
+        Deliberately false. The organization has one seat. Enforcing admin
+        restrictions on a single-owner organization removes the only path to
+        recover the branch if a control is misconfigured. This is a disclosed
+        weakening and it is revisited when a second maintainer exists.
+      pull_request_required: NOT SET - deliberately deferred
+      required_reviews: NOT SET - deliberately deferred
+      required_reviews_rationale: >-
+        The organization has one seat. GitHub does not accept a self-approval,
+        so requiring reviews on a single-owner organization would block every
+        merge with no compliant path forward. Deferred until a second
+        maintainer exists, and recorded here rather than left silently unset.
+      required_status_checks: NOT SET - blocked by an unverified CI pipeline
+      required_status_checks_rationale: >-
+        The D-5 design proposes hx-aggregate-gate as the one required check.
+        It cannot be required yet, because the pipeline has never produced a
+        check run. Requiring a check that cannot be produced would make main
+        unmergeable, including for the change that fixes the pipeline. This is
+        recorded as a sequencing constraint, not as an accepted gap: the gate
+        becomes required as soon as CI is observed to run.
+      what_this_protects: >-
+        The controls that ARE set defend against destruction of history: no
+        force push, no branch deletion, no non-linear history. Those were the
+        live risks to a branch that holds the only published copy of the
+        validated foundation.
 
 applicability_profiles:
   selected:
@@ -78,8 +131,11 @@ registered_checks:
     permission_summary: 'contents: read (workflow default; no elevated job scope)'
     control_owner: Jarvis Richardson
     exception_reference: none
-    last_verified: NOT VERIFIED - Stage 5B
-    verification_status: NOT VERIFIED - Stage 5B
+    last_verified: '2026-08-20T14:03:38Z - observed, did not produce a check run'
+    verification_status: >-
+      NOT VERIFIED - the workflow run failed at startup before any job began.
+      This is an observed failure, not an unobserved control. See
+      ci_pipeline_status below.
     required_in_branch_protection: false
   - name: hx-secret-scan
     expected_source: first-party GitHub Actions
@@ -92,8 +148,11 @@ registered_checks:
     permission_summary: 'contents: read (workflow default; no elevated job scope)'
     control_owner: Jarvis Richardson
     exception_reference: none
-    last_verified: NOT VERIFIED - Stage 5B
-    verification_status: NOT VERIFIED - Stage 5B
+    last_verified: '2026-08-20T14:03:38Z - observed, did not produce a check run'
+    verification_status: >-
+      NOT VERIFIED - the workflow run failed at startup before any job began.
+      This is an observed failure, not an unobserved control. See
+      ci_pipeline_status below.
     required_in_branch_protection: false
   - name: hx-test-suite
     expected_source: first-party GitHub Actions
@@ -106,8 +165,11 @@ registered_checks:
     permission_summary: 'contents: read (workflow default; no elevated job scope)'
     control_owner: Jarvis Richardson
     exception_reference: none
-    last_verified: NOT VERIFIED - Stage 5B
-    verification_status: NOT VERIFIED - Stage 5B
+    last_verified: '2026-08-20T14:03:38Z - observed, did not produce a check run'
+    verification_status: >-
+      NOT VERIFIED - the workflow run failed at startup before any job began.
+      This is an observed failure, not an unobserved control. See
+      ci_pipeline_status below.
     required_in_branch_protection: false
   - name: hx-aggregate-gate
     expected_source: first-party GitHub Actions
@@ -120,8 +182,11 @@ registered_checks:
     permission_summary: 'contents: read (workflow default; no elevated job scope)'
     control_owner: Jarvis Richardson
     exception_reference: none
-    last_verified: NOT VERIFIED - Stage 5B
-    verification_status: NOT VERIFIED - Stage 5B
+    last_verified: '2026-08-20T14:03:38Z - observed, did not produce a check run'
+    verification_status: >-
+      NOT VERIFIED - the workflow run failed at startup before any job began.
+      This is an observed failure, not an unobserved control. See
+      ci_pipeline_status below.
     required_in_branch_protection: true
     run_condition: 'if: always()'
     expected_subordinates:
@@ -139,6 +204,45 @@ registered_checks:
       Only via an explicit, tested applicability condition. None is declared for
       this repository: all three subordinates are mandatory on every trigger
       class, so any skip fails the gate.
+
+# ---------------------------------------------------------------------------
+# CI PIPELINE STATUS - observed 2026-08-20, Stage 5B
+# ---------------------------------------------------------------------------
+ci_pipeline_status:
+  observed_utc: '2026-08-20T14:03:38Z'
+  trigger: push to main of the validated foundation commit
+  run_conclusion: startup_failure
+  jobs_started: 0
+  check_runs_produced: 0
+  workflow_registration: >-
+    VERIFIED present. GitHub holds .github/workflows/ci.yml as workflow id
+    338657225, name hx-ci, state active. The file was parsed and accepted.
+  failure_locus: >-
+    Run creation, not file parse. GitHub attached the failure to a synthetic
+    workflow entry with path "BuildFailed" and an empty name, distinct from the
+    registered hx-ci workflow, and the run cannot be retried.
+  file_examined: >-
+    The workflow file was examined independently and found structurally sound:
+    valid YAML, four jobs, every job carrying runs-on and timeout-minutes, the
+    aggregate gate carrying needs and if always(), every action pinned to a full
+    commit SHA and GitHub-owned, no tabs, no CRLF, no BOM, trailing newline
+    present. No defect was found in it.
+  leading_hypothesis: >-
+    At the time of the push the organization was on the free plan with a private
+    repository. Actions entitlement for private repositories differs on that
+    plan. The organization moved to Team on 2026-08-20 after the failure. This
+    is a hypothesis, not a finding: it is recorded as unproven and it must be
+    tested, not assumed.
+  why_not_yet_retested: >-
+    A startup_failure cannot be retried, and the workflow declares no
+    workflow_dispatch trigger, so no new run can be raised without a new commit
+    to main. Adding workflow_dispatch is proposed as its own bounded change so
+    that CI can be verified on demand rather than only when someone pushes.
+  consequence_recorded: >-
+    Until a check run is observed, hx-aggregate-gate cannot be made a required
+    status check. The D-5 control design is therefore DEFINED but NOT ENFORCED.
+    This registry states that plainly rather than describing the pipeline as if
+    it works.
 
 third_party_review:
   provider: CodeRabbit
