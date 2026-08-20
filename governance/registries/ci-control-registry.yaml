@@ -86,14 +86,19 @@ repository:
         so requiring reviews on a single-owner organization would block every
         merge with no compliant path forward. Deferred until a second
         maintainer exists, and recorded here rather than left silently unset.
-      required_status_checks: NOT SET - blocked by an unverified CI pipeline
-      required_status_checks_rationale: >-
-        The D-5 design proposes hx-aggregate-gate as the one required check.
-        It cannot be required yet, because the pipeline has never produced a
-        check run. Requiring a check that cannot be produced would make main
-        unmergeable, including for the change that fixes the pipeline. This is
-        recorded as a sequencing constraint, not as an accepted gap: the gate
-        becomes required as soon as CI is observed to run.
+      required_status_checks: VERIFIED - hx-aggregate-gate
+      required_status_checks_detail:
+        contexts: [hx-aggregate-gate]
+        strict_up_to_date_required: true
+        applied_utc: '2026-08-20T15:14:00Z'
+        verification_method: >-
+          Applied by PUT and read back by GET. The value recorded is the value
+          GitHub returned.
+        sequencing_note: >-
+          Deliberately applied only after a green run existed. Requiring a check
+          the pipeline could not produce would have made main unmergeable,
+          including for the two changes that fixed the pipeline. The gate was
+          made required in the same hour the pipeline first passed, not before.
       what_this_protects: >-
         The controls that ARE set defend against destruction of history: no
         force push, no branch deletion, no non-linear history. Those were the
@@ -131,11 +136,11 @@ registered_checks:
     permission_summary: 'contents: read (workflow default; no elevated job scope)'
     control_owner: Jarvis Richardson
     exception_reference: none
-    last_verified: '2026-08-20T14:03:38Z - observed, did not produce a check run'
+    last_verified: '2026-08-20T15:12:00Z'
     verification_status: >-
-      NOT VERIFIED - the workflow run failed at startup before any job began.
-      This is an observed failure, not an unobserved control. See
-      ci_pipeline_status below.
+      VERIFIED by direct observation of run 32385142000-class execution on
+      commit 7ff2675: the job started, completed, and produced a check run with
+      conclusion success. See ci_pipeline_status.
     required_in_branch_protection: false
   - name: hx-secret-scan
     expected_source: first-party GitHub Actions
@@ -148,11 +153,11 @@ registered_checks:
     permission_summary: 'contents: read (workflow default; no elevated job scope)'
     control_owner: Jarvis Richardson
     exception_reference: none
-    last_verified: '2026-08-20T14:03:38Z - observed, did not produce a check run'
+    last_verified: '2026-08-20T15:12:00Z'
     verification_status: >-
-      NOT VERIFIED - the workflow run failed at startup before any job began.
-      This is an observed failure, not an unobserved control. See
-      ci_pipeline_status below.
+      VERIFIED by direct observation of run 32385142000-class execution on
+      commit 7ff2675: the job started, completed, and produced a check run with
+      conclusion success. See ci_pipeline_status.
     required_in_branch_protection: false
   - name: hx-test-suite
     expected_source: first-party GitHub Actions
@@ -165,11 +170,11 @@ registered_checks:
     permission_summary: 'contents: read (workflow default; no elevated job scope)'
     control_owner: Jarvis Richardson
     exception_reference: none
-    last_verified: '2026-08-20T14:03:38Z - observed, did not produce a check run'
+    last_verified: '2026-08-20T15:12:00Z'
     verification_status: >-
-      NOT VERIFIED - the workflow run failed at startup before any job began.
-      This is an observed failure, not an unobserved control. See
-      ci_pipeline_status below.
+      VERIFIED by direct observation of run 32385142000-class execution on
+      commit 7ff2675: the job started, completed, and produced a check run with
+      conclusion success. See ci_pipeline_status.
     required_in_branch_protection: false
   - name: hx-aggregate-gate
     expected_source: first-party GitHub Actions
@@ -182,11 +187,11 @@ registered_checks:
     permission_summary: 'contents: read (workflow default; no elevated job scope)'
     control_owner: Jarvis Richardson
     exception_reference: none
-    last_verified: '2026-08-20T14:03:38Z - observed, did not produce a check run'
+    last_verified: '2026-08-20T15:12:00Z'
     verification_status: >-
-      NOT VERIFIED - the workflow run failed at startup before any job began.
-      This is an observed failure, not an unobserved control. See
-      ci_pipeline_status below.
+      VERIFIED by direct observation of run 32385142000-class execution on
+      commit 7ff2675: the job started, completed, and produced a check run with
+      conclusion success. See ci_pipeline_status.
     required_in_branch_protection: true
     run_condition: 'if: always()'
     expected_subordinates:
@@ -298,12 +303,26 @@ ci_pipeline_status:
       separates them. Two controls in this registry were defined, described, and
       registered while being unexecutable; neither could be discovered until CI
       actually ran.
-  consequence_recorded: >-
-    hx-aggregate-gate remains DEFINED but NOT ENFORCED until a green run is
-    observed. Four check runs now exist, so the prerequisite for making it a
-    required status check is satisfied; the remaining condition is a passing
-    run. This registry states that plainly rather than describing the pipeline
-    as if it works.
+  first_green_run:
+    head_sha: 7ff26759
+    observed_utc: '2026-08-20T15:12:00Z'
+    jobs: 4
+    conclusions: [success, success, success, success]
+    note: >-
+      The first time in this repository's history that the complete registered
+      control set has been observed to execute and pass.
+  consequence_discharged: >-
+    hx-aggregate-gate is now DEFINED and ENFORCED. It is a required status check
+    on main with strict up-to-date enforcement, applied after the first green
+    run and read back from GitHub. The D-5 control design is implemented, not
+    merely described.
+  what_it_took: >-
+    Three conditions had to hold at once and none of them was visible until CI
+    actually ran: an organization plan that permits Actions and branch
+    protection on a private repository; a checkout carrying enough history for
+    the receipts gate to resolve its baselines; and an invocation that the check
+    modules can actually be imported under. Two of the three were latent defects
+    in controls that were already registered, described, and believed to work.
 
 third_party_review:
   provider: CodeRabbit
