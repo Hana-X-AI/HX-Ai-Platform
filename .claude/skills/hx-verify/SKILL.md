@@ -79,7 +79,7 @@ The gates were written by `hx-plan` before the work began and reviewed with the
 plan. Run them:
 
 ```
-python3 tests/repository/gate-check.py /home/hxsa/.local/state/hx-ai-platform/gates/<attempt-id>/GATES.md
+python3 tests/repository/gate-check.py ${XDG_STATE_HOME:-$HOME/.local/state}/<project-id>/gates/<attempt-id>/GATES.md
 ```
 
 **Do not edit a gate to make it pass.** If a gate is wrong, that is a finding

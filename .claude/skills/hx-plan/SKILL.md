@@ -53,8 +53,13 @@ Record the tier and one sentence of justification.
 **Rule zero. Gates before work.** Not in your head, not in prose, in a file:
 
 ```
-/home/hxsa/.local/state/hx-ai-platform/gates/<attempt-id>/GATES.md
+${XDG_STATE_HOME:-$HOME/.local/state}/<project-id>/gates/<attempt-id>/GATES.md
 ```
+
+The gates root is derived, not hardcoded: `<project-id>` is `project.id` from
+`project.yaml`. A literal path baked into a skill is an operator's home
+directory and a single project's name, and it silently becomes wrong for
+everyone else.
 
 The ledger lives in the **external state plane**, never in the attempt
 directory. The attempt directory is immutable and its reports are append-only;
