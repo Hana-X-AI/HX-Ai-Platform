@@ -13,7 +13,14 @@ governance/reports/agent-runs/<agent-id>/<attempt-id>/
 
 - Attempt id format: `<yyyymmddTHHMMSSZ>-<task-slug>`.
 - Each attempt directory contains `report.md` and `manifest.yaml`, plus
-  `library-read-receipt.yaml` where the task's Library Read Gate completed.
+  `library-read-receipt.yaml` where the task's Library Read Gate completed,
+  `plan.md` where the task was planned through `hx-plan`, and a frozen copy of
+  `GATES.md` where the plan declared acceptance gates.
+- The gates ledger is **mutable while work proceeds** and lives outside this
+  plane, in the external state plane. `hx-verify` freezes a copy in here at the
+  end and records its digest in `manifest.yaml`. Nothing in an attempt directory
+  rewrites itself; that is what makes the word *immutable* above true rather
+  than aspirational.
 - Reports are append-only after handoff; corrections require a new attempt or
   a clearly linked amendment.
 - Every task — PASS, FAIL, BLOCKED, or STOPPED — creates exactly one attempt

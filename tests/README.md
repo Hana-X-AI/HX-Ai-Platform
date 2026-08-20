@@ -1,15 +1,41 @@
 # tests/ — Deterministic Repository Validation (Stage 5)
 
-The Foundation Stage 5 CI/CD implementation plane (HX-SD-CI-001 v2.4
-Part 3.2). This plane contains the first-party deterministic validator, its
-thirteen checks, the gate unit tests, and the positive/negative fixtures that
-prove each gate fails closed.
+The first-party CI/CD implementation plane (HX-SD-CI-001 v2.4 Part 3.2). This
+plane contains the deterministic validator and its thirteen checks, the gate
+unit tests, the positive and negative fixtures that prove each check fails
+closed, and the acceptance-gate checker.
+
+Three surfaces, and they are not interchangeable:
+
+| Surface | What it is | Independent of the task? |
+|---|---|---|
+| `validate.sh` — 13 checks | repository invariants, authored separately, CI-enforced | **yes** |
+| `test_checks.py` — the unit suite | proves each check fails closed on a known-bad input | **yes** |
+| `gate-check.py` — acceptance gates | runs the CHECK commands a task declared in its plan | **no** — the implementer specifies them |
+
+The third looks like the first two and is not. `validate.sh` says something
+about the repository; a gate ledger says only that an implementer's own stated
+check ran and matched. Never report a gate count as though it were validation.
 
 ## Entry point
 
 ```bash
-bash tests/repository/validate.sh
+bash tests/repository/validate.sh          # the thirteen checks
+python3 tests/repository/test_checks.py    # the unit suite
 ```
+
+Acceptance gates for a specific task are run separately, against the ledger that
+task's plan declared:
+
+```bash
+python3 tests/repository/gate-check.py <path to GATES.md>
+```
+
+The working ledger lives in the external state plane under
+`~/.local/state/hx-ai-platform/gates/<attempt-id>/`, never in the attempt
+directory — an attempt directory is immutable, and the checker rewrites the
+ledger on every run. `hx-verify` freezes a copy into the attempt directory at
+the end and pins its digest in the manifest.
 
 On success the final line is exactly:
 
