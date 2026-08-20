@@ -1,7 +1,7 @@
 # tests/ — Deterministic Repository Validation (Stage 5)
 
 The first-party CI/CD implementation plane (HX-SD-CI-001 v2.4 Part 3.2). This
-plane contains the deterministic validator and its thirteen checks, the gate
+plane contains the deterministic validator and its fourteen checks, the gate
 unit tests, the positive and negative fixtures that prove each check fails
 closed, and the acceptance-gate checker.
 
@@ -9,7 +9,7 @@ Three surfaces, and they are not interchangeable:
 
 | Surface | What it is | Independent of the task? |
 |---|---|---|
-| `validate.sh` — 13 checks | repository invariants, authored separately, CI-enforced | **yes** |
+| `validate.sh` — 14 checks | repository invariants, authored separately, CI-enforced | **yes** |
 | `test_checks.py` — the unit suite | proves each check fails closed on a known-bad input | **yes** |
 | `gate-check.py` — acceptance gates | runs the CHECK commands a task declared in its plan | **no** — the implementer specifies them |
 
@@ -20,7 +20,7 @@ check ran and matched. Never report a gate count as though it were validation.
 ## Entry point
 
 ```bash
-bash tests/repository/validate.sh          # the thirteen checks
+bash tests/repository/validate.sh          # the fourteen checks
 python3 tests/repository/test_checks.py    # the unit suite
 ```
 
@@ -48,7 +48,7 @@ code is non-zero. No check is ever silently skipped: each check smoke-asserts
 its runtime inputs first and fails closed if they are absent, empty, or
 unparseable (HX-SD-CI-001 v2.4 S8.5).
 
-## The thirteen checks
+## The fourteen checks
 
 `tests/repository/checks/`:
 

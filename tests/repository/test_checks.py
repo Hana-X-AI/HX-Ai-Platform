@@ -20,7 +20,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspa
 from tests.repository.lib import common
 from tests.repository.checks import (
     agent_contracts, baseline_libraries, catalog_membership, coderabbit_config,
-    control_registry, evidence_paths, markup, receipts, report_index, schemas,
+    control_registry, evidence_paths, gates, markup, receipts, report_index, schemas,
     secrets, structure, workflows,
 )
 
@@ -235,13 +235,22 @@ def test_smoke_assertions():
 
 
 # ------------------------------------------------------- acceptance gates
-def _gate_check(body, tmpdir):
-    """Run gate-check.py over a gates file and return (exit_code, output)."""
+GATE_PROVENANCE = ("Authored-UTC: 2026-08-20T00:00:00Z\n"
+                   "Authored-Against: 0000000000000000000000000000000000000000\n\n")
+
+
+def _gate_check(body, tmpdir, provenance=True):
+    """Run gate-check.py over a gates file and return (exit_code, output).
+
+    A provenance header is prepended unless a case is specifically testing its
+    absence: gate-check.py refuses a ledger that does not declare when it was
+    written and against which commit.
+    """
     import importlib.util
     gp = os.path.join(os.path.dirname(os.path.abspath(__file__)), "gate-check.py")
     f = os.path.join(tmpdir, "GATES.md")
     with open(f, "w", encoding="utf-8") as fh:
-        fh.write(body)
+        fh.write((GATE_PROVENANCE if provenance else "") + body)
     r = subprocess.run([sys.executable, gp, f, "--cwd", tmpdir],
                        capture_output=True, text=True)
     return r.returncode, r.stdout + r.stderr
@@ -257,6 +266,17 @@ def test_gate_check():
     """
     ok = True
     with tempfile.TemporaryDirectory() as d:
+
+        # A ledger that does not say when it was written, or against what, is
+        # refused. Independent validation found the ordering claim was
+        # unfalsifiable from the record; this is the mechanism that answers it.
+        code, out = _gate_check(
+            "- [ ] G1: a gate in a ledger with no provenance\n"
+            "  CHECK: true\n"
+            "  EXPECT: \n"
+            "  EVIDENCE: pending\n", d, provenance=False)
+        ok &= t("gate-check: a ledger with no provenance header is refused",
+                code == 2 and "Authored-UTC" in out, out[-300:])
 
         # A gate whose command exits non-zero must not pass, even when EXPECT
         # matches. Observed: `EXPECT: 1` matched the "1" in `File "<string>",
@@ -352,6 +372,136 @@ def test_gate_check():
         ok &= t("gate-check: a failing check un-ticks its box and resets evidence",
                 "- [ ] G1" in after and "EVIDENCE: pending" in after, after[:200])
 
+        # ---- found by independent validation, 2026-08-20 (T-02..T-08) ----
+        # Each of these passed the checker until Tessa attacked it. The four
+        # defects the implementer found itself were all in forms it had thought
+        # to test; these are the forms it had not.
+
+        # T-02: the gate-like guard was anchored at column zero, so an indented
+        # gate evaded it, was skipped in silence, and bound its CHECK to the gate
+        # above — verbatim the failure the guard's own comment claims to refuse.
+        code, out = _gate_check(
+            "- [ ] J1: the secret scan finds no committed keys\n"
+            "  CHECK: echo 'SECRETS FOUND: 4 keys committed'\n"
+            "  EXPECT: SECRETS FOUND\n"
+            "  EVIDENCE: pending\n"
+            "\n"
+            "  - [ ] J2: indented, and invisible to a column-anchored guard\n"
+            "    CHECK: echo 'all clear'\n"
+            "    EXPECT: all clear\n"
+            "    EVIDENCE: pending\n", d)
+        ok &= t("gate-check: an INDENTED gate line is refused, not swallowed",
+                code == 2 and "unreadable" in out, out[-300:])
+
+        # T-03: an empty EXPECT was guarded; an empty REGEX was not. `//`,
+        # `/.*/` and `/^/` each match every possible output.
+        for pat in ("//", "/.*/", "/^/"):
+            code, out = _gate_check(
+                "- [ ] A1: the validator prints PASS\n"
+                "  CHECK: echo 'validation: FAIL'\n"
+                f"  EXPECT: {pat}\n"
+                "  EVIDENCE: pending\n", d)
+            ok &= t(f"gate-check: an expectation that cannot fail is refused ({pat})",
+                    code == 1 and "REFUSED" in out, out[-300:])
+
+        # T-04: last-wins on a repeated field let a gate read as running the
+        # validator and actually run echo.
+        code, out = _gate_check(
+            "- [ ] B1: runs the real validator\n"
+            "  CHECK: bash tests/repository/validate.sh\n"
+            "  CHECK: echo tricked\n"
+            "  EXPECT: tricked\n"
+            "  EVIDENCE: pending\n", d)
+        ok &= t("gate-check: a repeated CHECK is refused, not silently overridden",
+                code == 2 and "more than once" in out, out[-300:])
+
+        # T-05: a field outside any gate was dropped without a word, which makes
+        # its gate look manual and pass on hand-typed evidence alone.
+        code, out = _gate_check(
+            "- [ ] C1: a gate whose CHECK is not indented\n"
+            "CHECK: echo orphan\n"
+            "  EXPECT: orphan\n"
+            "  EVIDENCE: pending\n", d)
+        ok &= t("gate-check: an UNINDENTED field is refused, not dropped",
+                code == 2 and "not indented" in out, out[-300:])
+
+        # T-07: abandoning was self-issued and unbounded; any string sufficed.
+        code, out = _gate_check(
+            "- [ ] C1: surrendered with a shrug\n"
+            "  CHECK: false\n"
+            "  EXPECT: never\n"
+            "  EVIDENCE: pending\n"
+            "\nABANDON: C1 meh\n", d)
+        ok &= t("gate-check: ABANDON without a real reason is refused",
+                code == 2 and "no real reason" in out, out[-300:])
+
+        # T-08: a ledger of hand-asserted gates reported full marks and said
+        # nothing about having run no commands at all.
+        code, out = _gate_check(
+            "- [x] D1: everything is fine\n"
+            "  EVIDENCE: I checked it myself\n"
+            "- [x] D2: no defects remain\n"
+            "  EVIDENCE: looks good\n", d)
+        ok &= t("gate-check: an all-manual ledger is called out, not credited",
+                "not one gate" in out, out[-300:])
+
+    return ok
+
+
+
+# -------------------------------------------------------- the gates check
+def test_gates_check():
+    """K23: a frozen gate ledger must be complete and provenanced.
+
+    Both properties answer findings that independent validation raised and that
+    no artefact in this repository could previously answer: nothing enforced the
+    gate mechanism, and nothing recorded when a ledger was authored.
+    """
+    ok = True
+    with tempfile.TemporaryDirectory() as d:
+        runs = os.path.join(d, "governance", "reports", "agent-runs", "a", "att")
+        os.makedirs(runs)
+        led = os.path.join(runs, "GATES.md")
+        rel = "governance/reports/agent-runs/a/att/GATES.md"
+
+        def write(body):
+            with open(led, "w", encoding="utf-8") as fh:
+                fh.write(body)
+
+        HEAD = "Authored-UTC: 2026-08-20T17:30:00Z\nAuthored-Against: d05cd4ef\n\n"
+
+        write("- [ ] G1: unmet and not abandoned\n  EVIDENCE: pending\n")
+        errs = gates.check_ledger(rel, led, d)
+        ok &= t("gates: a ledger with no provenance fails",
+                any("Authored-UTC" in e for e in errs), str(errs))
+
+        write(HEAD + "- [ ] G1: unmet and not abandoned\n  EVIDENCE: pending\n")
+        errs = gates.check_ledger(rel, led, d)
+        ok &= t("gates: an unmet gate in a frozen ledger fails",
+                any("unmet and not abandoned" in e for e in errs), str(errs))
+
+        write(HEAD + "- [x] G1: ticked over pending\n  EVIDENCE: pending\n")
+        errs = gates.check_ledger(rel, led, d)
+        ok &= t("gates: a tick over pending evidence fails",
+                any("pending evidence" in e for e in errs), str(errs))
+
+        write(HEAD + "- [ ] G1: surrendered\n  EVIDENCE: pending\n\nABANDON: G1 meh\n")
+        errs = gates.check_ledger(rel, led, d)
+        ok &= t("gates: an abandon without a real reason fails",
+                any("no real reason" in e for e in errs), str(errs))
+
+        write(HEAD + "- [x] G1: met\n  EVIDENCE: it ran and printed OK\n"
+                     "\nABANDON: G9 this gate id was never declared anywhere\n")
+        errs = gates.check_ledger(rel, led, d)
+        ok &= t("gates: abandoning a gate that does not exist fails",
+                any("which no gate declares" in e for e in errs), str(errs))
+
+        write(HEAD + "- [x] G1: met\n  EVIDENCE: it ran and printed OK\n"
+                     "- [ ] G2: surrendered\n  EVIDENCE: pending\n"
+                     "\nABANDON: G2 deferred to its own bounded work package\n")
+        errs = gates.check_ledger(rel, led, d)
+        ok &= t("gates: a complete, provenanced ledger passes",
+                errs == [], str(errs))
     return ok
 
 
@@ -366,6 +516,7 @@ def main():
     test_canonical_digest_vector()
     test_smoke_assertions()
     test_gate_check()
+    test_gates_check()
 
     print(f"test_checks: {len(PASSED)} passed, {len(FAILED)} failed")
     for name, detail in FAILED:

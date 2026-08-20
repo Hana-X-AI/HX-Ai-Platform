@@ -93,7 +93,7 @@ that directory. The working copy in the state plane stays where it is as the
 mutable history.
 
 **The gates are implementer verification too.** They were specified by the same
-agent that did the work. `17/18 met` and `13/13 checks passed` look alike and
+agent that did the work. `17/18 met` and `14/14 checks passed` look alike and
 are not alike: the second is independent of the task, the first is not. Say
 which is which in the report, every time.
 

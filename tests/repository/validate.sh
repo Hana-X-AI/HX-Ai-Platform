@@ -18,7 +18,8 @@ export PYTHONPATH="$REPO_ROOT"
 
 CHECKS=(structure schemas agent_contracts receipts catalog_membership \
         baseline_libraries report_index evidence_paths coderabbit_config \
-        markup workflows secrets control_registry)
+        markup workflows secrets control_registry \
+        gates)
 
 failures=0
 for check in "${CHECKS[@]}"; do
