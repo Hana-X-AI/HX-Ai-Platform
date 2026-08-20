@@ -58,6 +58,17 @@ appear in either plane.
 │       ├── craig-ollama.md                        [S2]
 │       ├── quincy-model-portfolio.md              [S2]
 │       └── tessa-independent-validation.md        [S2]
+│   └── skills/                                    [P0 — the task workflow]
+│       ├── hx-gate/
+│       │   └── SKILL.md                           [P0]
+│       ├── hx-plan/
+│       │   └── SKILL.md                           [P0]
+│       ├── hx-execute/
+│       │   └── SKILL.md                           [P0]
+│       ├── hx-verify/
+│       │   └── SKILL.md                           [P0]
+│       └── hx-handoff/
+│           └── SKILL.md                           [P0]
 ├── .coderabbit.yaml                                [S5]
 ├── .github/                                       [S2]
 │   ├── CODEOWNERS                                 [S5]
@@ -179,6 +190,7 @@ appear in either plane.
 │   │   ├── agent-operating-model.md               [S1]
 │   │   ├── ghost-protocol-autonomous-execution-standard.md [S6 — Ghost Protocol Autonomous Execution Standard (D-8)]
 │   │   ├── repository-identity.md                 [S1]
+│   │   ├── task-tiering.md                        [P0 — T1/T2/T3, owner decision 2026-08-20]
 │   │   └── tessa-independent-validation-methodology.md [S2]
 │   ├── provenance/
 │   │   └── source-register.yaml                   [S2 — two owner-supplied artifacts]
@@ -252,6 +264,9 @@ appear in either plane.
 │   ├── README.md                                  [S5]
 │   └── repository/
 │       ├── validate.sh                            [S5]
+│       ├── gate-check.py                          [P0 — acceptance-gate checker]
+│       ├── gate-helpers/                          [P0]
+│       │   └── count-index-entries.py             [P0]
 │       ├── lib/                                   [S5]
 │       │   └── common.py                          [S5]
 │       ├── checks/                                [S5 — thirteen deterministic checks]
@@ -345,9 +360,30 @@ effectiveness, or independent validation.
   live verification. Desired state has not yet been approved or applied
   through this repository. Unknown facts remain null, pending, or explicitly
   unverified. Deployment to HXS model servers has not begun.
-- The repository foundation executes its six-stage plan; each stage closes
-  with an owner-reviewed execution report.
-- Stage 5B (GitHub control-plane enforcement) is STOPPED — DEFERRED BY OWNER
+- The repository foundation is CLOSED. The six-stage plan executed; the
+  foundation was frozen, independently validated, and accepted by the owner on
+  2026-08-20. The frozen baseline's identity is held exclusively in the external
+  closure attestation; no repository file records it (contract 1.4.1).
+- The repository has entered its population phase. Work now runs as bounded
+  per-task cycles under `governance/policy/task-tiering.md` rather than as
+  stages: read gate, plan with acceptance gates, implement, verify.
+- Stage 5B (GitHub control-plane enforcement) is COMPLETE as of 2026-08-20.
+  The three verified blockers are resolved: the repository is private (VB-1
+  cleared, resolving the D-9 nonconformance); branch protection is applied and
+  read back from GitHub, with `hx-aggregate-gate` a required status check under
+  strict up-to-date enforcement (VB-2 superseded — protection was applied
+  directly, no ruleset required); and the automation identity is now a GitHub
+  App issuing one-hour installation tokens rather than a long-lived personal
+  token (VB-3 resolved by replacement).
+  CI executes and passes: four registered first-party checks, all green. Two
+  latent defects were found the first time it ran and are recorded as CI-DEF-001
+  (a shallow checkout that broke the receipts gate) and CI-DEF-002 (a secret
+  scan invoked so that it could never import, and had therefore never executed
+  once). Requirements depending on remote enforcement are MET. The hard guard is
+  satisfied rather than waived: nothing was pushed while the repository was
+  public.
+- Superseded record, retained for provenance. Stage 5B was previously STOPPED —
+  DEFERRED BY OWNER
   WITH VERIFIED BLOCKERS (VB-1 public visibility conflict; VB-2 ruleset
   20167729 does not exist; VB-3 token non-expiration, superseded by the
   owner's 30-day token-lifetime change). The Stage 5B deferred outcome — the
@@ -367,11 +403,15 @@ effectiveness, or independent validation.
 | Stage | Scope | Owner gate |
 |-------|-------|------------|
 | Stage 1 | Canonical structure, root controls, five-file reconciliation | Approved 2026-08-18; execution report pending review |
-| Stage 2 | Governance, permanent agent contracts, and host boundaries | Accepted for progression — independent validation pending |
+| Stage 2 | Governance, permanent agent contracts, and host boundaries | Accepted for progression. Its content forms part of the frozen baseline that Tessa validated at Stage 6; no separate per-stage verdict was issued, and none is claimed. |
 | Stage 3 | Governed local-library population | Owner-accepted for progression; corrective amendment accepted at `5d16c0885300b28d0272310b5e605d43ddc9eea5`; Tessa validation pending |
 | Stage 4 | Reporting, evidence, receipts, and specification templates | Executed and committed (attempt 20260818T171623Z-stage4-reporting-evidence-templates, contract 1.2.0); Tessa independent validation pending |
 | Stage 5 | Deterministic repository validator | Stage 5A executed and committed (attempt 20260818T220522Z-stage5a-cicd-implementation, contract 1.1.0); Stage 5B STOPPED — DEFERRED BY OWNER WITH VERIFIED BLOCKERS (attempt 20260819T005412Z-stage5b-github-control-plane); the deferred outcome is committed at checkpoint commit `bb671470989452eca26920b831dd395ba0cea6af` (D-6, D-7); requirements depending on remote enforcement are unmet |
-| Stage 6 | Bootstrap report and independent-validation handoff | In execution under contract 1.3.0 (attempt 20260819T153922Z-stage6-local-closure) against the Stage 5B deferred-outcome checkpoint baseline |
+| Stage 6 | Bootstrap report and independent-validation handoff | **CLOSED.** Executed under contract 1.4.1 against the Stage 5B deferred-outcome checkpoint baseline. Independently validated by Tessa on a native Anthropic Opus 5 route in an entirely new session (D-11): verdict `VALIDATED_WITH_FINDINGS`, 22 of 22 acceptance checks passed, 7 of 7 reproductions matched, 13 of 13 negative tests detected, 12 findings, 0 blocking. **Owner-accepted 2026-08-20.** F-01 and F-03 accepted as nonblocking governance-design findings, to be addressed prospectively through ADRs during population, with no modification or revalidation of the frozen target. |
+
+**The stage model is complete.** Work after Stage 6 is not staged. It runs as
+bounded per-task cycles under `governance/policy/task-tiering.md`, where the
+governance a change attracts is set by its consequence rather than its size.
 
 ## Acceptance Criteria
 
@@ -462,4 +502,5 @@ effectiveness, or independent validation.
 | 2026-08-18 | 1.9.0 | Stage 2 implementer verification: PASS; Stage 2 accepted for progression by the owner; independent Kimi/Tessa validation pending; Stage 3 not authorized. |
 | 2026-08-18 | 1.10.0 | Stage 4 executed under contract 1.2.0: Stage 3 acceptance, erratum 2.1.2, and the schema-generalization corrective amendment recorded; Stage 4 attempts r2 and r3 recorded as BLOCKED with zero repository mutation; Tessa independent validation pending. |
 | 2026-08-18 | 1.11.0 | Stage 5A specification amendment: the authoritative tree admits the approved Stage 5 CI/CD implementation paths, classified as Foundation Stage 5 CI/CD implementation paths, with no new top-level directory (D-1; manifest subordinate to this specification). The adopted standard HX-SD-CI-001 v2.4 is recorded with SHA-256 `512238163a1a3b2fa2d403dc187c303d294b993615424fe30f7e7a0c8811d67e`. Owner decisions D-1 through D-5 are incorporated: sequenced sub-phase 5A.0 gating 5A.1 (D-1); Internal/Private profile with Public/OSS NOT APPLICABLE on purpose grounds and fail-closed 5B visibility verification (D-2); 5A independent of `gh` with 5B authorization-blocked (D-3); Tessa validation after Stage 6 only (D-4); four registered first-party check names with only `hx-aggregate-gate` proposed as required (D-5). |
+| 2026-08-20 | 1.13.0 | Population-phase amendment (work package P-0, tier T2). The authoritative tree admits the P-0 paths with no new top-level directory: the task-workflow skills under `.claude/skills/` (hx-gate, hx-plan, hx-execute, hx-verify, hx-handoff), the task-tiering policy at `governance/policy/task-tiering.md`, and the acceptance-gate checker at `tests/repository/gate-check.py` with its helper directory. Current Status and the Stage Model are corrected: the foundation is CLOSED — frozen, independently validated `VALIDATED_WITH_FINDINGS`, and owner-accepted on 2026-08-20 — and the repository has entered its population phase. Stage 5B is recorded COMPLETE with its three verified blockers resolved (private repository, branch protection applied and read back with `hx-aggregate-gate` required, and a GitHub App replacing the long-lived personal token); requirements depending on remote enforcement are MET; the prior deferred record is retained for provenance rather than deleted. Owner decision 2026-08-20: three tiers, with T1 requiring no independent validation because the deterministic checks are authored separately from any task; a tier may be raised by an implementer and never lowered. The frozen baseline's identity remains outside this repository under contract 1.4.1 and is deliberately not recorded here. |
 | 2026-08-19 | 1.12.0 | Stage 6 specification amendment under contract 1.3.0: the authoritative tree admits the Foundation Stage 6 closure paths declared in the path manifest — the document registry (D-10), the Ghost Protocol operational-exception record with the new `governance/operations/exceptions/` plane (D-8), the Autonomous Execution Standard, the imported external-evidence paths including the findings import beneath the originating attempt's evidence directory, and this attempt's report and evidence paths — with no new top-level directory. The stale status frontmatter and Stage Model are corrected: Stage 4 and Stage 5A are executed and committed; Stage 5B is recorded STOPPED — DEFERRED BY OWNER WITH VERIFIED BLOCKERS; requirements depending on remote enforcement are recorded unmet; checkpoint commit `bb671470989452eca26920b831dd395ba0cea6af` is recorded as the Stage 5B deferred-outcome record. Owner decisions D-6 through D-11 are incorporated: a separate Stage 5B deferred-outcome checkpoint commit preceding Stage 6, with the frozen Stage 6 commit validated by Tessa and the two commits never combined (D-6); the checkpoint commit as the only authorized Stage 6 baseline (D-7); the Ghost Protocol definition supplied verbatim by the owner (D-8); the desired Internal/Private profile with the observed public state recorded VERIFIED NONCONFORMING and publication_permitted false (D-9); the document registry retained in Stage 6 scope (D-10); the Stage 6 implementation route Kimi K3 and the Tessa route native Anthropic Opus 5 with 1M context in an entirely new session validating only the frozen Stage 6 commit (D-11). |
