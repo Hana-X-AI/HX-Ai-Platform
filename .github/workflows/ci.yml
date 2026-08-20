@@ -65,7 +65,15 @@ jobs:
           # path reads as absent and the check fails on sound receipts.
           fetch-depth: 0
       - name: Run first-party secret scan
-        run: python3 tests/repository/checks/secrets.py
+        # Invoked as a MODULE with PYTHONPATH set, exactly as
+        # tests/repository/validate.sh invokes every check. The check module
+        # imports tests.repository.lib.common, which is unresolvable when the
+        # file is run as a script: Python puts the script's own directory on
+        # sys.path, not the repository root. Running it as a script made this
+        # registered control unexecutable.
+        env:
+          PYTHONPATH: ${{ github.workspace }}
+        run: python3 -m tests.repository.checks.secrets
 
   test_suite:
     name: hx-test-suite

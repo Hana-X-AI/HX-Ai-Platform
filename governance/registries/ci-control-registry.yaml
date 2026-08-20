@@ -272,6 +272,32 @@ ci_pipeline_status:
       A defect in the CI definition, not in the repository content and not in
       the receipts check. The check was correct and the pipeline was lying to
       it.
+  defect_found_by_second_run:
+    id: CI-DEF-002
+    condition: >-
+      The hx-secret-scan job invoked the check as a script,
+      python3 tests/repository/checks/secrets.py. The module imports
+      tests.repository.lib.common. Running a file as a script puts the script's
+      own directory on sys.path, never the repository root, so that import is
+      unresolvable.
+    effect: >-
+      ModuleNotFoundError: No module named 'tests'. The job failed before the
+      scan ran. hx-secret-scan has therefore never executed since the workflow
+      was authored, and could not have.
+    reproduced_locally: >-
+      Yes. The failing invocation fails on the control-plane host with the same
+      error; the corrected invocation passes. This is a defect in the CI
+      definition, not an environment difference.
+    fix: >-
+      Invoke as a module with PYTHONPATH set, exactly as
+      tests/repository/validate.sh invokes every check:
+      PYTHONPATH set to the workspace, python3 -m tests.repository.checks.secrets.
+    lesson_recorded: >-
+      A registered control that has never executed is indistinguishable, in a
+      registry, from one that passes. Both read as present. Only an observed run
+      separates them. Two controls in this registry were defined, described, and
+      registered while being unexecutable; neither could be discovered until CI
+      actually ran.
   consequence_recorded: >-
     hx-aggregate-gate remains DEFINED but NOT ENFORCED until a green run is
     observed. Four check runs now exist, so the prerequisite for making it a
