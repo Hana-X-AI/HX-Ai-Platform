@@ -1,0 +1,70 @@
+schema: library-read-receipt@1
+receipt:
+  agent_id: hx-meta-agent
+  task_id: 20260820T173801Z-p0-rpiv-skills
+  specification_id: FOUNDATION-0001
+  contract_revision: 1.2.0
+  mode: full-gate
+  sequencing_exception: none
+  review_utc: '2026-08-20T17:38:19Z'
+  operational_baseline: d05cd4ef529740c5881ffb56a2b5ea1ba4edb6df
+  reviewed_libraries:
+  - bash-ssh
+  - claude-code
+pre_creation_reads:
+- path: AGENTS.md
+  sha256: de897c1b0b461f50dcda3c00a71206625a4b3175b61fa29fe3d98c16fc44c559
+  role: agent-instructions
+- path: CLAUDE.md
+  sha256: 2df4e475483ce0afbab58b29444c0443ab6ebbef8d240f456b7e0244a78de191
+  role: agent-instructions
+- path: .claude/AGENTS.md
+  sha256: 73d479bbc52a91cd9a7d8376395f9746297fd588b4ab4519a534dc3a1df7c5f2
+  role: agent-instructions
+- path: .specify/memory/constitution.md
+  sha256: 4356a0d01bd4fe7ba8e7d01512f104a16c925a31282e35ac33ee144c63b236fb
+  role: specification
+- path: knowledge/instructions.md
+  sha256: 83ebe67c6d63444c1c52c787a1e9d34b7bceb2051c59135f33d78021f138d30b
+  role: agent-instructions
+- path: governance/policy/agent-execution-and-reporting.md
+  sha256: d4e72e4a65b717f4c531d6321e8fed6d139df76d34a427e6c57d98eddb75059b
+  role: retained-reference
+- path: governance/policy/agent-operating-model.md
+  sha256: dfabe894965f8c47508f974af23e07ad3f76f227a4d1230c63c566602f231a34
+  role: retained-reference
+- path: governance/directives/hx-sd-003-universal-library-read-gate.md
+  sha256: 5dc805543df699311e63eff4daaca002281b96206aef98e6f28671282bb37848
+  role: retained-reference
+- path: governance/directives/hx-sd-004-retained-evidence-and-report-out.md
+  sha256: 1de884edb5ccf58f062ca823369ac5dc9ca7105d3248c7b4f1177877e8196f9a
+  role: retained-reference
+- path: governance/directives/hx-sd-005-independent-validation.md
+  sha256: 6ddcdba44da82c5196bb1fce119696cd793c3221e1c0d376e40da72353d0da23
+  role: retained-reference
+- path: governance/reports/agent-runs/README.md
+  sha256: de4ae0cac99cbe73a5ce1fb2de09ab295c6c860abeb8fb11ab53b6dcfcc60232
+  role: retained-reference
+- path: library/_shared/bash-ssh/README.md
+  sha256: 794d45ecc717412d39f98b9bee8512254550b93500692df3016dbf1ff9146ced
+  role: library-readme
+- path: library/_shared/bash-ssh/library.yaml
+  sha256: be11c763e3cf3539f586a3e1436df4727469bd2cb168939b95c073b79b35a665
+  role: library-manifest
+- path: library/technologies/claude-code/README.md
+  sha256: 1e6b11f6f25399c28f7ec6ea85e95e4431d0e70ecebd09e4a25b07eb4ad51b5c
+  role: library-readme
+- path: library/technologies/claude-code/library.yaml
+  sha256: d23f301823133dad1fb417eb81ec19a55105ba2ada90cea3b814821a292003c7
+  role: library-manifest
+- path: library/catalog/index.yaml
+  sha256: 88d533c1833b0d8320dd1b062a2f2a4610ddc14142706c952332bebb22e76639
+  role: retained-reference
+post_creation_reads: []
+source_revisions: []
+verification:
+  status: completed
+  conflicts: []
+  stale_sources: []
+  missing_sources: []
+receipt_sha256: 88009ceb66b97e33f4172fabfff0dbfcd1163d6319461b3beac0ac9101399f99

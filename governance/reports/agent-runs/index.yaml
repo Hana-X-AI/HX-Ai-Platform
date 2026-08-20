@@ -36,11 +36,11 @@ attempts:
   provider: DeepSeek via hx-claude-deepseek
   stage: 3 corrective
   historical_contract_revision: 1.0.1
-  executed_packet_sha256: none — executed from an approved contract without a packet
+  executed_packet_sha256: "none \u2014 executed from an approved contract without a packet"
   implementer_status: COMPLETE
   receipt: present
   receipt_canonical_sha256: 7f7e254701fcc313e6b4d46fd34d0f308682ff5c676cb44a0b0e1cf600af9a21
-  schema_supersession: additive — schema-supersession.yaml
+  schema_supersession: "additive \u2014 schema-supersession.yaml"
   report_path: governance/reports/agent-runs/hx-bootstrap-implementer/20260818T124500Z-stage3-schema-generalization/
   evidence_path: evidence/hxs-cp/repository-foundation/20260818T124500Z-stage3-schema-generalization/
   started_at: null
@@ -48,8 +48,8 @@ attempts:
   time_source: No explicit start/completion times in the attempt's retained artifacts. Attempt-id creation
     timestamp 2026-08-18T12:45:00Z; receipt review_utc 2026-08-18T16:11:23Z.
   validation_status: Tessa independent validation pending
-  notes: Corrective maintenance, not Stage 4 advancement. Verification harness and semantic checker imported
-    as the record of a transient run — evidence, not repository tooling.
+  notes: "Corrective maintenance, not Stage 4 advancement. Verification harness and semantic checker imported\
+    \ as the record of a transient run \u2014 evidence, not repository tooling."
 - attempt_id: 20260818T115121Z-stage4-reporting-evidence-templates-r2
   agent_id: hx-bootstrap-implementer
   task_id: 20260818T115121Z-stage4-reporting-evidence-templates
@@ -59,13 +59,13 @@ attempts:
   historical_contract_revision: 1.0.2
   executed_packet_sha256: 1f920f65fda9459450f18486d4ad57d4d5fb63a1b3ba1c8274d472a5608a31ce
   implementer_status: BLOCKED
-  receipt: absent — cause recorded
+  receipt: "absent \u2014 cause recorded"
   report_path: governance/reports/agent-runs/hx-bootstrap-implementer/20260818T115121Z-stage4-reporting-evidence-templates-r2/
   evidence_path: evidence/hxs-cp/repository-foundation/20260818T115121Z-stage4-reporting-evidence-templates-r2/
   started_at: null
   completed_at: null
-  time_source: Run window recorded as 12:26–12:34 UTC in retained evidence (session-capture timestamps
-    cited by the superseded r4 packet).
+  time_source: "Run window recorded as 12:26\u201312:34 UTC in retained evidence (session-capture timestamps\
+    \ cited by the superseded r4 packet)."
   validation_status: Tessa independent validation pending
   notes: 'BLOCKED at Library Read Gate step 4: the receipt schema pinned Stage 3 values as const, so no
     valid Stage 4 receipt could exist. Zero repository mutation; no rollback. Defect corrected by 20260818T124500Z-stage3-schema-generalization.
@@ -79,7 +79,7 @@ attempts:
   historical_contract_revision: 1.1.0
   executed_packet_sha256: 3de0d61f70fb024d73fa9e90d627f5e12a550918867b6300b950cb9ea1abb4bd
   implementer_status: BLOCKED
-  receipt: absent — cause recorded
+  receipt: "absent \u2014 cause recorded"
   report_path: governance/reports/agent-runs/hx-bootstrap-implementer/20260818T115121Z-stage4-reporting-evidence-templates-r3/
   evidence_path: evidence/hxs-cp/repository-foundation/20260818T115121Z-stage4-reporting-evidence-templates-r3/
   started_at: null
@@ -291,6 +291,31 @@ attempts:
     commit is authorized with the pinned subject and body; its parent is the baseline bb671470989452eca26920b831dd395ba0cea6af.
     Hard guard in force: no repository publication while visibility remains public. Zero remote contact
     of any kind; Stage 5B not resumed; Ghost Protocol not executed; no credential sought, read, or handled.'
+- attempt_id: 20260820T173801Z-p0-rpiv-skills
+  agent_id: hx-meta-agent
+  task_id: 20260820T173801Z-p0-rpiv-skills
+  specification_id: FOUNDATION-0001
+  provider: native Anthropic via hx-claude-anthropic
+  stage: population
+  work_package: P-0
+  historical_contract_revision: 1.2.0
+  tier: T2
+  implementer_status: COMPLETE
+  receipt: present
+  receipt_canonical_sha256: 88009ceb66b97e33f4172fabfff0dbfcd1163d6319461b3beac0ac9101399f99
+  report_path: governance/reports/agent-runs/hx-meta-agent/20260820T173801Z-p0-rpiv-skills/
+  evidence_path: none - authoring package produced no external evidence
+  started_at: '2026-08-20T17:30:00Z'
+  completed_at: '2026-08-20T17:40:05Z'
+  time_source: attempt execution
+  validation_status: independent validation REQUIRED (T2) and not yet performed
+  notes: 'Authored the R-P-I-V skill set (hx-gate, hx-plan, hx-execute, hx-verify, hx-handoff) and governance/policy/task-tiering.md.
+    Implementer verification only. Four deviations disclosed in the report, including D-1: the plan was
+    written retroactively because the planning skill did not exist until this attempt created it.'
+  report_truth_state: PASS
+  vocabulary_note: The report truth state is PASS; the index implementer_status is COMPLETE. These are
+    two different vocabularies and the report_index check enforces the index one. Recorded here so the
+    divergence is visible rather than rediscovered.
 prohibited_non_entries: 'Stage 4 packets r1 (028d73e56e197a73acddf4f00d9575467a3d18b7a56f5ea021b9faac871a7b47,
   never executed) and r3 (3689cc08be3e026130ae695412890efebddd8ba601afbb3d784d74e33b7fb7c9, never executed)
   are provenance only: not imported, not index entries.'

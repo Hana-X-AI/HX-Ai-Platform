@@ -234,6 +234,127 @@ def test_smoke_assertions():
     return ok
 
 
+# ------------------------------------------------------- acceptance gates
+def _gate_check(body, tmpdir):
+    """Run gate-check.py over a gates file and return (exit_code, output)."""
+    import importlib.util
+    gp = os.path.join(os.path.dirname(os.path.abspath(__file__)), "gate-check.py")
+    f = os.path.join(tmpdir, "GATES.md")
+    with open(f, "w", encoding="utf-8") as fh:
+        fh.write(body)
+    r = subprocess.run([sys.executable, gp, f, "--cwd", tmpdir],
+                       capture_output=True, text=True)
+    return r.returncode, r.stdout + r.stderr
+
+
+def test_gate_check():
+    """K22: the acceptance-gate checker must fail closed.
+
+    Every case here is a defect that was observed in real use, not a
+    hypothetical. A checker that passes these is not proven correct; a checker
+    that fails any of them manufactures evidence, which is worse than having no
+    checker at all.
+    """
+    ok = True
+    with tempfile.TemporaryDirectory() as d:
+
+        # A gate whose command exits non-zero must not pass, even when EXPECT
+        # matches. Observed: `EXPECT: 1` matched the "1" in `File "<string>",
+        # line 1` of a traceback, and the gate reported MET.
+        code, out = _gate_check(
+            "- [ ] G1: a crashing command must not pass\n"
+            "  CHECK: python3 -c \"syntax error here\"\n"
+            "  EXPECT: 1\n"
+            "  EVIDENCE: pending\n", d)
+        ok &= t("gate-check: a crashing command cannot pass its gate",
+                code == 1 and "UNMET" in out, out[-300:])
+
+        # An empty EXPECT must not match everything. Observed: `"" in output`
+        # is always true, so a gate with no expectation passed on `true`.
+        code, out = _gate_check(
+            "- [ ] G1: an empty EXPECT must not match everything\n"
+            "  CHECK: echo irrelevant; exit 1\n"
+            "  EXPECT:\n"
+            "  EVIDENCE: pending\n", d)
+        ok &= t("gate-check: an empty EXPECT falls back to exit code, not match-all",
+                code == 1 and "UNMET" in out, out[-300:])
+
+        # ...and when it does pass on exit code alone, it must be called weak.
+        code, out = _gate_check(
+            "- [ ] G1: no expectation stated\n"
+            "  CHECK: true\n"
+            "  EXPECT:\n"
+            "  EVIDENCE: pending\n", d)
+        ok &= t("gate-check: a gate with no EXPECT is reported as WEAK",
+                "WEAK" in out, out[-300:])
+
+        # An unparseable gate id must be a hard error, never a skip. Observed:
+        # a skipped gate's CHECK and EXPECT bound to the gate ABOVE it, so a
+        # neighbouring gate reported another command's output as its evidence.
+        code, out = _gate_check(
+            "- [ ] G1: first\n"
+            "  CHECK: echo first\n"
+            "  EXPECT: first\n"
+            "  EVIDENCE: pending\n"
+            "- [ ] : an id that cannot be parsed\n"
+            "  CHECK: echo second\n"
+            "  EXPECT: second\n"
+            "  EVIDENCE: pending\n", d)
+        ok &= t("gate-check: an unparseable gate id is refused, not skipped",
+                code == 2 and "unreadable" in out, out[-300:])
+
+        # A ticked box whose evidence still reads pending is UNMET. This is the
+        # rule the whole mechanism exists to enforce.
+        code, out = _gate_check(
+            "- [x] G1: a manual gate ticked without evidence\n"
+            "  EVIDENCE: pending\n", d)
+        ok &= t("gate-check: ticked-with-pending-evidence counts as unmet",
+                code == 1 and "UNMET" in out, out[-300:])
+
+        # An honestly abandoned gate resolves without passing.
+        code, out = _gate_check(
+            "- [ ] G1: cannot be done\n"
+            "  CHECK: false\n"
+            "  EXPECT: never\n"
+            "  EVIDENCE: pending\n"
+            "\nABANDON: G1 out of scope for this attempt\n", d)
+        ok &= t("gate-check: an abandoned gate resolves without passing",
+                code == 0 and "ABANDON" in out, out[-300:])
+
+        # A gate that genuinely passes must record the deciding line, not a log.
+        code, out = _gate_check(
+            "- [ ] G1: a real gate passes and records its deciding line\n"
+            "  CHECK: echo noise; echo DECIDING-LINE-OK; echo more noise\n"
+            "  EXPECT: DECIDING-LINE-OK\n"
+            "  EVIDENCE: pending\n", d)
+        ok &= t("gate-check: a passing gate records the deciding line as evidence",
+                code == 0 and "DECIDING-LINE-OK" in out and "more noise" not in out.split("MET")[-1][:200],
+                out[-300:])
+
+        # ALLOW-NONZERO is a marker, not text to match. Observed: it was left
+        # in the expectation, so the gate searched the output for the marker
+        # itself and could never pass.
+        code, out = _gate_check(
+            "- [ ] G1: a deliberately failing command may pass when declared\n"
+            "  CHECK: echo MARKER-OK; exit 3\n"
+            "  EXPECT: ALLOW-NONZERO MARKER-OK\n"
+            "  EVIDENCE: pending\n", d)
+        ok &= t("gate-check: ALLOW-NONZERO is stripped before matching",
+                code == 0 and "MET" in out, out[-300:])
+
+        # A failed check must never leave a tick standing over it.
+        f = os.path.join(d, "GATES.md")
+        _gate_check("- [x] G1: pre-ticked but the check fails\n"
+                    "  CHECK: false\n"
+                    "  EXPECT: never\n"
+                    "  EVIDENCE: stale evidence from a previous run\n", d)
+        after = open(f, encoding="utf-8").read()
+        ok &= t("gate-check: a failing check un-ticks its box and resets evidence",
+                "- [ ] G1" in after and "EVIDENCE: pending" in after, after[:200])
+
+    return ok
+
+
 def main():
     test_fixtures_present()
     test_receipt_fixtures()
@@ -244,6 +365,7 @@ def main():
     test_retained_receipts()
     test_canonical_digest_vector()
     test_smoke_assertions()
+    test_gate_check()
 
     print(f"test_checks: {len(PASSED)} passed, {len(FAILED)} failed")
     for name, detail in FAILED:
